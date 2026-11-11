@@ -2,9 +2,10 @@ import {
   loadDatabase, readUserState, writeUserState,
   getCourseById, getLessonById, getQuizForLesson, getCourseLessons,
   getQuizQuestions, getLatestQuizAttempt, getSelectedOptionId, saveAnswer, copyAnswers,
-  getQuizDraft, setQuizDraft, removeQuizDraft, getQuizSignature,
+  getQuizDraft, setQuizDraft, removeQuizDraft, getQuizSignature, canTakeQuiz,
 } from "./data.js";
 import { initSidebar } from "./sidebar.js";
+import { requireLogin } from "./auth.js";
 
 const elements = {
   library: document.querySelector("[data-quiz-library]"),
@@ -129,7 +130,7 @@ function showFeedback(title, text, type) {
 }
 
 // Tạo một mục trong danh sách quiz, ưu tiên hiển thị bản nháp đang làm.
-function getLibraryCardStatus(quiz) {
+function getLibraryCardStatus(quiz, lesson) {
   if (!quiz) {
     return {
       label: "Chưa có bài kiểm tra",
@@ -137,6 +138,9 @@ function getLibraryCardStatus(quiz) {
       score: "Chưa khả dụng",
       action: "Sắp ra mắt",
     };
+  }
+  if (!canTakeQuiz(database, userState, lesson)) {
+    return { label: "Chưa mở khóa", className: "is-locked", score: "Cần học hết thẻ của bài này", action: "Học bài để mở khóa" };
   }
   const signature = getQuizSignature(database, quiz);
   const draft = getQuizDraft(userState, quiz, getQuizQuestions(database, quiz), signature);
@@ -172,7 +176,7 @@ function getLibraryCardStatus(quiz) {
 
 function createLibraryCard(lesson) {
   const quiz = getQuizForLesson(database, lesson);
-  const status = getLibraryCardStatus(quiz);
+  const status = getLibraryCardStatus(quiz, lesson);
   let tagName = "article";
   if (quiz) {
     tagName = "a";
@@ -181,7 +185,10 @@ function createLibraryCard(lesson) {
   card.className = "oq-quiz-lesson-card";
   card.dataset.lessonId = lesson.id;
   if (quiz) {
-    card.href = "./quiz.html?lesson=" + encodeURIComponent(lesson.id);
+    const unlocked = canTakeQuiz(database, userState, lesson);
+    card.dataset.quizLocked = String(!unlocked);
+    card.classList.toggle("is-locked", !unlocked);
+    card.href = (unlocked ? "./quiz.html?lesson=" : "./study.html?lesson=") + encodeURIComponent(lesson.id);
     card.setAttribute("aria-label", status.action + " " + quiz.title);
   } else {
     card.classList.add("is-disabled");
@@ -234,7 +241,7 @@ function handleLibraryClick(event) {
     return;
   }
   const card = event.target.closest("a[data-lesson-id]");
-  if (card) {
+  if (card && card.dataset.quizLocked !== "true") {
     event.preventDefault();
     openQuiz(card.dataset.lessonId, true);
   }
@@ -410,6 +417,17 @@ function openQuiz(lessonId, updateHistory) {
     updateUrl(null, true);
     return;
   }
+  const savedState = readUserState(database).state;
+  if (savedState.ownerId !== userState.ownerId) {
+    window.location.replace("./login.html");
+    return;
+  }
+  userState = savedState;
+  if (!canTakeQuiz(database, userState, lesson)) {
+    showLibrary(false, "Bạn cần học hết các thẻ của bài này trước khi làm kiểm tra.");
+    updateUrl(null, true);
+    return;
+  }
   const questions = getQuizQuestions(database, quiz);
   if (questions.length === 0) {
     showLibrary(false, "Bài kiểm tra chưa có câu hỏi.");
@@ -483,6 +501,17 @@ function countCorrectAnswers() {
 }
 
 function submitQuiz() {
+  const lesson = getLessonById(database, userState.activeLessonId);
+  const savedState = readUserState(database).state;
+  if (savedState.ownerId !== userState.ownerId) {
+    window.location.replace("./login.html");
+    return;
+  }
+  userState = savedState;
+  if (!canTakeQuiz(database, userState, lesson)) {
+    showLibrary(true, "Tiến độ bài học đã thay đổi. Hãy học hết bài trước khi kiểm tra.");
+    return;
+  }
   if (submitted) {
     const attempt = getLatestQuizAttempt(userState, currentQuiz.id);
     if (attempt) {
@@ -591,6 +620,9 @@ function bindEvents() {
 }
 
 async function init() {
+  if (!requireLogin()) {
+    return;
+  }
   elements.library.setAttribute("aria-busy", "true");
   elements.workspace.setAttribute("aria-busy", "true");
   try {

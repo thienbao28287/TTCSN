@@ -4,6 +4,7 @@ import {
   getCourseLessons, getLessonCards, getStudyMetrics,
 } from "./data.js";
 import { initSidebar } from "./sidebar.js";
+import { requireLogin } from "./auth.js";
 
 const elements = {
   workspace: document.querySelector("[data-study-workspace]"),
@@ -323,6 +324,7 @@ function showResult(trigger) {
     elements.resultTitle.textContent = "Bạn đã ghi nhớ toàn bộ thẻ";
     elements.resultMessage.textContent = "Tuyệt vời! Bạn đã ghi nhớ toàn bộ thẻ trong bài học này.";
   }
+  elements.continueQuiz.hidden = !metrics.allStudied;
   elements.resultReview.disabled = metrics.reviewCount === 0;
   elements.resultKnown.textContent = metrics.knownCount;
   elements.resultTotal.textContent = metrics.total;
@@ -442,6 +444,9 @@ function bindStudyEvents() {
 }
 
 async function init() {
+  if (!requireLogin()) {
+    return;
+  }
   elements.workspace.setAttribute("aria-busy", "true");
   try {
     database = await loadDatabase();

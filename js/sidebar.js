@@ -1,3 +1,5 @@
+import { getCurrentUser, logoutUser } from "./auth.js";
+
 const SIDEBAR_TEMPLATE_URL = "../component/sidebar.html";
 const SIDEBAR_STORAGE_KEY = "openquiz-sidebar-collapsed";
 
@@ -33,6 +35,21 @@ export async function initSidebar(options) {
     throw new Error("Không thể tải thanh điều hướng: " + response.status);
   }
   mount.innerHTML = await response.text();
+
+  const account = getCurrentUser();
+  if (account) {
+    mount.querySelector("[data-account-name]").textContent = account.name;
+  }
+  mount.querySelector("[data-logout]").addEventListener("click", function () {
+    try {
+      logoutUser();
+      window.location.replace("./login.html");
+    } catch (error) {
+      const notice = mount.querySelector("[data-logout-error]");
+      notice.textContent = "Không thể đăng xuất. Hãy cho phép bộ nhớ cục bộ và thử lại.";
+      notice.hidden = false;
+    }
+  });
 
   const shell = mount.closest(".oq-app-shell");
   if (!shell) {

@@ -3,6 +3,7 @@ import {
   getCourseLessons, getStudyMetrics,
 } from "./data.js";
 import { initSidebar } from "./sidebar.js";
+import { requireLogin } from "./auth.js";
 
 const elements = {
   sidebarMount: document.querySelector("[data-sidebar-mount]"),
@@ -336,6 +337,9 @@ function renderDashboard() {
 }
 
 async function init() {
+  if (!requireLogin()) {
+    return;
+  }
   try {
     database = await loadDatabase();
     const saved = readUserState(database);

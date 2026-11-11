@@ -4,7 +4,9 @@ const fs = require("node:fs");
 const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const database = JSON.parse(fs.readFileSync(path.join(root, "mockData/mockdata.json"), "utf8"));
-const source = fs.readFileSync(path.join(root, "js/data.js"), "utf8");
+const { pathToFileURL } = require("node:url");
+const authUrl = pathToFileURL(path.join(root, "js/auth.js")).href;
+const source = fs.readFileSync(path.join(root, "js/data.js"), "utf8").replace('"./auth.js"', JSON.stringify(authUrl));
 const modulePromise = import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}`);
 const copy = (value) => JSON.parse(JSON.stringify(value));
 

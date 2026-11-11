@@ -29,7 +29,7 @@ after(async () => {
   if (server) await new Promise((resolve) => server.close(resolve));
 });
 
-async function setup(t) {
+async function setup(t, options = {}) {
   const context = await browser.newContext({ viewport: { width: 1366, height: 900 }, reducedMotion: "reduce" });
   t.after(() => context.close());
   const page = await context.newPage();
@@ -37,9 +37,25 @@ async function setup(t) {
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("response", (response) => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
   t.after(() => assert.deepEqual(errors, [], "no runtime or missing asset errors"));
+  if (options.signedIn !== false) {
+    await page.goto(base + "/page/login.html");
+    await page.evaluate(async ({ database, unlock }) => {
+      const auth = await import("/js/auth.js");
+      const user = await auth.registerUser("Test User", "test@example.com", "Testpass123!", "Testpass123!");
+      const saved = structuredClone(database.initialUserState);
+      saved.ownerId = user.id;
+      if (unlock) {
+        saved.lessonProgress[1].knownFlashcardIds = database.lessons[1].flashcardIds.slice();
+      }
+      localStorage.setItem("openquiz-user-state:" + user.id, JSON.stringify(saved));
+    }, { database, unlock: options.unlock === true });
+  }
   return page;
 }
-const state = (page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key)), key);
+const state = (page) => page.evaluate(() => {
+  const session = JSON.parse(localStorage.getItem("openquiz-session"));
+  return JSON.parse(localStorage.getItem("openquiz-user-state:" + session.userId));
+});
 const goto = async (page, route, selector) => {
   await page.goto(base + route);
   await page.locator(selector).waitFor({ state: "visible" });
@@ -50,7 +66,7 @@ const clickRating = async (page, rating) => {
 };
 
 test("quiz resumes after reload and exit, keeps other drafts, submits once and restarts cleanly", async (t) => {
-  const page = await setup(t);
+  const page = await setup(t, { unlock: true });
   await goto(page, "/page/quiz.html?lesson=lesson-method", "[data-quiz-workspace]");
   await page.locator('[data-option-id="option-method-01-b"]').check({ force: true });
   await page.locator("[data-question-next]").click();
@@ -141,25 +157,28 @@ test("study and review preserve known cards and distinguish coverage from master
   assert.deepEqual((await state(page)).lessonProgress[0].knownFlashcardIds, database.initialUserState.lessonProgress[0].knownFlashcardIds);
 });
 
-test("corrupt and unavailable storage keep pages usable and display warnings", async (t) => {
+test("corrupt progress recovers without unlocking quizzes and unavailable storage shows a login error", async (t) => {
   const page = await setup(t);
-  await page.addInitScript((key) => localStorage.setItem(key, "{bad"), key);
-  await goto(page, "/page/quiz.html?lesson=lesson-method", "[data-quiz-workspace]");
+  await page.evaluate(() => {
+    const session = JSON.parse(localStorage.getItem("openquiz-session"));
+    localStorage.setItem("openquiz-user-state:" + session.userId, "{bad");
+  });
+  await goto(page, "/page/quiz.html?lesson=lesson-method", "[data-quiz-library]");
   assert.match(await page.locator("[data-storage-warning]").innerText(), /không đúng định dạng/);
+  assert.equal(await page.locator("[data-quiz-workspace]").isVisible(), false);
   const blocked = await page.context().newPage();
   await blocked.addInitScript(() => {
-    Storage.prototype.getItem = () => { throw new Error("blocked"); };
-    Storage.prototype.setItem = () => { throw new Error("blocked"); };
+    Storage.prototype.getItem = () => { throw new DOMException("blocked", "SecurityError"); };
+    Storage.prototype.setItem = () => { throw new DOMException("blocked", "SecurityError"); };
   });
-  await goto(blocked, "/page/study.html?lesson=lesson-method", "[data-study-workspace]");
-  await blocked.locator("[data-card-question]").waitFor({ state: "visible" });
-  assert.match(await blocked.locator("[data-storage-warning]").innerText(), /trang hiện tại/);
-  await clickRating(blocked, "review");
-  assert.equal(await blocked.locator("[data-card-position]").innerText(), "2");
+  await goto(blocked, "/page/study.html", "[data-auth-form]");
+  assert.match(blocked.url(), /login.html/);
+  await blocked.locator("[data-auth-error]").waitFor({ state: "visible" });
+  assert.match(await blocked.locator("[data-auth-error]").innerText(), /bộ nhớ cục bộ/);
 });
 
 test("changed pages fit desktop and phone widths without missing fonts", async (t) => {
-  const page = await setup(t);
+  const page = await setup(t, { unlock: true });
   for (const width of [1366, 390]) {
     await page.setViewportSize({ width, height: 900 });
     for (const [name, selector] of [["study", "[data-card-question]"], ["quiz", "[data-quiz-workspace]"], ["statistics", "[data-statistics-workspace]"]]) {
@@ -197,14 +216,14 @@ test("sidebar keeps desktop preference and supports mobile open, Escape and less
 });
 
 test("changing an answer preserves radio elements, keyboard focus and skips unchanged draft writes", async (t) => {
-  const page = await setup(t);
+  const page = await setup(t, { unlock: true });
   await goto(page, "/page/quiz.html?lesson=lesson-method", "[data-quiz-workspace]");
   await page.evaluate(() => {
     window.originalOptions = Array.from(document.querySelectorAll("[data-quiz-options] input"));
     window.userStateWrites = 0;
     const originalSetItem = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
-      if (key === "openquiz-user-state") window.userStateWrites++;
+      if (key.startsWith("openquiz-user-state:")) window.userStateWrites++;
       return originalSetItem.call(this, key, value);
     };
   });
@@ -226,4 +245,206 @@ test("changing an answer preserves radio elements, keyboard focus and skips unch
   assert.equal(await page.evaluate(() => window.userStateWrites), 3);
   await page.locator("[data-quiz-exit]").click();
   assert.equal(await page.evaluate(() => window.userStateWrites), 3);
+});
+
+async function registerThroughForm(page, email, name = "Người học") {
+  await goto(page, "/page/register.html", "[data-auth-form]");
+  await page.locator("#full-name").fill(name);
+  await page.locator("#email").fill(email);
+  await page.locator("#password").fill("Password123!");
+  await page.locator("#confirm-password").fill("Password123!");
+  await page.getByRole("button", { name: "Tạo tài khoản" }).click();
+  await page.locator("[data-card-question]").waitFor({ state: "visible" });
+}
+
+async function logoutThroughSidebar(page) {
+  await page.locator("[data-logout]").waitFor({ state: "visible" });
+  await page.locator("[data-logout]").click();
+  await page.locator("[data-auth-form]").waitFor({ state: "visible" });
+}
+
+test("protected pages redirect to login and preserve the intended local destination", async (t) => {
+  const page = await setup(t, { signedIn: false });
+  for (const name of ["study", "quiz", "statistics"]) {
+    await goto(page, `/page/${name}.html?lesson=lesson-method`, "[data-auth-form]");
+    assert.equal(new URL(page.url()).searchParams.get("next"), `${name}.html?lesson=lesson-method`);
+  }
+  await goto(page, "/page/register.html?next=quiz.html%3Flesson%3Dlesson-method", "[data-auth-form]");
+  await page.locator("#full-name").fill("Người mới");
+  await page.locator("#email").fill("next@example.com");
+  await page.locator("#password").fill("Password123!");
+  await page.locator("#confirm-password").fill("Password123!");
+  await page.getByRole("button", { name: "Tạo tài khoản" }).click();
+  await page.locator("[data-quiz-library]").waitFor({ state: "visible" });
+  assert.equal(await page.locator("[data-quiz-workspace]").isVisible(), false);
+  assert.match(await page.locator("[data-quiz-error]").innerText(), /học hết/);
+});
+
+test("registration validates confirmation and duplicate emails, login validates credentials and isolates accounts", async (t) => {
+  const page = await setup(t, { signedIn: false });
+  await goto(page, "/page/register.html", "[data-auth-form]");
+  await page.locator("#full-name").fill("Nguyễn Văn A");
+  await page.locator("#email").fill("learner@example.com");
+  await page.locator("#password").fill("Password123!");
+  await page.locator("#confirm-password").fill("Different123!");
+  await page.getByRole("button", { name: "Tạo tài khoản" }).click();
+  await page.locator("[data-auth-error]").waitFor({ state: "visible" });
+  assert.match(await page.locator("[data-auth-error]").innerText(), /chưa khớp/);
+  await page.locator("#confirm-password").fill("Password123!");
+  await page.getByRole("button", { name: "Tạo tài khoản" }).click();
+  await page.locator("[data-card-question]").waitFor({ state: "visible" });
+  assert.equal((await state(page)).quizAttempts.length, 0, "new accounts must not inherit demo attempts");
+  const accountA = await page.evaluate(() => JSON.parse(localStorage.getItem("openquiz-session")).userId);
+  await page.locator('[data-card-rating="review"]').click();
+  await page.waitForFunction(() => document.querySelector("[data-card-position]").textContent === "2");
+  await logoutThroughSidebar(page);
+  await goto(page, "/page/register.html", "[data-auth-form]");
+  await page.locator("#full-name").fill("Duplicate User");
+  await page.locator("#email").fill("LEARNER@example.com");
+  await page.locator("#password").fill("Password123!");
+  await page.locator("#confirm-password").fill("Password123!");
+  await page.getByRole("button", { name: "Tạo tài khoản" }).click();
+  await page.locator("[data-auth-error]").waitFor({ state: "visible" });
+  assert.match(await page.locator("[data-auth-error]").innerText(), /đã được đăng ký/);
+  await registerThroughForm(page, "other@example.com", "Tài khoản B");
+  const second = await state(page);
+  assert.equal(second.quizAttempts.length, 0);
+  assert.equal(second.lessonProgress[0].knownFlashcardIds.length + second.lessonProgress[0].reviewFlashcardIds.length, 0);
+  await logoutThroughSidebar(page);
+  await page.locator("#email").fill("learner@example.com");
+  await page.locator("#password").fill("Wrongpass123!");
+  await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
+  await page.locator("[data-auth-error]").waitFor({ state: "visible" });
+  assert.match(await page.locator("[data-auth-error]").innerText(), /không đúng/);
+  await page.locator("#password").fill("Password123!");
+  await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
+  await page.locator("[data-card-question]").waitFor({ state: "visible" });
+  const first = await state(page);
+  assert.equal(first.ownerId, accountA);
+  assert.equal(first.lessonProgress[0].reviewFlashcardIds.length, 1);
+  await page.reload();
+  await page.locator("[data-card-question]").waitFor({ state: "visible" });
+  const users = await page.evaluate(() => JSON.parse(localStorage.getItem("openquiz-users")));
+  assert.equal(users.length, 2);
+  assert.ok(!JSON.stringify(users).includes("Password123!"));
+  assert.notEqual(users[0].passwordHash, users[1].passwordHash);
+  assert.match(await page.locator("[data-account-name]").innerText(), /Nguyễn Văn A/);
+});
+
+test("quizzes require every flashcard rating, block direct URLs and relock after restarting a lesson", async (t) => {
+  const page = await setup(t, { signedIn: false });
+  await registerThroughForm(page, "locked@example.com");
+  await goto(page, "/page/quiz.html?lesson=lesson-method", "[data-quiz-library]");
+  const locked = page.locator('[data-quiz-library] [data-lesson-id="lesson-method"]');
+  assert.equal(await locked.getAttribute("data-quiz-locked"), "true");
+  assert.match(await locked.getAttribute("href"), /study.html/);
+  await locked.click();
+  await page.locator("[data-card-question]").waitFor({ state: "visible" });
+  await page.locator("[data-card-next]").click();
+  await page.locator("[data-card-next]").click();
+  await goto(page, "/page/quiz.html?lesson=lesson-method", "[data-quiz-library]");
+  assert.equal(await page.locator("[data-quiz-workspace]").isVisible(), false);
+  await goto(page, "/page/study.html?lesson=lesson-method", "[data-card-question]");
+  await page.locator("[data-card-previous]").click();
+  await page.locator("[data-card-previous]").click();
+  await clickRating(page, "review");
+  await clickRating(page, "known");
+  await clickRating(page, "review");
+  await page.locator("[data-result-dialog]").waitFor({ state: "visible" });
+  assert.equal(await page.locator("[data-continue-quiz]").isVisible(), true);
+  await page.locator("[data-continue-quiz]").click();
+  await page.locator("[data-quiz-workspace]").waitFor({ state: "visible" });
+  await page.reload();
+  await page.locator("[data-quiz-workspace]").waitFor({ state: "visible" });
+  await goto(page, "/page/study.html?lesson=lesson-method", "[data-card-question]");
+  await page.locator('[data-card-rating="known"]').click();
+  await page.locator("[data-result-dialog]").waitFor({ state: "visible" });
+  await page.locator("[data-study-restart]").click();
+  await goto(page, "/page/quiz.html?lesson=lesson-method", "[data-quiz-library]");
+  assert.equal(await page.locator("[data-quiz-workspace]").isVisible(), false);
+});
+
+test("auth pages fit phones and reject external redirect destinations", async (t) => {
+  const page = await setup(t, { signedIn: false });
+  for (const width of [320, 390, 1366]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ["login", "register"]) {
+      await goto(page, `/page/${route}.html`, "[data-auth-form]");
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    }
+  }
+  await goto(page, "/page/login.html?next=https://example.com/", "[data-auth-form]");
+  assert.equal(await page.evaluate(async () => (await import("/js/auth.js")).getNextPage()), "./study.html");
+  await page.screenshot({ path: path.join(os.tmpdir(), "openquiz-register-desktop.png"), fullPage: true });
+  await page.setViewportSize({ width: 390, height: 900 });
+  await goto(page, "/page/register.html", "[data-auth-form]");
+  await page.screenshot({ path: path.join(os.tmpdir(), "openquiz-register-mobile.png"), fullPage: true });
+});
+
+test("signing out in another tab redirects a protected page and cannot overwrite another user's progress", async (t) => {
+  const page = await setup(t);
+  await goto(page, "/page/study.html?lesson=lesson-method", "[data-card-question]");
+  const second = await page.context().newPage();
+  await second.goto(base + "/page/intro.html");
+  await second.evaluate(() => localStorage.removeItem("openquiz-session"));
+  await page.locator("[data-auth-form]").waitFor({ state: "visible" });
+  assert.match(page.url(), /login.html/);
+  const warning = await page.evaluate(async () => {
+    const data = await import("/js/data.js");
+    return data.writeUserState({ ownerId: "someone-else", lessonProgress: [], quizAttempts: [], activities: [] });
+  });
+  assert.match(warning, /Tài khoản đã thay đổi/);
+});
+
+test("an open quiz cannot submit or restore old completion after the lesson is restarted in another tab", async (t) => {
+  const page = await setup(t, { unlock: true });
+  await goto(page, "/page/quiz.html?lesson=lesson-method", "[data-quiz-workspace]");
+  for (const answer of ["option-method-01-b", "option-method-02-a", "option-method-03-c"]) {
+    await page.locator('[data-option-id="' + answer + '"]').check({ force: true });
+    if (answer !== "option-method-03-c") await page.locator("[data-question-next]").click();
+  }
+  const second = await page.context().newPage();
+  await second.goto(base + "/page/intro.html");
+  await second.evaluate(() => {
+    const session = JSON.parse(localStorage.getItem("openquiz-session"));
+    const key = "openquiz-user-state:" + session.userId;
+    const data = JSON.parse(localStorage.getItem(key));
+    data.lessonProgress[1].knownFlashcardIds = [];
+    data.lessonProgress[1].reviewFlashcardIds = [];
+    data.lessonProgress[1].status = "in_progress";
+    localStorage.setItem(key, JSON.stringify(data));
+  });
+  await page.locator("[data-question-next]").click();
+  await page.locator("[data-quiz-library]").waitFor({ state: "visible" });
+  const saved = await state(page);
+  assert.equal(saved.quizAttempts.length, 1);
+  assert.equal(saved.lessonProgress[1].knownFlashcardIds.length, 0);
+  await goto(page, "/page/quiz.html?lesson=lesson-method", "[data-quiz-library]");
+  assert.equal(await page.locator("[data-quiz-workspace]").isVisible(), false);
+});
+
+test("unreadable account data and failed storage writes do not silently create a session", async (t) => {
+  const page = await setup(t, { signedIn: false });
+  await goto(page, "/page/register.html", "[data-auth-form]");
+  await page.evaluate(() => localStorage.setItem("openquiz-users", "{broken"));
+  const message = await page.evaluate(async () => {
+    try {
+      await (await import("/js/auth.js")).registerUser("Người học", "broken@example.com", "Password123!", "Password123!");
+    } catch (error) { return error.message; }
+  });
+  assert.match(message, /tài khoản bị lỗi/);
+  assert.equal(await page.evaluate(() => localStorage.getItem("openquiz-users")), "{broken");
+  assert.equal(await page.evaluate(() => localStorage.getItem("openquiz-session")), null);
+  await page.evaluate(() => {
+    localStorage.removeItem("openquiz-users");
+    Storage.prototype.setItem = () => { throw new DOMException("quota", "QuotaExceededError"); };
+  });
+  await page.locator("#full-name").fill("Người học");
+  await page.locator("#email").fill("quota@example.com");
+  await page.locator("#password").fill("Password123!");
+  await page.locator("#confirm-password").fill("Password123!");
+  await page.getByRole("button", { name: "Tạo tài khoản" }).click();
+  await page.locator("[data-auth-error]").waitFor({ state: "visible" });
+  assert.match(await page.locator("[data-auth-error]").innerText(), /Không thể lưu tài khoản/);
+  assert.equal(await page.evaluate(() => localStorage.getItem("openquiz-session")), null);
 });

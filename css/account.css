@@ -1,0 +1,35 @@
+/* Tài khoản dùng chung bảng màu và nút của ứng dụng. */
+.oq-auth-page { min-height: 100vh; }
+.oq-auth { width: min(100% - 2rem, 29rem); margin: 0 auto; padding: 2.5rem 0; }
+.oq-auth__brand { display: block; width: fit-content; margin: 0 auto 1.5rem; color: var(--oq-primary); font-size: 1.6rem; font-weight: 800; text-decoration: none; }
+.oq-auth__panel { padding: 2rem; border: 1px solid var(--oq-border); border-radius: var(--oq-radius-xl); background: var(--oq-surface); }
+.oq-auth__eyebrow { color: var(--oq-text-muted); font-size: .7rem; font-weight: 700; letter-spacing: .08em; }
+.oq-auth h1 { margin: .6rem 0; font-size: 2rem; }
+.oq-auth__panel > p:not(.oq-auth__eyebrow) { color: var(--oq-text-muted); font-size: .95rem; }
+.oq-auth__form { display: grid; gap: .55rem; margin-top: 1.5rem; }
+.oq-auth__form label { font-weight: 600; font-size: .9rem; }
+.oq-auth__form label:not(:first-child) { margin-top: .6rem; }
+.oq-auth__form input { width: 100%; min-width: 0; }
+.oq-auth__form button { margin-top: 1rem; width: 100%; }
+.oq-auth__switch { margin-top: 1.5rem; text-align: center; }
+.oq-auth__switch a { color: var(--oq-primary); font-weight: 600; }
+.oq-auth__note { margin-top: 1.2rem; text-align: center; font-size: .8rem; color: var(--oq-text-muted); }
+.oq-auth .oq-auth__error { margin-top: 1rem; padding: .75rem; color: var(--oq-error); background: var(--oq-error-bg); border-radius: var(--oq-radius-sm); }
+.oq-sidebar__nav { overflow-y: auto; min-height: 0; }
+.oq-sidebar__account { flex-shrink: 0; margin-top: auto; padding: .75rem; border-top: 1px solid var(--oq-border); }
+.oq-sidebar__account-name { margin: 0 .75rem .5rem; font-size: .85rem; font-weight: 600; overflow-wrap: anywhere; }
+.oq-sidebar__account button { width: 100%; text-align: left; }
+.oq-app-shell[data-sidebar-collapsed="true"] .oq-sidebar__account-name { display: none; }
+.oq-intro__account { position: absolute; z-index: 10; top: 1rem; right: max(1rem, 3vw); display: flex; align-items: center; gap: .6rem; }
+.oq-intro__account a { font-size: .9rem; }
+.oq-quiz-lesson-card.is-locked { border-style: dashed; }
+[data-auth-required]:not([data-authenticated]) .oq-app-shell { visibility: hidden; }
+@media (max-width: 47.999rem) {
+  .oq-app-shell[data-sidebar-collapsed="true"] .oq-sidebar__account-name { display: block; }
+}
+@media (max-width: 30rem) {
+  .oq-auth { padding: 1.25rem 0; }
+  .oq-auth__panel { padding: 1.4rem; }
+  .oq-intro__account { top: .65rem; right: .65rem; gap: .4rem; }
+  .oq-intro__account a { font-size: .8rem; padding: .5rem .7rem; }
+}

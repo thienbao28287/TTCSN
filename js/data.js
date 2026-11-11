@@ -1,3 +1,5 @@
+import { getCurrentUser } from "./auth.js";
+
 const MOCK_DATA_URL = "../mockData/mockdata.json";
 const USER_STATE_KEY = "openquiz-user-state";
 
@@ -309,12 +311,37 @@ export function normalizeUserState(value, database) {
   return state;
 }
 
+export function createEmptyUserState(database, ownerId) {
+  return {
+    ownerId: ownerId,
+    activeCourseId: database.courses[0] ? database.courses[0].id : null,
+    activeLessonId: null, lessonProgress: [], quizAttempts: [], activities: [], quizDrafts: [],
+  };
+}
+
+export function getUserStateKey() {
+  const user = getCurrentUser();
+  return user ? USER_STATE_KEY + ":" + user.id : USER_STATE_KEY;
+}
+
+export function canTakeQuiz(database, state, lesson) {
+  if (!lesson || !getQuizForLesson(database, lesson)) {
+    return false;
+  }
+  return getStudyMetrics(database, lesson, getLessonProgress(state, lesson.id)).allStudied;
+}
+
 export function readUserState(database) {
-  let state = database.initialUserState;
+  const user = getCurrentUser();
+  let initialState = database.initialUserState;
+  if (user) {
+    initialState = createEmptyUserState(database, user.id);
+  }
+  let state = initialState;
   let warning = "";
   let stored = null;
   try {
-    stored = localStorage.getItem(USER_STATE_KEY);
+    stored = localStorage.getItem(getUserStateKey());
   } catch (error) {
     warning = "Không thể đọc bộ nhớ cục bộ. Tiến độ và bài làm chỉ được giữ trong trang hiện tại.";
   }
@@ -323,10 +350,13 @@ export function readUserState(database) {
     if (stored !== null) {
       state = JSON.parse(stored);
     }
+    if (user && state.ownerId !== user.id) {
+      throw new Error("Tiến độ không thuộc tài khoản hiện tại.");
+    }
     state = normalizeUserState(state, database);
   } catch (error) {
     warning = "Tiến độ đã lưu không đúng định dạng. Đang sử dụng dữ liệu mặc định.";
-    state = normalizeUserState(database.initialUserState, database);
+    state = normalizeUserState(initialState, database);
   }
   return { state: state, warning: warning };
 }
@@ -334,7 +364,11 @@ export function readUserState(database) {
 // Trả thông báo lỗi để trang hiển thị khi không thể lưu.
 export function writeUserState(state) {
   try {
-    localStorage.setItem(USER_STATE_KEY, JSON.stringify(state));
+    const user = getCurrentUser();
+    if ((state.ownerId && (!user || state.ownerId !== user.id)) || (user && state.ownerId !== user.id)) {
+      return "Tài khoản đã thay đổi. Hãy tải lại trang trước khi tiếp tục.";
+    }
+    localStorage.setItem(getUserStateKey(), JSON.stringify(state));
     return "";
   } catch (error) {
     return "Không thể lưu vào bộ nhớ cục bộ. Thay đổi mới chỉ được giữ trong trang hiện tại.";
