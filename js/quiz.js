@@ -21,6 +21,7 @@ const elements = {
   position: document.querySelector("[data-question-position]"),
   total: document.querySelector("[data-question-total]"),
   answeredCount: document.querySelector("[data-answered-count]"),
+  answeredTotal: document.querySelector("[data-answered-total]"),
   progress: document.querySelector("[data-quiz-progress]"),
   progressFill: document.querySelector("[data-quiz-progress-fill]"),
   questionContent: document.querySelector("[data-question-content]"),
@@ -140,7 +141,12 @@ function getLibraryCardStatus(quiz, lesson) {
     };
   }
   if (!canTakeQuiz(database, userState, lesson)) {
-    return { label: "Chưa mở khóa", className: "is-locked", score: "Cần học hết thẻ của bài này", action: "Học bài để mở khóa" };
+    return {
+      label: "Chưa mở khóa",
+      className: "is-locked",
+      score: "Cần đánh giá tất cả thẻ của bài này",
+      action: "Học bài để mở khóa",
+    };
   }
   const signature = getQuizSignature(database, quiz);
   const draft = getQuizDraft(userState, quiz, getQuizQuestions(database, quiz), signature);
@@ -285,6 +291,14 @@ function showLibrary(updateHistory, message) {
   }
 }
 
+function renderAnswerProgress() {
+  const count = answers.length;
+  const total = currentQuestions.length;
+  elements.answeredCount.textContent = count;
+  elements.progress.setAttribute("aria-valuenow", count);
+  elements.progressFill.style.width = count / total * 100 + "%";
+}
+
 function handleAnswerChange(event) {
   const input = event.target;
   if (submitted || input.type !== "radio") {
@@ -295,7 +309,7 @@ function handleAnswerChange(event) {
     return;
   }
   saveDraft();
-  elements.answeredCount.textContent = answers.length;
+  renderAnswerProgress();
   hideFeedback();
   const options = elements.options.querySelectorAll(".oq-quiz-option");
   for (let i = 0; i < options.length; i++) {
@@ -342,13 +356,11 @@ function renderQuestion() {
   const position = currentIndex + 1;
   elements.position.textContent = position;
   elements.total.textContent = total;
-  elements.answeredCount.textContent = answers.length;
+  elements.answeredTotal.textContent = total;
   elements.questionLabel.textContent = "Câu " + position;
   elements.questionContent.textContent = question.content;
-  elements.progress.setAttribute("aria-valuemin", "1");
   elements.progress.setAttribute("aria-valuemax", total);
-  elements.progress.setAttribute("aria-valuenow", position);
-  elements.progressFill.style.width = position / total * 100 + "%";
+  renderAnswerProgress();
   elements.previous.disabled = currentIndex === 0;
   elements.nextLabel.textContent = "Câu tiếp theo";
   if (currentIndex === total - 1) {
@@ -424,7 +436,7 @@ function openQuiz(lessonId, updateHistory) {
   }
   userState = savedState;
   if (!canTakeQuiz(database, userState, lesson)) {
-    showLibrary(false, "Bạn cần học hết các thẻ của bài này trước khi làm kiểm tra.");
+    showLibrary(false, "Hãy đánh giá tất cả thẻ để mở bài kiểm tra.");
     updateUrl(null, true);
     return;
   }
@@ -509,7 +521,7 @@ function submitQuiz() {
   }
   userState = savedState;
   if (!canTakeQuiz(database, userState, lesson)) {
-    showLibrary(true, "Tiến độ bài học đã thay đổi. Hãy học hết bài trước khi kiểm tra.");
+    showLibrary(true, "Tiến độ bài học đã thay đổi. Hãy đánh giá tất cả thẻ để mở lại bài kiểm tra.");
     return;
   }
   if (submitted) {
@@ -599,7 +611,15 @@ function bindEvents() {
   });
   elements.resultClose.addEventListener("click", closeResult);
   elements.restart.addEventListener("click", restartQuiz);
-  elements.startOver.addEventListener("click", restartQuiz);
+  elements.startOver.addEventListener("click", function () {
+    if (answers.length > 0) {
+      const confirmed = window.confirm("Xóa các câu trả lời và làm lại từ đầu?");
+      if (!confirmed) {
+        return;
+      }
+    }
+    restartQuiz();
+  });
   elements.review.addEventListener("click", function () {
     closeResult();
     currentIndex = 0;

@@ -523,11 +523,17 @@
 }
 
 /* Intro page */
+.oq-intro-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
 .oq-intro {
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: 100svh;
+  flex: 1;
   place-items: center;
   padding: clamp(var(--oq-space-16), 8vh, var(--oq-space-24)) var(--oq-gutter);
   overflow: hidden;
@@ -614,7 +620,6 @@
 
 .oq-intro__title-line {
   display: block;
-  white-space: nowrap;
 }
 
 .oq-intro__signal {
@@ -1011,8 +1016,6 @@ width: 2rem;
 
 /* Study application shell */
 .oq-study-page {
-  min-width: 20rem;
-  overflow-x: hidden;
   background: var(--oq-bg-subtle);
 }
 
@@ -1404,13 +1407,17 @@ width: 2rem;
 }
 
 .oq-study-card {
+  display: grid;
   width: min(100%, 66rem);
   min-height: clamp(22rem, 48vh, 29rem);
   margin: var(--oq-space-6) auto 0;
 }
 
 .oq-flashcard--controlled .oq-flashcard__inner {
+  position: relative;
+  inset: auto;
   width: 100%;
+  min-width: 0;
   padding: 0;
   color: inherit;
   background: transparent;
@@ -1434,7 +1441,13 @@ width: 2rem;
 }
 
 .oq-flashcard--controlled .oq-flashcard__face {
+  position: relative;
+  inset: auto;
+  grid-area: 1 / 1;
+  min-width: 0;
   padding: clamp(var(--oq-space-8), 6vw, var(--oq-space-16));
+  overflow: visible;
+  overflow-wrap: anywhere;
   background: var(--oq-surface-solid);
   border-radius: var(--oq-radius-2xl);
   border-color: var(--oq-border);
@@ -1492,6 +1505,8 @@ width: 2rem;
   display: inline-flex;
   align-items: center;
   gap: var(--oq-space-2);
+  color: var(--oq-text-muted);
+  font-size: var(--oq-body-sm);
 }
 
 .oq-study-card__hint .oq-icon {
@@ -1594,7 +1609,9 @@ width: 2rem;
 .oq-result-modal {
   width: min(42rem, calc(100% - 2rem));
   max-width: none;
+  max-height: calc(100dvh - 2rem);
   padding: 0;
+  overflow: auto;
   color: var(--oq-text);
   background: var(--oq-surface-solid);
   border: 1px solid var(--oq-border-strong);
@@ -1732,8 +1749,6 @@ width: 2rem;
 
 /* Quiz application */
 .oq-quiz-page {
-  min-width: 20rem;
-  overflow-x: hidden;
   background: var(--oq-bg-subtle);
 }
 
@@ -2322,8 +2337,6 @@ a.oq-quiz-lesson-card:hover {
 
 /* Statistics application */
 .oq-statistics-page {
-  min-width: 20rem;
-  overflow-x: hidden;
   background: var(--oq-bg-subtle);
 }
 
@@ -2377,6 +2390,7 @@ a.oq-quiz-lesson-card:hover {
 .oq-statistics__workspace {
   width: min(100%, 80rem);
   margin-inline: auto;
+  container: statistics / inline-size;
 }
 
 .oq-statistics__notice {
@@ -2510,6 +2524,7 @@ a.oq-quiz-lesson-card:hover {
 
 .oq-stat-panel__header {
   display: flex;
+  flex-wrap: wrap;
   align-items: start;
   justify-content: space-between;
   gap: var(--oq-space-5);
@@ -2535,7 +2550,6 @@ a.oq-quiz-lesson-card:hover {
 .oq-lesson-progress__legend {
   display: flex;
   flex-wrap: wrap;
-  flex: 0 0 auto;
   align-items: center;
   gap: var(--oq-space-4);
   color: var(--oq-text-muted);
@@ -2679,8 +2693,9 @@ a.oq-quiz-lesson-card:hover {
 }
 
 .oq-course-overview__content {
-  display: grid;
-  grid-template-columns: auto minmax(8rem, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: var(--oq-space-6);
   margin-top: auto;
@@ -2724,6 +2739,8 @@ a.oq-quiz-lesson-card:hover {
 
 .oq-course-overview__details {
   display: grid;
+  flex: 1 1 8rem;
+  min-width: 0;
   gap: var(--oq-space-4);
 }
 

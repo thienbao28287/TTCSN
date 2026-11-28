@@ -103,7 +103,7 @@
               <p class="oq-quiz__eyebrow">Thư viện kiểm tra</p>
               <h1 id="quiz-library-title">Chọn bài để kiểm tra</h1>
               <p class="oq-quiz-library__description">
-                Học hết các thẻ của từng bài để mở khóa bài kiểm tra tương ứng.
+                Hãy đánh giá tất cả thẻ của một bài để mở bài kiểm tra tương ứng.
               </p>
             </div>
             <p class="oq-quiz-library__count">
@@ -127,18 +127,22 @@
               <h1 id="quiz-title" data-quiz-title>Trắc nghiệm phương thức</h1>
             </div>
             <div class="oq-quiz__status" aria-live="polite">
-              <strong
-                ><span data-question-position>1</span>/<span data-question-total
-                  >3</span
-                ></strong
-              >
-              <span><span data-answered-count>0</span> câu đã trả lời</span>
+              <strong>
+                Câu <span data-question-position>1</span>/<span data-question-total>3</span>
+              </strong>
+              <span>
+                Đã trả lời <span data-answered-count>0</span>/<span data-answered-total>3</span>
+              </span>
             </div>
           </header>
 
           <p class="oq-quiz__notice" role="status" data-draft-notice hidden></p>
           <div class="oq-quiz__draft-actions">
-            <button class="oq-btn oq-btn--outline oq-btn--flat" type="button" data-quiz-start-over>
+            <button
+              class="oq-btn oq-btn--outline oq-btn--flat"
+              type="button"
+              data-quiz-start-over
+            >
               Làm lại từ đầu
             </button>
           </div>
@@ -146,10 +150,10 @@
           <div
             class="oq-quiz__progress"
             role="progressbar"
-            aria-label="Tiến độ bài kiểm tra"
-            aria-valuemin="1"
+            aria-label="Số câu đã trả lời"
+            aria-valuemin="0"
             aria-valuemax="3"
-            aria-valuenow="1"
+            aria-valuenow="0"
             data-quiz-progress
           >
             <span data-quiz-progress-fill></span>

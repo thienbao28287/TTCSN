@@ -3,8 +3,6 @@ html {
 }
 
 body {
-  min-width: 20rem;
-  overflow-x: hidden;
   color: var(--oq-text-body);
   background: var(--oq-bg);
   font-family: var(--oq-font-body);

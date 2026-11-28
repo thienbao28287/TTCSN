@@ -17,18 +17,53 @@
         <p class="oq-auth__eyebrow">HỌC VÀ GHI NHỚ MỖI NGÀY</p>
         <h1 id="auth-title">Đăng nhập</h1>
         <p>Tiếp tục bài học và tiến độ đã lưu của bạn.</p>
-        <p class="oq-auth__error" role="alert" tabindex="-1" data-auth-error hidden></p>
+        <p
+          class="oq-auth__error"
+          role="alert"
+          tabindex="-1"
+          data-auth-error
+          hidden
+        ></p>
         <form class="oq-auth__form" data-auth-form="login">
           <label for="email">Email</label>
-          <input class="oq-input" id="email" name="email" type="email" autocomplete="username" maxlength="254" required />
+          <input
+            class="oq-input"
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            maxlength="254"
+            required
+          />
           <label for="password">Mật khẩu</label>
-          <input class="oq-input" id="password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" aria-describedby="password-help" required />
+          <input
+            class="oq-input"
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            minlength="8"
+            maxlength="128"
+            aria-describedby="password-help"
+            required
+          />
           <small id="password-help">Mật khẩu từ 8 đến 128 ký tự.</small>
-          <button class="oq-btn oq-btn--primary oq-btn--lg oq-btn--flat" type="submit">Đăng nhập</button>
+          <button
+            class="oq-btn oq-btn--primary oq-btn--lg oq-btn--flat"
+            type="submit"
+          >
+            Đăng nhập
+          </button>
         </form>
-        <p class="oq-auth__switch">Chưa có tài khoản? <a href="./register.html" data-auth-switch>Đăng ký</a></p>
+        <p class="oq-auth__switch">
+          Chưa có tài khoản?
+          <a href="./register.html" data-auth-switch>Đăng ký</a>
+        </p>
       </section>
-      <p class="oq-auth__note">Tài khoản và tiến độ được lưu trên trình duyệt này. Xóa dữ liệu trình duyệt sẽ xóa thông tin đã lưu.</p>
+      <p class="oq-auth__note">
+        Tài khoản và tiến độ được lưu trên trình duyệt này. Xóa dữ liệu trình
+        duyệt sẽ xóa thông tin đã lưu.
+      </p>
       <noscript><p>Bạn cần bật JavaScript để sử dụng tài khoản.</p></noscript>
     </main>
     <script type="module" src="../js/auth-page.js"></script>

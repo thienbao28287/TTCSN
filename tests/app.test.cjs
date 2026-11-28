@@ -68,12 +68,16 @@ const clickRating = async (page, rating) => {
 test("quiz resumes after reload and exit, keeps other drafts, submits once and restarts cleanly", async (t) => {
   const page = await setup(t, { unlock: true });
   await goto(page, "/page/quiz.html?lesson=lesson-method", "[data-quiz-workspace]");
+  const progress = page.locator("[data-quiz-progress]");
+  assert.equal(await progress.getAttribute("aria-valuenow"), "0");
   await page.locator('[data-option-id="option-method-01-b"]').check({ force: true });
+  assert.equal(await progress.getAttribute("aria-valuenow"), "1");
   await page.locator("[data-question-next]").click();
+  assert.equal(await progress.getAttribute("aria-valuenow"), "1");
   await page.reload();
   await page.locator("[data-draft-notice]").waitFor({ state: "visible" });
-  assert.equal(await page.locator("[data-question-position]").innerText(), "2");
-  assert.equal(await page.locator("[data-answered-count]").innerText(), "1");
+  assert.equal(await page.locator("[data-question-position]").textContent(), "2");
+  assert.equal(await page.locator("[data-answered-count]").textContent(), "1");
   await page.locator("[data-question-previous]").click();
   assert.equal(await page.locator("input:checked").inputValue(), "option-method-01-b");
   await page.locator("[data-quiz-exit]").click();
@@ -100,20 +104,28 @@ test("quiz resumes after reload and exit, keeps other drafts, submits once and r
   await page.locator("[data-question-next]").click();
   assert.equal((await state(page)).quizAttempts.length, 2);
   await page.locator("[data-quiz-restart]").click();
-  assert.equal(await page.locator("[data-answered-count]").innerText(), "0");
+  assert.equal(await page.locator("[data-answered-count]").textContent(), "0");
   assert.equal((await state(page)).quizDrafts.length, 2);
   await page.locator('[data-option-id="option-method-01-b"]').check({ force: true });
-  await page.locator("[data-quiz-start-over]").click();
+  const startOver = page.locator("[data-quiz-start-over]");
+  const pendingDrafts = (await state(page)).quizDrafts;
+  page.once("dialog", (dialog) => dialog.dismiss());
+  await startOver.click();
+  assert.equal(await page.locator("[data-answered-count]").textContent(), "1");
+  assert.deepEqual((await state(page)).quizDrafts, pendingDrafts);
+  page.once("dialog", (dialog) => dialog.accept());
+  await startOver.click();
   await page.reload();
   await page.locator("[data-quiz-workspace]").waitFor({ state: "visible" });
-  assert.equal(await page.locator("[data-answered-count]").innerText(), "0");
-  assert.equal(await page.locator("[data-question-position]").innerText(), "1");
+  assert.equal(await page.locator("[data-answered-count]").textContent(), "0");
+  assert.equal(await progress.getAttribute("aria-valuenow"), "0");
+  assert.equal(await page.locator("[data-question-position]").textContent(), "1");
 });
 
 test("study and review preserve known cards and distinguish coverage from mastery", async (t) => {
   const page = await setup(t);
   await goto(page, "/page/study.html?lesson=lesson-method", "[data-study-workspace]");
-  assert.equal(await page.locator("[data-card-total]").innerText(), "10");
+  await page.locator("[data-card-total]").filter({ hasText: /^10$/ }).waitFor({ state: "visible" });
   await clickRating(page, "review");
   await clickRating(page, "known");
   await clickRating(page, "review");
@@ -122,8 +134,14 @@ test("study and review preserve known cards and distinguish coverage from master
   }
   await page.locator("[data-result-dialog]").waitFor({ state: "visible" });
   assert.equal(await page.locator("[data-result-percentage]").innerText(), "80%");
+  await page.setViewportSize({ width: 390, height: 364 });
+  const resultDialog = page.locator("[data-result-dialog]");
+  const resultAction = page.locator("[data-continue-quiz]");
+  assert.equal(await resultDialog.evaluate((dialog) => dialog.scrollWidth <= dialog.clientWidth), true);
+  await resultAction.scrollIntoViewIfNeeded();
+  const button = await resultAction.boundingBox();
+  assert.ok(button.y >= 0 && button.y + button.height <= 364);
   await page.setViewportSize({ width: 390, height: 900 });
-  assert.equal(await page.locator("[data-result-dialog]").evaluate((dialog) => dialog.scrollWidth <= dialog.clientWidth), true);
   await page.screenshot({ path: path.join(os.tmpdir(), "openquiz-review-result-390.png"), fullPage: true });
   await page.setViewportSize({ width: 1366, height: 900 });
   let saved = await state(page);
@@ -134,11 +152,9 @@ test("study and review preserve known cards and distinguish coverage from master
   assert.deepEqual(await lesson.locator(".oq-progress-row strong").allInnerTexts(), ["100%", "80%", "20%", "Chưa làm"]);
   assert.equal(await page.locator("[data-course-percentage]").innerText(), "50%");
   await lesson.getByRole("link", { name: "Ôn 2 thẻ chưa nhớ" }).click();
-  await page.locator('[data-card-rating="known"]').waitFor({ state: "visible" });
-  assert.equal(await page.locator("[data-card-total]").innerText(), "2");
+  await page.locator("[data-card-total]").filter({ hasText: /^2$/ }).waitFor({ state: "visible" });
   await page.reload();
-  await page.locator('[data-card-rating="known"]').waitFor({ state: "visible" });
-  assert.equal(await page.locator("[data-card-total]").innerText(), "2");
+  await page.locator("[data-card-total]").filter({ hasText: /^2$/ }).waitFor({ state: "visible" });
   await clickRating(page, "known");
   assert.equal(await page.locator("[data-result-dialog]").isVisible(), false);
   assert.match(await page.locator("[data-card-question]").innerText(), /Giá trị trả về/);
@@ -181,15 +197,54 @@ test("corrupt progress recovers without unlocking quizzes and unavailable storag
   assert.match(await blocked.locator("[data-auth-error]").innerText(), /bộ nhớ cục bộ/);
 });
 
-test("changed pages fit desktop and phone widths without missing fonts", async (t) => {
-  const page = await setup(t, { unlock: true });
-  for (const width of [1366, 390]) {
-    await page.setViewportSize({ width, height: 900 });
-    for (const [name, selector] of [["study", "[data-card-question]"], ["quiz", "[data-quiz-workspace]"], ["statistics", "[data-statistics-workspace]"]]) {
-      await goto(page, `/page/${name}.html?lesson=lesson-method`, selector);
-      await page.locator("[data-sidebar]").waitFor({ state: "attached" });
-      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `${name} at ${width}px`);
-      if (name === "study" || name === "statistics") {
+test("all pages reflow on narrow, short, tablet, and desktop viewports", async (t) => {
+  const signedIn = await setup(t, { unlock: true });
+  const guest = await setup(t, { signedIn: false });
+  await signedIn.goto(base + "/page/intro.html");
+  await signedIn.evaluate(() => localStorage.setItem("openquiz-sidebar-collapsed", "false"));
+
+  const routes = [
+    [guest, "intro.html", ".oq-intro__content"],
+    [guest, "login.html", "[data-auth-form]"],
+    [guest, "register.html", "[data-auth-form]"],
+    [signedIn, "study.html?lesson=lesson-method", "[data-card-question]"],
+    [signedIn, "quiz.html", "[data-quiz-library-grid]"],
+    [signedIn, "quiz.html?lesson=lesson-method", "[data-quiz-workspace]"],
+    [signedIn, "statistics.html", "[data-statistics-workspace]"],
+  ];
+  for (const [width, height] of [[280, 560], [390, 900], [760, 364], [768, 460], [1025, 680], [1366, 900]]) {
+    await guest.setViewportSize({ width, height });
+    await signedIn.setViewportSize({ width, height });
+    for (const [page, route, selector] of routes) {
+      await goto(page, "/page/" + route, selector);
+      const scenario = `${route} at ${width} × ${height}px`;
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, scenario);
+      if (route === "intro.html") {
+        const nav = await page.locator(".oq-intro__account").boundingBox();
+        const content = await page.locator(".oq-intro__content").boundingBox();
+        assert.ok(nav.y + nav.height <= content.y, scenario);
+        if (height === 364) {
+          const start = await page.locator(".oq-intro__cta").boundingBox();
+          assert.ok(start.y + start.height <= height, scenario);
+        }
+      }
+      if (route === "login.html" && height === 364) {
+        const submit = await page.locator("[data-auth-form] button[type=submit]").boundingBox();
+        assert.ok(submit.y + submit.height <= height, scenario);
+      }
+      if (selector === "[data-quiz-workspace]") {
+        const answered = page.locator(".oq-quiz__status > span");
+        await answered.waitFor({ state: "visible" });
+        assert.equal((await answered.textContent()).trim(), "Đã trả lời 0/3", scenario);
+      }
+      if (route === "statistics.html") {
+        const panelsFit = await page.locator(".oq-stat-panel").evaluateAll((panels) =>
+          panels.every((panel) => panel.scrollWidth <= panel.clientWidth + 1)
+        );
+        assert.equal(panelsFit, true, scenario);
+      }
+      if ((width === 390 || width === 1366) && page === signedIn && route !== "quiz.html") {
+        const name = route.split(".")[0];
         await page.screenshot({ path: path.join(os.tmpdir(), `openquiz-${name}-${width}.png`), fullPage: true });
       }
     }
@@ -281,7 +336,7 @@ test("protected pages redirect to login and preserve the intended local destinat
   await page.getByRole("button", { name: "Tạo tài khoản" }).click();
   await page.locator("[data-quiz-library]").waitFor({ state: "visible" });
   assert.equal(await page.locator("[data-quiz-workspace]").isVisible(), false);
-  assert.match(await page.locator("[data-quiz-error]").innerText(), /học hết/);
+  assert.match(await page.locator("[data-quiz-error]").innerText(), /đánh giá tất cả thẻ/);
 });
 
 test("registration validates confirmation and duplicate emails, login validates credentials and isolates accounts", async (t) => {
@@ -338,6 +393,8 @@ test("registration validates confirmation and duplicate emails, login validates 
 test("quizzes require every flashcard rating, block direct URLs and relock after restarting a lesson", async (t) => {
   const page = await setup(t, { signedIn: false });
   await registerThroughForm(page, "locked@example.com");
+  await goto(page, "/page/statistics.html", "[data-statistics-workspace]");
+  assert.deepEqual(await page.locator(".oq-lesson-progress__summary").allTextContents(), ["Chưa học", "Chưa học"]);
   await goto(page, "/page/quiz.html?lesson=lesson-method", "[data-quiz-library]");
   const locked = page.locator('[data-quiz-library] [data-lesson-id="lesson-method"]');
   assert.equal(await locked.getAttribute("data-quiz-locked"), "true");

@@ -1,8 +1,25 @@
 /* Tài khoản dùng chung bảng màu và nút của ứng dụng. */
-.oq-auth-page { min-height: 100vh; }
-.oq-auth { width: min(100% - 2rem, 29rem); margin: 0 auto; padding: 2.5rem 0; }
-.oq-auth__brand { display: block; width: fit-content; margin: 0 auto 1.5rem; color: var(--oq-primary); font-size: 1.6rem; font-weight: 800; text-decoration: none; }
-.oq-auth__panel { padding: 2rem; border: 1px solid var(--oq-border); border-radius: var(--oq-radius-xl); background: var(--oq-surface); }
+.oq-auth {
+  width: min(100% - 2rem, 29rem);
+  margin-inline: auto;
+  padding-block: clamp(0.625rem, 4svh, 2.5rem);
+}
+.oq-auth__brand {
+  display: block;
+  width: fit-content;
+  margin: 0 auto clamp(0.5rem, 2svh, 1.5rem);
+  color: var(--oq-primary);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.oq-auth__panel {
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--oq-border);
+  border-radius: var(--oq-radius-xl);
+  background: var(--oq-surface);
+}
 .oq-auth__eyebrow { color: var(--oq-text-muted); font-size: .7rem; font-weight: 700; letter-spacing: .08em; }
 .oq-auth h1 { margin: .6rem 0; font-size: 2rem; }
 .oq-auth__panel > p:not(.oq-auth__eyebrow) { color: var(--oq-text-muted); font-size: .95rem; }
@@ -20,7 +37,14 @@
 .oq-sidebar__account-name { margin: 0 .75rem .5rem; font-size: .85rem; font-weight: 600; overflow-wrap: anywhere; }
 .oq-sidebar__account button { width: 100%; text-align: left; }
 .oq-app-shell[data-sidebar-collapsed="true"] .oq-sidebar__account-name { display: none; }
-.oq-intro__account { position: absolute; z-index: 10; top: 1rem; right: max(1rem, 3vw); display: flex; align-items: center; gap: .6rem; }
+.oq-intro__account {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem var(--oq-gutter) 0;
+}
 .oq-intro__account a { font-size: .9rem; }
 .oq-quiz-lesson-card.is-locked { border-style: dashed; }
 [data-auth-required]:not([data-authenticated]) .oq-app-shell { visibility: hidden; }
@@ -28,8 +52,20 @@
   .oq-app-shell[data-sidebar-collapsed="true"] .oq-sidebar__account-name { display: block; }
 }
 @media (max-width: 30rem) {
-  .oq-auth { padding: 1.25rem 0; }
-  .oq-auth__panel { padding: 1.4rem; }
-  .oq-intro__account { top: .65rem; right: .65rem; gap: .4rem; }
-  .oq-intro__account a { font-size: .8rem; padding: .5rem .7rem; }
+  .oq-intro__account { padding-top: 0.65rem; gap: 0.4rem; }
+  .oq-intro__account a { font-size: 0.8rem; padding-inline: 0.7rem; }
+}
+@media (max-height: 36rem) {
+  .oq-auth { padding-block: 0.625rem; }
+  .oq-auth__brand { font-size: 1.4rem; }
+  .oq-auth__panel { padding-block: 0.875rem; }
+  .oq-auth__eyebrow { display: none; }
+  .oq-auth h1 { margin: 0 0 0.25rem; font-size: 1.75rem; }
+  .oq-auth__form { gap: 0.3rem; margin-top: 0.75rem; }
+  .oq-auth__form label:not(:first-child) { margin-top: 0.15rem; }
+  .oq-auth__form input,
+  .oq-auth__form button { min-height: 2.75rem; }
+  .oq-auth__form button { margin-top: 0.25rem; }
+  .oq-auth__switch,
+  .oq-auth__note { margin-top: 0.75rem; }
 }

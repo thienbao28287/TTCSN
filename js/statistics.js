@@ -146,11 +146,14 @@ function createLessonProgress(statistics, index) {
 
   const summary = document.createElement("p");
   summary.className = "oq-lesson-progress__summary";
-  summary.textContent = "Đang học";
-  if (metrics.allKnown) {
+  if (metrics.studiedCount === 0) {
+    summary.textContent = "Chưa học";
+  } else if (metrics.allKnown) {
     summary.textContent = "Đã nhớ hết";
   } else if (metrics.allStudied) {
     summary.textContent = "Đã học hết · Cần ôn thêm";
+  } else {
+    summary.textContent = "Đang học";
   }
   bars.append(summary);
   if (metrics.reviewCount > 0) {

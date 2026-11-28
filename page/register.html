@@ -17,22 +17,73 @@
         <p class="oq-auth__eyebrow">HỌC VÀ GHI NHỚ MỖI NGÀY</p>
         <h1 id="auth-title">Đăng ký</h1>
         <p>Tạo tài khoản để lưu hành trình học của riêng bạn.</p>
-        <p class="oq-auth__error" role="alert" tabindex="-1" data-auth-error hidden></p>
+        <p
+          class="oq-auth__error"
+          role="alert"
+          tabindex="-1"
+          data-auth-error
+          hidden
+        ></p>
         <form class="oq-auth__form" data-auth-form="register">
           <label for="full-name">Họ và tên</label>
-          <input class="oq-input" id="full-name" name="fullName" autocomplete="name" minlength="2" maxlength="80" required />
+          <input
+            class="oq-input"
+            id="full-name"
+            name="fullName"
+            autocomplete="name"
+            minlength="2"
+            maxlength="80"
+            required
+          />
           <label for="email">Email</label>
-          <input class="oq-input" id="email" name="email" type="email" autocomplete="username" maxlength="254" required />
+          <input
+            class="oq-input"
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            maxlength="254"
+            required
+          />
           <label for="password">Mật khẩu</label>
-          <input class="oq-input" id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" aria-describedby="password-help" required />
+          <input
+            class="oq-input"
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            minlength="8"
+            maxlength="128"
+            aria-describedby="password-help"
+            required
+          />
           <small id="password-help">Mật khẩu từ 8 đến 128 ký tự.</small>
           <label for="confirm-password">Nhập lại mật khẩu</label>
-          <input class="oq-input" id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required />
-          <button class="oq-btn oq-btn--primary oq-btn--lg oq-btn--flat" type="submit">Tạo tài khoản</button>
+          <input
+            class="oq-input"
+            id="confirm-password"
+            name="confirmPassword"
+            type="password"
+            autocomplete="new-password"
+            minlength="8"
+            maxlength="128"
+            required
+          />
+          <button
+            class="oq-btn oq-btn--primary oq-btn--lg oq-btn--flat"
+            type="submit"
+          >
+            Tạo tài khoản
+          </button>
         </form>
-        <p class="oq-auth__switch">Đã có tài khoản? <a href="./login.html" data-auth-switch>Đăng nhập</a></p>
+        <p class="oq-auth__switch">
+          Đã có tài khoản? <a href="./login.html" data-auth-switch>Đăng nhập</a>
+        </p>
       </section>
-      <p class="oq-auth__note">Tài khoản và tiến độ được lưu trên trình duyệt này. Xóa dữ liệu trình duyệt sẽ xóa thông tin đã lưu.</p>
+      <p class="oq-auth__note">
+        Tài khoản và tiến độ được lưu trên trình duyệt này. Xóa dữ liệu trình
+        duyệt sẽ xóa thông tin đã lưu.
+      </p>
       <noscript><p>Bạn cần bật JavaScript để sử dụng tài khoản.</p></noscript>
     </main>
     <script type="module" src="../js/auth-page.js"></script>
