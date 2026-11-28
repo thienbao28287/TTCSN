@@ -678,10 +678,6 @@
     gap: var(--oq-space-5);
   }
 
-  .oq-quiz-library__header h1 {
-    font-size: clamp(2.1rem, 8vw, 3.25rem);
-  }
-
   .oq-quiz-library__description {
     font-size: var(--oq-body-md);
   }
@@ -700,10 +696,6 @@
     display: grid;
     gap: var(--oq-space-4);
     margin-bottom: var(--oq-space-5);
-  }
-
-  .oq-quiz__heading h1 {
-    font-size: clamp(1.8rem, 7vw, 2.65rem);
   }
 
   .oq-quiz__status {
@@ -788,10 +780,6 @@
 
   .oq-quiz-lesson-card__footer {
     align-items: end;
-  }
-
-  .oq-quiz__heading h1 {
-    font-size: clamp(1.65rem, 8vw, 2.1rem);
   }
 
   .oq-quiz-question {
@@ -928,10 +916,6 @@
     display: grid;
     align-items: start;
     gap: var(--oq-space-5);
-  }
-
-  .oq-statistics__intro h1 {
-    font-size: clamp(2.25rem, 11vw, 3.5rem);
   }
 
   .oq-statistics__intro > div > p {

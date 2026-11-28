@@ -2038,7 +2038,7 @@
   max-width: 46rem;
   margin: 0;
   font-family: var(--oq-font-display);
-  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  font-size: clamp(1.75rem, 1rem + 2.4vw, 3.25rem);
   line-height: 1;
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -2232,7 +2232,7 @@ a.oq-quiz-lesson-card:hover {
   max-width: 48rem;
   margin: 0;
   font-family: var(--oq-font-display);
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(1.5rem, 0.875rem + 1.85vw, 2.5rem);
   line-height: 1.05;
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -2617,7 +2617,7 @@ a.oq-quiz-lesson-card:hover {
   max-width: 48rem;
   margin: 0;
   font-family: var(--oq-font-display);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-size: clamp(1.75rem, 1rem + 2.4vw, 3.25rem);
   line-height: 0.98;
   font-weight: 700;
   letter-spacing: -0.035em;
