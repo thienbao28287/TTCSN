@@ -138,45 +138,47 @@
                 </div>
               </header>
 
-              <div class="oq-course-overview__content">
-                <div
-                  class="oq-course-overview__ring"
-                  role="progressbar"
-                  aria-label="Tỷ lệ bài đã nhớ hết toàn bộ thẻ"
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                  aria-valuenow="0"
-                  data-course-progress
-                >
-                  <span data-course-percentage>0%</span>
+              <div class="oq-course-overview__body">
+                <div class="oq-course-overview__content">
+                  <div
+                    class="oq-course-overview__ring"
+                    role="progressbar"
+                    aria-label="Tỷ lệ bài đã nhớ hết toàn bộ thẻ"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                    data-course-progress
+                  >
+                    <span data-course-percentage>0%</span>
+                  </div>
+
+                  <dl class="oq-course-overview__details">
+                    <div>
+                      <dt>
+                        <span class="is-complete" aria-hidden="true"></span>Đã
+                        nhớ hết
+                      </dt>
+                      <dd><strong data-course-completed>0</strong> bài</dd>
+                    </div>
+                    <div>
+                      <dt>
+                        <span class="is-remaining" aria-hidden="true"></span>Cần
+                        học / ôn
+                      </dt>
+                      <dd><strong data-course-remaining>0</strong> bài</dd>
+                    </div>
+                  </dl>
                 </div>
 
-                <dl class="oq-course-overview__details">
-                  <div>
-                    <dt>
-                      <span class="is-complete" aria-hidden="true"></span>Đã nhớ
-                      hết
-                    </dt>
-                    <dd><strong data-course-completed>0</strong> bài</dd>
-                  </div>
-                  <div>
-                    <dt>
-                      <span class="is-remaining" aria-hidden="true"></span>Cần
-                      học / ôn
-                    </dt>
-                    <dd><strong data-course-remaining>0</strong> bài</dd>
-                  </div>
-                </dl>
+                <a
+                  class="oq-btn oq-btn--primary oq-btn--flat oq-course-overview__cta"
+                  href="./study.html"
+                  data-continue-learning
+                >
+                  Tiếp tục học
+                  <span class="oq-icon oq-icon--arrow" aria-hidden="true"></span>
+                </a>
               </div>
-
-              <a
-                class="oq-btn oq-btn--primary oq-btn--flat oq-course-overview__cta"
-                href="./study.html"
-                data-continue-learning
-              >
-                Tiếp tục học
-                <span class="oq-icon oq-icon--arrow" aria-hidden="true"></span>
-              </a>
             </section>
           </div>
 

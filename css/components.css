@@ -2023,6 +2023,7 @@
 .oq-quiz-library {
   width: min(100%, 74rem);
   margin-inline: auto;
+  container: quiz-library / inline-size;
   /* padding-top: clamp(var(--oq-space-10), 7vh, var(--oq-space-20));
   */
 }
@@ -2070,8 +2071,8 @@
 
 .oq-quiz-library__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--oq-space-5);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--oq-space-4);
   margin-top: clamp(var(--oq-space-8), 5vw, var(--oq-space-12));
 }
 
@@ -2079,8 +2080,8 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: var(--oq-space-5);
-  padding: clamp(var(--oq-space-5), 3vw, var(--oq-space-8));
+  gap: var(--oq-space-3);
+  padding: var(--oq-space-4);
   color: var(--oq-text-body);
   background: var(--oq-surface-solid);
   border: 1px solid var(--oq-border);
@@ -2115,11 +2116,12 @@ a.oq-quiz-lesson-card:hover {
 
 .oq-quiz-lesson-card__footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--oq-space-4);
+  gap: var(--oq-space-2) var(--oq-space-3);
   margin-top: auto;
-  padding-top: var(--oq-space-5);
+  padding-top: var(--oq-space-3);
   border-top: 1px solid var(--oq-border);
 }
 
@@ -2164,9 +2166,10 @@ a.oq-quiz-lesson-card:hover {
 .oq-quiz-lesson-card h2 {
   margin: 0;
   font-family: var(--oq-font-display);
-  font-size: clamp(1.65rem, 3vw, 2.35rem);
-  letter-spacing: -0.035em;
-  line-height: 1.1;
+  font-size: var(--oq-heading-md);
+  letter-spacing: -0.02em;
+  line-height: var(--oq-leading-heading);
+  overflow-wrap: anywhere;
 }
 
 .oq-quiz-lesson-card__description {
@@ -2832,9 +2835,15 @@ a.oq-quiz-lesson-card:hover {
 }
 
 .oq-course-overview {
-  display: flex;
+  display: grid;
   grid-column: span 4;
-  flex-direction: column;
+  align-self: start;
+  gap: var(--oq-space-6);
+}
+
+.oq-course-overview__body {
+  display: grid;
+  gap: var(--oq-space-6);
 }
 
 .oq-course-overview__content {
@@ -2843,8 +2852,6 @@ a.oq-quiz-lesson-card:hover {
   justify-content: center;
   align-items: center;
   gap: var(--oq-space-6);
-  margin-top: auto;
-  padding-top: var(--oq-space-8);
 }
 
 .oq-course-overview__ring {
@@ -2884,7 +2891,6 @@ a.oq-quiz-lesson-card:hover {
 
 .oq-course-overview__details {
   display: grid;
-  flex: 1 1 8rem;
   min-width: 0;
   gap: var(--oq-space-4);
 }
@@ -2919,7 +2925,6 @@ a.oq-quiz-lesson-card:hover {
 
 .oq-course-overview__cta {
   width: 100%;
-  margin-top: var(--oq-space-8);
 }
 
 .oq-course-overview__cta .oq-icon {
