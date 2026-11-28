@@ -12,8 +12,19 @@
     {
       "id": "course-oop",
       "title": "Lập trình hướng đối tượng",
-      "description": "Kiến thức nền tảng về lập trình hướng đối tượng.",
-      "lessonIds": ["lesson-class", "lesson-method"]
+      "description": "Tìm hiểu OOP với Java, từ lớp và đối tượng đến SOLID và các mẫu thiết kế.",
+      "lessonIds": [
+        "lesson-class",
+        "lesson-encapsulation",
+        "lesson-inheritance",
+        "lesson-polymorphism",
+        "lesson-abstraction",
+        "lesson-method",
+        "lesson-solid-foundations",
+        "lesson-composition",
+        "lesson-factory-method",
+        "lesson-observer"
+      ]
     }
   ],
   "lessons": [
@@ -21,325 +32,4027 @@
       "id": "lesson-class",
       "courseId": "course-oop",
       "order": 1,
-      "title": "Lớp và đối tượng",
-      "description": "Tìm hiểu khái niệm lớp, đối tượng và thuộc tính.",
-      "durationMinutes": 12,
+      "title": "Tư duy OOP, Lớp (Class) & Đối tượng (Object)",
+      "shortTitle": "Lớp và đối tượng",
+      "description": "Nhận diện đối tượng, trạng thái, hành vi và cách khởi tạo đối tượng.",
+      "durationMinutes": 18,
       "difficulty": "Cơ bản",
       "flashcardIds": [
+        "card-class-v2-01",
         "card-class-01",
         "card-class-02",
         "card-class-03",
+        "card-class-v2-05",
         "card-class-04",
-        "card-class-05",
+        "card-class-v2-07",
         "card-class-06",
-        "card-class-07",
-        "card-class-08",
-        "card-class-09",
-        "card-class-10"
+        "card-class-v2-09",
+        "card-class-v2-10"
       ],
       "quizId": "quiz-class"
     },
     {
-      "id": "lesson-method",
+      "id": "lesson-encapsulation",
       "courseId": "course-oop",
       "order": 2,
-      "title": "Phương thức và hành vi",
-      "description": "Tìm hiểu cách đối tượng thực hiện hành vi thông qua phương thức.",
-      "durationMinutes": 15,
+      "title": "Tính đóng gói (Encapsulation) & Access Modifiers",
+      "shortTitle": "Đóng gói",
+      "description": "Bảo vệ trạng thái đối tượng bằng phạm vi truy cập, getter và phương thức nghiệp vụ.",
+      "durationMinutes": 20,
       "difficulty": "Cơ bản",
       "flashcardIds": [
-        "card-method-01",
-        "card-method-02",
-        "card-method-03",
-        "card-method-04",
-        "card-method-05",
-        "card-method-06",
-        "card-method-07",
-        "card-method-08",
+        "card-encapsulation-01",
+        "card-encapsulation-v2-02",
+        "card-encapsulation-03",
+        "card-encapsulation-v2-04",
+        "card-encapsulation-02",
+        "card-encapsulation-v2-06",
+        "card-encapsulation-v2-07",
+        "card-encapsulation-v2-08",
+        "card-encapsulation-04",
+        "card-encapsulation-v2-10"
+      ],
+      "quizId": "quiz-encapsulation"
+    },
+    {
+      "id": "lesson-inheritance",
+      "courseId": "course-oop",
+      "order": 3,
+      "title": "Tính kế thừa (Inheritance) & Tái sử dụng",
+      "shortTitle": "Kế thừa",
+      "description": "Phân biệt quan hệ is-a và has-a, sử dụng super và tái sử dụng đúng hành vi.",
+      "durationMinutes": 20,
+      "difficulty": "Cơ bản",
+      "flashcardIds": [
+        "card-inheritance-01",
+        "card-inheritance-03",
+        "card-inheritance-06",
+        "card-inheritance-v2-04",
+        "card-inheritance-09",
+        "card-inheritance-v2-06",
+        "card-inheritance-v2-07",
+        "card-inheritance-v2-08",
+        "card-inheritance-v2-09",
+        "card-inheritance-04"
+      ],
+      "quizId": "quiz-inheritance"
+    },
+    {
+      "id": "lesson-polymorphism",
+      "courseId": "course-oop",
+      "order": 4,
+      "title": "Tính đa hình (Polymorphism) — Overloading & Overriding",
+      "shortTitle": "Đa hình",
+      "description": "Phân biệt nạp chồng, ghi đè và cách Java chọn phương thức khi chạy.",
+      "durationMinutes": 20,
+      "difficulty": "Trung cấp",
+      "flashcardIds": [
+        "card-polymorphism-01",
+        "card-polymorphism-v2-02",
+        "card-polymorphism-v2-03",
+        "card-polymorphism-v2-04",
+        "card-polymorphism-v2-05",
+        "card-polymorphism-v2-06",
+        "card-polymorphism-03",
+        "card-polymorphism-v2-08",
+        "card-polymorphism-v2-09",
+        "card-polymorphism-10"
+      ],
+      "quizId": "quiz-polymorphism"
+    },
+    {
+      "id": "lesson-abstraction",
+      "courseId": "course-oop",
+      "order": 5,
+      "title": "Tính trừu tượng (Abstraction) — Abstract Class & Interface",
+      "shortTitle": "Trừu tượng hóa",
+      "description": "Chọn lớp trừu tượng hoặc interface để mô hình hóa hợp đồng hành vi.",
+      "durationMinutes": 22,
+      "difficulty": "Trung cấp",
+      "flashcardIds": [
+        "card-abstraction-01",
+        "card-abstraction-02",
+        "card-abstraction-v2-03",
+        "card-abstraction-v2-04",
+        "card-abstraction-08",
+        "card-abstraction-v2-06",
+        "card-abstraction-07",
+        "card-abstraction-10",
+        "card-abstraction-03",
+        "card-abstraction-v2-10"
+      ],
+      "quizId": "quiz-abstraction"
+    },
+    {
+      "id": "lesson-method",
+      "courseId": "course-oop",
+      "order": 6,
+      "title": "Thành viên static, Hằng số & Vòng đời đối tượng",
+      "shortTitle": "Static & hằng số",
+      "description": "Phân biệt dữ liệu cấp lớp, hằng số và các giai đoạn trong vòng đời đối tượng.",
+      "durationMinutes": 20,
+      "difficulty": "Trung cấp",
+      "flashcardIds": [
         "card-method-09",
-        "card-method-10"
+        "card-method-v2-02",
+        "card-method-v2-03",
+        "card-method-v2-04",
+        "card-method-v2-05",
+        "card-method-v2-06",
+        "card-method-v2-07",
+        "card-method-v2-08",
+        "card-method-v2-09",
+        "card-method-v2-10"
       ],
       "quizId": "quiz-method"
+    },
+    {
+      "id": "lesson-solid-foundations",
+      "courseId": "course-oop",
+      "order": 7,
+      "title": "Nguyên lý SOLID (Phần 1: SRP, OCP, LSP)",
+      "shortTitle": "SOLID 1",
+      "description": "Áp dụng ba nguyên lý đầu của SOLID vào việc tách trách nhiệm và mở rộng hành vi.",
+      "durationMinutes": 22,
+      "difficulty": "Nâng cao",
+      "flashcardIds": [
+        "card-solid-foundations-v2-01",
+        "card-solid-foundations-v2-02",
+        "card-solid-foundations-v2-03",
+        "card-solid-foundations-v2-04",
+        "card-solid-foundations-v2-05",
+        "card-solid-foundations-v2-06",
+        "card-solid-foundations-v2-07",
+        "card-solid-foundations-v2-08",
+        "card-solid-foundations-v2-09",
+        "card-solid-foundations-v2-10"
+      ],
+      "quizId": "quiz-solid-foundations"
+    },
+    {
+      "id": "lesson-composition",
+      "courseId": "course-oop",
+      "order": 8,
+      "title": "Nguyên lý SOLID (Phần 2: ISP, DIP) & Liên kết đối tượng",
+      "shortTitle": "SOLID 2",
+      "description": "Áp dụng ISP, DIP, DI và phân biệt liên kết, tập hợp, hợp thành.",
+      "durationMinutes": 24,
+      "difficulty": "Nâng cao",
+      "flashcardIds": [
+        "card-composition-v2-01",
+        "card-composition-v2-02",
+        "card-composition-v2-03",
+        "card-composition-v2-04",
+        "card-composition-v2-05",
+        "card-composition-v2-06",
+        "card-composition-v2-07",
+        "card-composition-v2-08",
+        "card-composition-08",
+        "card-composition-v2-10"
+      ],
+      "quizId": "quiz-composition"
+    },
+    {
+      "id": "lesson-factory-method",
+      "courseId": "course-oop",
+      "order": 9,
+      "title": "Design Patterns cơ bản trong OOP (Creational & Structural)",
+      "shortTitle": "Tạo & cấu trúc",
+      "description": "Nhận diện các mẫu khởi tạo và cấu trúc thường dùng trong thiết kế Java.",
+      "durationMinutes": 24,
+      "difficulty": "Nâng cao",
+      "flashcardIds": [
+        "card-factory-method-v2-01",
+        "card-factory-method-v2-02",
+        "card-factory-method-v2-03",
+        "card-factory-method-v2-04",
+        "card-factory-method-01",
+        "card-factory-method-v2-06",
+        "card-factory-method-v2-07",
+        "card-factory-method-v2-08",
+        "card-factory-method-v2-09",
+        "card-factory-method-v2-10"
+      ],
+      "quizId": "quiz-factory-method"
+    },
+    {
+      "id": "lesson-observer",
+      "courseId": "course-oop",
+      "order": 10,
+      "title": "Design Patterns cơ bản (Behavioral) & Thực hành thiết kế OOP",
+      "shortTitle": "Mẫu hành vi",
+      "description": "Nhận diện các mẫu hành vi và áp dụng tư duy OOP khi phân tích bài toán.",
+      "durationMinutes": 24,
+      "difficulty": "Nâng cao",
+      "flashcardIds": [
+        "card-observer-v2-01",
+        "card-observer-v2-02",
+        "card-observer-v2-03",
+        "card-observer-01",
+        "card-observer-03",
+        "card-observer-v2-06",
+        "card-observer-v2-07",
+        "card-observer-v2-08",
+        "card-observer-v2-09",
+        "card-observer-v2-10"
+      ],
+      "quizId": "quiz-observer"
     }
   ],
   "flashcards": [
     {
+      "id": "card-class-v2-01",
+      "lessonId": "lesson-class",
+      "front": "Lập trình hướng đối tượng (OOP) là gì?",
+      "back": "Phương pháp tổ chức mã nguồn xoay quanh các \"đối tượng\" kết hợp dữ liệu (thuộc tính) và hành vi (phương thức), giúp mô phỏng thế giới thực và dễ bảo trì.",
+      "example": "Trong BankAccount, balance lưu số dư và deposit() cập nhật số dư theo quy tắc."
+    },
+    {
       "id": "card-class-01",
       "lessonId": "lesson-class",
-      "front": "Lớp là gì?",
-      "back": "Lớp là một khuôn mẫu dùng để định nghĩa thuộc tính và hành vi chung cho các đối tượng.",
-      "example": "Lớp Student có thể chứa thuộc tính name và phương thức study()."
+      "front": "Class (Lớp) là gì?",
+      "back": "Bản thiết kế hoặc khuôn mẫu định nghĩa cấu trúc (thuộc tính) và hành vi (phương thức) chung cho các đối tượng cùng loại.",
+      "example": "Class SinhVien định nghĩa ten, diem và phương thức hienThiThongTin()."
     },
     {
       "id": "card-class-02",
       "lessonId": "lesson-class",
-      "front": "Đối tượng là gì?",
-      "back": "Đối tượng là một thể hiện cụ thể được tạo ra từ một lớp.",
-      "example": "studentA là một đối tượng được tạo từ lớp Student."
+      "front": "Object (Đối tượng) là gì?",
+      "back": "Thể hiện (instance) cụ thể được tạo ra từ một Class tại runtime, có trạng thái (giá trị thuộc tính) và hành vi riêng.",
+      "example": "new SinhVien(\"An\") tạo một đối tượng sinh viên cụ thể."
     },
     {
       "id": "card-class-03",
       "lessonId": "lesson-class",
-      "front": "Thuộc tính của đối tượng là gì?",
-      "back": "Thuộc tính lưu dữ liệu mô tả trạng thái của từng đối tượng. Các đối tượng cùng lớp có thể có giá trị thuộc tính khác nhau.",
-      "example": "Trong lớp Student, name và age có thể là thuộc tính của mỗi sinh viên."
+      "front": "Thuộc tính (Attribute / Field) là gì?",
+      "back": "Biến nằm bên trong lớp dùng để lưu trữ trạng thái hoặc dữ liệu đặc trưng của đối tượng.",
+      "example": "private double diem; khai báo trường lưu điểm của mỗi SinhVien."
+    },
+    {
+      "id": "card-class-v2-05",
+      "lessonId": "lesson-class",
+      "front": "Phương thức (Method) là gì?",
+      "back": "Hàm định nghĩa bên trong lớp, mô tả hành động hoặc thao tác mà đối tượng có thể thực hiện.",
+      "example": "sv.datDiem(8.5) gọi phương thức để cập nhật điểm của sinh viên sv."
     },
     {
       "id": "card-class-04",
       "lessonId": "lesson-class",
-      "front": "Hàm khởi tạo dùng để làm gì?",
-      "back": "Hàm khởi tạo thiết lập trạng thái ban đầu của đối tượng. Trong Java, hàm khởi tạo có tên trùng với tên lớp.",
-      "example": "Student(String name) { this.name = name; } gán tên ban đầu cho sinh viên."
+      "front": "Constructor (Hàm khởi tạo) là gì?",
+      "back": "Constructor chạy trong quá trình tạo đối tượng để gán giá trị ban đầu và thiết lập trạng thái hợp lệ. Trong Java, constructor trùng tên lớp và không khai báo kiểu trả về.",
+      "example": "SinhVien(String ten) { this.ten = ten; } gán tên khi tạo sinh viên."
     },
     {
-      "id": "card-class-05",
+      "id": "card-class-v2-07",
       "lessonId": "lesson-class",
-      "front": "Từ khóa new làm gì trong Java?",
-      "back": "new tạo một đối tượng mới và gọi hàm khởi tạo tương ứng để thiết lập giá trị ban đầu.",
-      "example": "Student an = new Student(\"An\"); tạo một đối tượng Student rồi lưu tham chiếu vào biến an."
+      "front": "Default Constructor và Parameterized Constructor khác nhau thế nào?",
+      "back": "Trong Java, default constructor là constructor không tham số do trình biên dịch cung cấp khi lớp không khai báo constructor nào. Constructor có tham số nhận dữ liệu để thiết lập trạng thái ban đầu.",
+      "example": "class Sach { } có constructor mặc định. Sach(String tua) là constructor nhận tham số."
     },
     {
       "id": "card-class-06",
       "lessonId": "lesson-class",
-      "front": "Từ khóa this chỉ đối tượng nào?",
-      "back": "Trong phương thức của đối tượng hoặc hàm khởi tạo, this chỉ đối tượng hiện tại. Nó giúp phân biệt thuộc tính với tham số trùng tên.",
-      "example": "Trong this.name = name, this.name là thuộc tính và name ở vế phải là tham số."
+      "front": "Từ khóa this (hoặc self trong Python) dùng để làm gì?",
+      "back": "Tham chiếu tới chính đối tượng hiện tại đang gọi phương thức hoặc constructor, giúp phân biệt biến instance với tham số trùng tên.",
+      "example": "Trong this.ten = ten, vế trái là trường của đối tượng và vế phải là tham số."
     },
     {
-      "id": "card-class-07",
+      "id": "card-class-v2-09",
       "lessonId": "lesson-class",
-      "front": "Hai đối tượng cùng lớp có dùng chung thuộc tính không?",
-      "back": "Mỗi đối tượng có dữ liệu riêng cho các thuộc tính của đối tượng. Thay đổi thuộc tính đó ở một đối tượng sẽ không đổi giá trị của đối tượng khác.",
-      "example": "Nếu an và binh là hai đối tượng Student khác nhau, đổi tên của an sẽ không đổi tên của binh."
+      "front": "Điểm khác biệt giữa Class và Object trong bộ nhớ là gì?",
+      "back": "Class mô tả cấu trúc/hành vi chung (thường chỉ tồn tại một bản định nghĩa/metadata), còn mỗi Object cấp phát vùng nhớ riêng cho dữ liệu trạng thái của nó.",
+      "example": "Hai biến trỏ tới hai đối tượng SinhVien khác nhau có thể lưu hai điểm khác nhau."
     },
     {
-      "id": "card-class-08",
+      "id": "card-class-v2-10",
       "lessonId": "lesson-class",
-      "front": "Gán biến đối tượng cho biến khác có tạo bản sao không?",
-      "back": "Trong Java, phép gán sao chép tham chiếu. Sau khi gán, hai biến có thể trỏ đến cùng một đối tượng.",
-      "example": "Student other = an; khiến other và an cùng trỏ tới đối tượng sinh viên đã tạo."
+      "front": "Khi nào nên tách một thực thể thành Class riêng?",
+      "back": "Khi thực thể có tập dữ liệu và hành vi gắn chặt với nhau, có vòng đời/trạng thái riêng, hoặc cần tái sử dụng ở nhiều nơi.",
+      "example": "Tách PhieuMuon thành lớp riêng khi phiếu cần lưu hạn trả, danh sách sách và xử lý trả sách."
     },
     {
-      "id": "card-class-09",
-      "lessonId": "lesson-class",
-      "front": "Biến tham chiếu có giá trị null nghĩa là gì?",
-      "back": "null nghĩa là biến chưa trỏ tới đối tượng nào. Dùng biến đó để gọi phương thức của đối tượng sẽ gây NullPointerException trong Java.",
-      "example": "Nếu Student an = null; thì gọi an.study() sẽ gây lỗi khi chạy."
+      "id": "card-encapsulation-01",
+      "lessonId": "lesson-encapsulation",
+      "front": "Tính đóng gói (Encapsulation) là gì?",
+      "back": "Cơ chế che giấu trạng thái nội bộ của đối tượng và chỉ cho phép truy cập/thay đổi qua các phương thức công khai có kiểm soát.",
+      "example": "BankAccount cung cấp napTien() và rutTien() để kiểm soát mọi thay đổi số dư."
     },
     {
-      "id": "card-class-10",
-      "lessonId": "lesson-class",
-      "front": "Vì sao nên khai báo thuộc tính là private?",
-      "back": "private giới hạn truy cập trực tiếp vào thuộc tính. Lớp có thể kiểm soát cách đọc hoặc thay đổi giá trị qua các phương thức.",
-      "example": "Khai báo private int age; rồi dùng setAge(...) để kiểm tra tuổi trước khi cập nhật."
+      "id": "card-encapsulation-v2-02",
+      "lessonId": "lesson-encapsulation",
+      "front": "Tại sao không nên để các thuộc tính ở trạng thái public trực tiếp?",
+      "back": "Vì mã bên ngoài có thể gán giá trị sai logic (như tuổi âm, số dư âm) làm phá vỡ tính toàn vẹn dữ liệu của đối tượng.",
+      "example": "private int tuoi; kết hợp với setTuoi(…) giúp từ chối tuổi âm."
     },
     {
-      "id": "card-method-01",
-      "lessonId": "lesson-method",
-      "front": "Phương thức là gì?",
-      "back": "Phương thức dùng để mô tả hành động hoặc hành vi mà đối tượng thuộc lớp đó có thể thực hiện.",
-      "example": "Phương thức study() mô tả hành động học của một sinh viên."
+      "id": "card-encapsulation-03",
+      "lessonId": "lesson-encapsulation",
+      "front": "Getter là gì?",
+      "back": "Phương thức dùng để đọc giá trị của một thuộc tính riêng tư (private) từ bên ngoài lớp.",
+      "example": "public String getTen() { return ten; } cho phép đọc tên sinh viên."
     },
     {
-      "id": "card-method-02",
-      "lessonId": "lesson-method",
-      "front": "Tham số của phương thức là gì?",
-      "back": "Tham số là biến được khai báo trong phương thức để nhận dữ liệu khi gọi phương thức.",
-      "example": "Trong void setName(String name), name là tham số. Khi gọi setName(\"An\"), giá trị được truyền vào là \"An\"."
+      "id": "card-encapsulation-v2-04",
+      "lessonId": "lesson-encapsulation",
+      "front": "Setter là gì?",
+      "back": "Phương thức dùng để cập nhật giá trị thuộc tính riêng tư, thường kèm logic kiểm tra tính hợp lệ (validation).",
+      "example": "setDiem(8.5) lưu điểm sau khi kiểm tra điểm nằm trong đoạn từ 0 đến 10."
     },
     {
-      "id": "card-method-03",
-      "lessonId": "lesson-method",
-      "front": "Giá trị trả về là gì?",
-      "back": "Giá trị trả về là kết quả mà phương thức gửi lại cho nơi đã gọi nó.",
-      "example": "getName() có thể trả về tên của đối tượng."
+      "id": "card-encapsulation-02",
+      "lessonId": "lesson-encapsulation",
+      "front": "private modifier có phạm vi truy cập như thế nào?",
+      "back": "Chỉ truy cập được từ bên trong chính lớp khai báo thành viên đó.",
+      "example": "private int soDu; được đọc qua account.getSoDu() từ lớp bên ngoài."
     },
     {
-      "id": "card-method-04",
-      "lessonId": "lesson-method",
-      "front": "Gọi phương thức của một đối tượng như thế nào?",
-      "back": "Trong Java, dùng tên biến tham chiếu, dấu chấm và tên phương thức. Truyền dữ liệu trong cặp ngoặc nếu phương thức yêu cầu.",
-      "example": "an.study() gọi phương thức study() trên đối tượng mà biến an đang tham chiếu."
+      "id": "card-encapsulation-v2-06",
+      "lessonId": "lesson-encapsulation",
+      "front": "public modifier có ý nghĩa gì?",
+      "back": "Thành viên có thể được truy cập từ bất kỳ đâu trong chương trình (tùy quy tắc ngôn ngữ/module).",
+      "example": "public void napTien(int soTien) công khai thao tác nạp tiền khi lớp cũng truy cập được."
     },
     {
-      "id": "card-method-05",
-      "lessonId": "lesson-method",
-      "front": "Kiểu trả về void có ý nghĩa gì?",
-      "back": "void cho biết phương thức thực hiện một thao tác mà không trả giá trị về nơi gọi.",
-      "example": "void printName() có thể in tên sinh viên. Nơi gọi không lấy được một giá trị từ an.printName()."
+      "id": "card-encapsulation-v2-07",
+      "lessonId": "lesson-encapsulation",
+      "front": "protected modifier thường dùng cho mục đích gì?",
+      "back": "Cho phép truy cập trong cùng package/module (tùy ngôn ngữ) và đặc biệt là ở các lớp con (subclass) kế thừa.",
+      "example": "Lớp cha khai báo protected void validate() để lớp con có thể dùng trong xử lý."
     },
     {
-      "id": "card-method-06",
-      "lessonId": "lesson-method",
-      "front": "Getter dùng để làm gì?",
-      "back": "Getter là phương thức dùng để đọc giá trị hoặc lấy thông tin của đối tượng.",
-      "example": "String getName() { return this.name; } trả về tên của sinh viên."
+      "id": "card-encapsulation-v2-08",
+      "lessonId": "lesson-encapsulation",
+      "front": "Package-private trong Java và internal trong C# có phạm vi gì?",
+      "back": "Trong Java, thành viên không ghi access modifier có quyền truy cập trong cùng package. Trong C#, internal giới hạn truy cập trong cùng assembly, nhưng không phải quyền mặc định của mọi thành viên.",
+      "example": "Trong package school, trường int soLuong; không có modifier có quyền truy cập theo package."
     },
     {
-      "id": "card-method-07",
-      "lessonId": "lesson-method",
-      "front": "Setter dùng để làm gì?",
-      "back": "Setter là phương thức dùng để cập nhật thuộc tính. Nó có thể kiểm tra dữ liệu đầu vào trước khi thay đổi trạng thái.",
-      "example": "setAge(int age) có thể từ chối giá trị âm trước khi gán vào this.age."
+      "id": "card-encapsulation-04",
+      "lessonId": "lesson-encapsulation",
+      "front": "Có nên lúc nào cũng tạo cả Getter và Setter cho mọi thuộc tính không?",
+      "back": "Không; nếu thuộc tính chỉ đọc sau khi khởi tạo hoặc không nên sửa tự do, chỉ nên cung cấp getter hoặc phương thức nghiệp vụ cụ thể.",
+      "example": "Chỉ cung cấp getMaDon() nếu mã đơn được thiết lập lúc khởi tạo và không được sửa."
     },
     {
-      "id": "card-method-08",
-      "lessonId": "lesson-method",
-      "front": "Phương thức có thể thay đổi trạng thái đối tượng thế nào?",
-      "back": "Phương thức có thể cập nhật thuộc tính của đối tượng đang thực hiện lời gọi.",
-      "example": "Với đối tượng giỏ hàng, addItem() có thể tăng thuộc tính itemCount thêm 1."
+      "id": "card-encapsulation-v2-10",
+      "lessonId": "lesson-encapsulation",
+      "front": "Encapsulation khác Data Hiding ở điểm nào?",
+      "back": "Data hiding là ẩn giấu dữ liệu nội bộ, còn encapsulation rộng hơn: đóng gói cả dữ liệu và phương thức vào một đơn vị và kiểm soát giao diện tương tác.",
+      "example": "private che trường soDu, còn napTien() và rutTien() thể hiện giao diện của cả lớp."
+    },
+    {
+      "id": "card-inheritance-01",
+      "lessonId": "lesson-inheritance",
+      "front": "Tính kế thừa (Inheritance) là gì?",
+      "back": "Cơ chế cho phép một lớp con (subclass/child) nhận thuộc tính và phương thức từ lớp cha (superclass/parent), đồng thời mở rộng hoặc tùy biến thêm.",
+      "example": "class Cho extends DongVat { } khai báo Cho là lớp con của DongVat."
+    },
+    {
+      "id": "card-inheritance-03",
+      "lessonId": "lesson-inheritance",
+      "front": "Lớp cha (Superclass / Base class) và lớp con (Subclass / Derived class) có mối quan hệ gì?",
+      "back": "Mối quan hệ \"là một\" (is-a), ví dụ Cho là một DongVat, QuanLy là một NhanVien.",
+      "example": "Nguoi nguoi = new SinhVien(); hợp lệ khi SinhVien extends Nguoi."
+    },
+    {
+      "id": "card-inheritance-06",
+      "lessonId": "lesson-inheritance",
+      "front": "super (hoặc base trong C#, super() trong Python) dùng để làm gì?",
+      "back": "Gọi constructor, thuộc tính hoặc phương thức của lớp cha từ bên trong lớp con.",
+      "example": "Cho(String ten) { super(ten); } gọi constructor của DongVat."
+    },
+    {
+      "id": "card-inheritance-v2-04",
+      "lessonId": "lesson-inheritance",
+      "front": "Phần đối tượng của lớp cha và lớp con được khởi tạo theo thứ tự nào?",
+      "back": "Trong quá trình tạo đối tượng, constructor của lớp cha khởi tạo phần trạng thái do lớp cha quản lý trước khi lớp con hoàn tất khởi tạo.",
+      "example": "super(ten) khởi tạo tên trong DongVat trước khi Cho dùng tên cho công việc riêng."
+    },
+    {
+      "id": "card-inheritance-09",
+      "lessonId": "lesson-inheritance",
+      "front": "Kế thừa đơn (Single Inheritance) và đa kế thừa (Multiple Inheritance) khác nhau thế nào?",
+      "back": "Kế thừa đơn chỉ có 1 lớp cha trực tiếp; đa kế thừa cho phép kế thừa trực tiếp từ nhiều lớp cha (có thể gây xung đột nếu trùng phương thức).",
+      "example": "Java cho class Cho extends DongVat, đồng thời Cho có thể implements nhiều interface."
+    },
+    {
+      "id": "card-inheritance-v2-06",
+      "lessonId": "lesson-inheritance",
+      "front": "Vấn đề Diamond (Kim cương) là gì?",
+      "back": "Xảy ra trong đa kế thừa khi lớp D kế thừa từ B và C, mà cả B và C đều kế thừa từ A, dẫn đến mơ hồ khi gọi thành viên kế thừa từ A.",
+      "example": "Nếu hai interface không liên quan cùng có default void run(), lớp triển khai cả hai phải xử lý xung đột."
+    },
+    {
+      "id": "card-inheritance-v2-07",
+      "lessonId": "lesson-inheritance",
+      "front": "Khi nào nên dùng kế thừa (extends) và khi nào nên dùng Composition (has-a)?",
+      "back": "Dùng kế thừa khi thực sự có quan hệ is-a bền vững và không phá vỡ hành vi cha; ưu tiên Composition khi chỉ muốn ghép hành vi/thành phần linh hoạt.",
+      "example": "Cho extends DongVat, còn XeHoi giữ một trường DongCo để ủy quyền khởi động."
+    },
+    {
+      "id": "card-inheritance-v2-08",
+      "lessonId": "lesson-inheritance",
+      "front": "Lạm dụng kế thừa gây ra vấn đề gì?",
+      "back": "Tạo hệ thống phân cấp cồng kềnh, phụ thuộc chặt (tight coupling) vào lớp cha, khó sửa đổi mà không làm gãy lớp con.",
+      "example": "Tách tinhPhi() thành một thành phần thay thế được nếu nhiều lớp con chỉ khác công thức tính phí."
+    },
+    {
+      "id": "card-inheritance-v2-09",
+      "lessonId": "lesson-inheritance",
+      "front": "Lớp con có kế thừa constructor của lớp cha không?",
+      "back": "Không coi là phương thức kế thừa bình thường; lớp con định nghĩa constructor riêng và gọi constructor lớp cha thông qua super(...).",
+      "example": "Nếu DongVat chỉ có DongVat(String ten), Cho có thể khai báo Cho(String ten) { super(ten); }."
+    },
+    {
+      "id": "card-inheritance-04",
+      "lessonId": "lesson-inheritance",
+      "front": "Thành viên private của lớp cha có được lớp con dùng trực tiếp không?",
+      "back": "Không truy cập trực tiếp bằng tên từ bên trong lớp con (trừ khi có getter/setter/phương thức protected/public từ lớp cha).",
+      "example": "Lớp Cho gọi getTen() do DongVat công khai để đọc trường ten đang được khai báo private."
+    },
+    {
+      "id": "card-polymorphism-01",
+      "lessonId": "lesson-polymorphism",
+      "front": "Tính đa hình (Polymorphism) là gì?",
+      "back": "Khả năng cùng một giao diện/thao tác/tham chiếu thể hiện các hành vi khác nhau tùy theo ngữ cảnh hoặc kiểu đối tượng thực tế.",
+      "example": "Gọi makeSound() trên Dog và Cat cho hai kết quả qua cùng kiểu Animal."
+    },
+    {
+      "id": "card-polymorphism-v2-02",
+      "lessonId": "lesson-polymorphism",
+      "front": "Method Overloading (Nạp chồng phương thức) là gì?",
+      "back": "Định nghĩa nhiều phương thức cùng tên trong cùng một lớp (hoặc kế thừa) nhưng khác nhau về danh sách tham số (số lượng, kiểu hoặc thứ tự).",
+      "example": "print(int so) và print(String chuoi) cùng tên nhưng khác kiểu tham số."
+    },
+    {
+      "id": "card-polymorphism-v2-03",
+      "lessonId": "lesson-polymorphism",
+      "front": "Method Overriding (Ghi đè phương thức) là gì?",
+      "back": "Lớp con định nghĩa lại một phương thức đã có cùng tên, tham số và kiểu trả về tương thích với lớp cha để thay đổi hành vi.",
+      "example": "Dog ghi đè Animal.makeSound() để trả về \"Gâu\"."
+    },
+    {
+      "id": "card-polymorphism-v2-04",
+      "lessonId": "lesson-polymorphism",
+      "front": "Đa hình lúc biên dịch (Compile-time / Static Polymorphism) gắn với cơ chế nào?",
+      "back": "Chủ yếu gắn với Method Overloading (và operator overloading ở một số ngôn ngữ như C++).",
+      "example": "Với print(int) và print(String), lời gọi print(5) chọn print(int) khi biên dịch."
+    },
+    {
+      "id": "card-polymorphism-v2-05",
+      "lessonId": "lesson-polymorphism",
+      "front": "Đa hình lúc chạy (Runtime / Dynamic Polymorphism) gắn với cơ chế nào?",
+      "back": "Gắn với Method Overriding thông qua biến tham chiếu kiểu lớp cha/interface trỏ tới đối tượng lớp con.",
+      "example": "Animal a = new Dog(); a.makeSound() gọi bản ghi đè của Dog."
+    },
+    {
+      "id": "card-polymorphism-v2-06",
+      "lessonId": "lesson-polymorphism",
+      "front": "Chỉ đổi kiểu trả về có đủ để tạo Method Overloading hợp lệ không?",
+      "back": "Không; danh sách tham số phải khác nhau (không thể chỉ khác mỗi return type).",
+      "example": "int size() và double size() không thể cùng tồn tại trong một lớp chỉ nhờ khác kiểu trả về."
+    },
+    {
+      "id": "card-polymorphism-03",
+      "lessonId": "lesson-polymorphism",
+      "front": "Runtime polymorphism hoạt động nhờ nguyên lý nào?",
+      "back": "Dynamic dispatch chọn bản cài đặt của phương thức có thể ghi đè dựa trên kiểu thực tế của đối tượng lúc chạy.",
+      "example": "List<Animal> chứa Dog và Cat. Cùng một lời gọi makeSound() chạy theo loại của từng phần tử."
+    },
+    {
+      "id": "card-polymorphism-v2-08",
+      "lessonId": "lesson-polymorphism",
+      "front": "Annotation/từ khóa @Override (hoặc override trong C#/Kotlin) có tác dụng gì?",
+      "back": "Báo cho trình biên dịch kiểm tra xem phương thức có thực sự ghi đè đúng phương thức lớp cha hay không, tránh lỗi gõ sai tên/tham số.",
+      "example": "Đặt @Override trước public String makeSound() để trình biên dịch kiểm tra chữ ký."
+    },
+    {
+      "id": "card-polymorphism-v2-09",
+      "lessonId": "lesson-polymorphism",
+      "front": "Khi biến Animal a = new Dog(); gọi a.makeSound(), phương thức của lớp nào chạy?",
+      "back": "Phương thức makeSound() được override trong Dog (nếu Dog có override).",
+      "example": "Nếu Dog ghi đè makeSound(), Animal a = new Dog(); a.makeSound() có thể trả về \"Gâu\"."
+    },
+    {
+      "id": "card-polymorphism-10",
+      "lessonId": "lesson-polymorphism",
+      "front": "Lợi ích thực tế lớn nhất của Polymorphism trong dự án lớn là gì?",
+      "back": "Cho phép viết code xử lý chung theo kiểu cha/interface mà không cần hàng loạt if-else kiểm tra từng loại cụ thể, dễ thêm loại mới.",
+      "example": "Thêm Bird triển khai makeSound() mà vẫn dùng vòng lặp gọi Animal.makeSound() như trước."
+    },
+    {
+      "id": "card-abstraction-01",
+      "lessonId": "lesson-abstraction",
+      "front": "Tính trừu tượng (Abstraction) là gì?",
+      "back": "Quá trình tập trung vào những đặc điểm/hành vi cốt lõi cần thiết cho ngữ cảnh sử dụng và ẩn đi các chi tiết cài đặt phức tạp bên dưới.",
+      "example": "Gọi payment.pay(100) mà không cần biết hệ thống xử lý thẻ hoặc ví bên dưới."
+    },
+    {
+      "id": "card-abstraction-02",
+      "lessonId": "lesson-abstraction",
+      "front": "Abstract Class (Lớp trừu tượng) là gì?",
+      "back": "Lớp không thể khởi tạo trực tiếp bằng new, có thể chứa cả phương thức trừu tượng (chưa có thân hàm) và phương thức cụ thể + thuộc tính trạng thái.",
+      "example": "abstract class HinhHoc { abstract double tinhDienTich(); } khai báo một lớp trừu tượng."
+    },
+    {
+      "id": "card-abstraction-v2-03",
+      "lessonId": "lesson-abstraction",
+      "front": "Interface (Giao diện) là gì?",
+      "back": "Bản hợp đồng quy định tập hành vi (method signatures) mà các lớp thực thi phải cung cấp.",
+      "example": "interface Exportable { void export(); } mô tả thao tác mà lớp có thể cung cấp."
+    },
+    {
+      "id": "card-abstraction-v2-04",
+      "lessonId": "lesson-abstraction",
+      "front": "Khác biệt cơ bản truyền thống giữa Abstract Class và Interface là gì?",
+      "back": "Abstract class thiên về chia sẻ nền tảng/trạng thái chung cho nhóm lớp có quan hệ gần nhau (kèm 1 lớp cha); interface thiên về định nghĩa năng lực/hành vi và 1 lớp có thể triển khai nhiều interface.",
+      "example": "HinhHoc giữ màu chung, còn Printable có thể được Report và Invoice cùng triển khai."
+    },
+    {
+      "id": "card-abstraction-08",
+      "lessonId": "lesson-abstraction",
+      "front": "Khi nào nên chọn Abstract Class?",
+      "back": "Khi nhiều lớp con chia sẻ chung trạng thái (fields), code cài đặt sẵn hoặc logic khởi tạo chung, và có quan hệ is-a rõ ràng.",
+      "example": "Circle và Rectangle cùng dùng thuộc tính color và phương thức describe() của Shape."
+    },
+    {
+      "id": "card-abstraction-v2-06",
+      "lessonId": "lesson-abstraction",
+      "front": "Khi nào nên chọn Interface?",
+      "back": "Khi muốn quy định khả năng/vai trò (ví dụ Serializable, Comparable, Flyable, PaymentGateway) cho các lớp có thể không cùng một cây kế thừa.",
+      "example": "Report và Invoice cùng implements Exportable dù thuộc hai nhóm lớp khác nhau."
+    },
+    {
+      "id": "card-abstraction-07",
+      "lessonId": "lesson-abstraction",
+      "front": "Lớp con kế thừa Abstract Class nhưng không cài đặt hết abstract method thì sao?",
+      "back": "Lớp con đó cũng phải được khai báo là abstract (trừ khi đã được cài đặt ở cấp cao hơn).",
+      "example": "abstract class DaGiac extends HinhHoc { } có thể để tinhDienTich() cho lớp con cụ thể."
+    },
+    {
+      "id": "card-abstraction-10",
+      "lessonId": "lesson-abstraction",
+      "front": "Abstraction khác Encapsulation ở điểm nào?",
+      "back": "Abstraction tập trung vào việc mô hình hóa đúng mức độ khái quát và giấu độ phức tạp thiết kế; encapsulation tập trung vào đóng gói dữ liệu/hành vi và kiểm soát truy cập (private/public).",
+      "example": "tinhDienTich() là giao diện khái quát, còn private double banKinh bảo vệ dữ liệu bên trong."
+    },
+    {
+      "id": "card-abstraction-03",
+      "lessonId": "lesson-abstraction",
+      "front": "Có thể tạo trực tiếp đối tượng từ một Abstract Class hoặc Interface không?",
+      "back": "Không thể khởi tạo trực tiếp bằng new (chỉ tạo đối tượng của lớp con cụ thể cài đặt đầy đủ).",
+      "example": "Shape shape = new Circle(5); tạo Circle và sử dụng nó qua kiểu Shape."
+    },
+    {
+      "id": "card-abstraction-v2-10",
+      "lessonId": "lesson-abstraction",
+      "front": "Lợi ích của việc lập trình hướng tới Interface/Abstraction (\"program to an interface, not an implementation\") là gì?",
+      "back": "Dễ hoán đổi cài đặt (ví dụ đổi nhà cung cấp thanh toán hoặc cơ sở dữ liệu) và dễ viết unit test với mock/stub.",
+      "example": "Checkout nhận PaymentGateway qua constructor để dùng CardGateway hoặc FakeGateway khi kiểm thử."
     },
     {
       "id": "card-method-09",
       "lessonId": "lesson-method",
-      "front": "Phương thức static khác phương thức của đối tượng thế nào?",
-      "back": "Phương thức static thuộc lớp và có thể gọi qua tên lớp. Phương thức của đối tượng được gọi trên một đối tượng cụ thể.",
-      "example": "Math.max(2, 5) gọi phương thức static. an.getName() đọc tên của một đối tượng Student."
+      "front": "Thành viên static thuộc về đâu?",
+      "back": "Thuộc về chính Class (được chia sẻ chung cho mọi đối tượng của lớp đó), không gắn riêng cho từng instance.",
+      "example": "User.totalUsers là trường ở cấp lớp, còn user.name là dữ liệu của một đối tượng."
     },
     {
-      "id": "card-method-10",
+      "id": "card-method-v2-02",
       "lessonId": "lesson-method",
-      "front": "Nạp chồng phương thức là gì?",
-      "back": "Trong Java, nạp chồng cho phép nhiều phương thức cùng tên có danh sách kiểu tham số khác nhau. Chỉ đổi kiểu trả về không tạo ra một phương thức nạp chồng.",
-      "example": "Lớp Printer có thể khai báo cả print(String text) và print(int number)."
+      "front": "Khi nào nên dùng thuộc tính hoặc phương thức static?",
+      "back": "Khi dữ liệu/hàm mang tính chung cho toàn lớp (như bộ đếm số lượng đối tượng, cấu hình chung, hàm tiện ích thuần túy như Math.max).",
+      "example": "Math.max(3, 5) hoạt động với hai đầu vào mà không cần tạo đối tượng Math."
+    },
+    {
+      "id": "card-method-v2-03",
+      "lessonId": "lesson-method",
+      "front": "Phương thức static có truy cập trực tiếp thuộc tính non-static (this) của một đối tượng cụ thể không?",
+      "back": "Không trực tiếp, vì lúc gọi qua class có thể chưa có instance nào tồn tại hoặc không rõ instance cụ thể nào.",
+      "example": "static void printName(User user) có thể đọc user.name qua tham chiếu được truyền vào."
+    },
+    {
+      "id": "card-method-v2-04",
+      "lessonId": "lesson-method",
+      "front": "Hằng số (final trong Java, const/readonly trong C#/TS) dùng để làm gì?",
+      "back": "Hằng số đặt tên cho giá trị ổn định để tránh số hoặc chuỗi khó hiểu. Trong Java, final ngăn gán lại biến. Nếu biến chứa tham chiếu, đối tượng mà nó trỏ tới vẫn có thể thay đổi.",
+      "example": "private static final int MAX_LOGIN_ATTEMPTS = 5; đặt tên cho giới hạn đăng nhập."
+    },
+    {
+      "id": "card-method-v2-05",
+      "lessonId": "lesson-method",
+      "front": "Vòng đời (lifecycle) của một đối tượng gồm những giai đoạn chính nào?",
+      "back": "Khởi tạo (tạo & gán giá trị ban đầu) -> Sử dụng (gọi phương thức, đổi trạng thái hợp lệ) -> Kết thúc/giải phóng bộ nhớ (Garbage Collection hoặc hủy đối tượng).",
+      "example": "new User(\"An\") tạo đối tượng. Sau khi không còn truy cập được, đối tượng có thể được GC thu hồi."
+    },
+    {
+      "id": "card-method-v2-06",
+      "lessonId": "lesson-method",
+      "front": "Garbage Collector (GC) làm nhiệm vụ gì trong các ngôn ngữ như Java, C#, JS/Python?",
+      "back": "GC tự động thu hồi bộ nhớ của các đối tượng không còn truy cập được từ chương trình. Một đối tượng vẫn còn đường truy cập có thể tiếp tục chiếm bộ nhớ dù ứng dụng không còn cần nó.",
+      "example": "Hai đối tượng chỉ tham chiếu lẫn nhau vẫn có thể được GC thu hồi nếu chương trình không còn đường truy cập tới chúng."
+    },
+    {
+      "id": "card-method-v2-07",
+      "lessonId": "lesson-method",
+      "front": "Một đối tượng trở thành \"unreachable\" (có thể bị GC thu gom) khi nào?",
+      "back": "Khi không còn biến tham chiếu active nào có thể đi tới đối tượng đó từ root của chương trình.",
+      "example": "Nếu user là tham chiếu cuối cùng có thể truy cập, gán user = null có thể làm đối tượng đủ điều kiện thu gom."
+    },
+    {
+      "id": "card-method-v2-08",
+      "lessonId": "lesson-method",
+      "front": "Có nên lạm dụng static cho mọi thứ trong OOP không?",
+      "back": "Không; lạm dụng static dễ tạo trạng thái toàn cục khó kiểm soát, khó mock khi unit test và giảm tính đa hình.",
+      "example": "Giữ Cart trong từng phiên làm việc thay vì dùng một static Cart chung cho mọi khách hàng."
+    },
+    {
+      "id": "card-method-v2-09",
+      "lessonId": "lesson-method",
+      "front": "Static block / static initializer chạy khi nào?",
+      "back": "Trong Java, khối static chạy khi lớp được khởi tạo. Lần dùng chủ động đầu tiên, chẳng hạn tạo đối tượng hoặc gọi phương thức static của lớp, có thể kích hoạt việc này.",
+      "example": "Gọi trực tiếp một phương thức static của Config có thể kích hoạt khối static ngay cả khi chưa tạo Config nào."
+    },
+    {
+      "id": "card-method-v2-10",
+      "lessonId": "lesson-method",
+      "front": "Khác nhau giữa static field và instance field là gì?",
+      "back": "Static field chỉ có một bản chung cho cả lớp; mỗi instance có bản copy/trạng thái riêng của instance field.",
+      "example": "Hai đối tượng User có name riêng nhưng dùng chung trường static totalUsers."
+    },
+    {
+      "id": "card-solid-foundations-v2-01",
+      "lessonId": "lesson-solid-foundations",
+      "front": "SOLID là viết tắt của 5 nguyên lý nào?",
+      "back": "Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation và Dependency Inversion.",
+      "example": "Tách tính phí, lưu hóa đơn và gửi email thành các lớp có trách nhiệm riêng."
+    },
+    {
+      "id": "card-solid-foundations-v2-02",
+      "lessonId": "lesson-solid-foundations",
+      "front": "Single Responsibility Principle (SRP) là gì?",
+      "back": "Một lớp/module chỉ nên có một lý do duy nhất để thay đổi — tức là tập trung vào một trách nhiệm/nghiệp vụ cốt lõi.",
+      "example": "InvoiceCalculator chịu trách nhiệm tính hóa đơn, còn InvoiceRepository lưu hóa đơn."
+    },
+    {
+      "id": "card-solid-foundations-v2-03",
+      "lessonId": "lesson-solid-foundations",
+      "front": "Dấu hiệu nhận biết lớp vi phạm SRP là gì?",
+      "back": "Lớp vừa xử lý nghiệp vụ tính toán, vừa format JSON/PDF, vừa gửi email và vừa ghi SQL trực tiếp.",
+      "example": "Nếu OrderService vừa tính thuế vừa dựng PDF và gửi email, các thay đổi khác nhau đều đi vào cùng một lớp."
+    },
+    {
+      "id": "card-solid-foundations-v2-04",
+      "lessonId": "lesson-solid-foundations",
+      "front": "Open/Closed Principle (OCP) là gì?",
+      "back": "Thực thể phần mềm (lớp, module, hàm) nên mở cho việc mở rộng (extension) nhưng đóng cho việc sửa đổi (modification) mã nguồn hiện có.",
+      "example": "Thêm VipDiscount triển khai DiscountPolicy để bổ sung chính sách giảm giá."
+    },
+    {
+      "id": "card-solid-foundations-v2-05",
+      "lessonId": "lesson-solid-foundations",
+      "front": "Làm sao áp dụng OCP hiệu quả?",
+      "back": "Dùng abstraction (interface/abstract class) và polymorphism để thêm hành vi mới bằng lớp mới thay vì sửa liên tục hàm cũ.",
+      "example": "PriceService nhận DiscountPolicy. Có thể thêm StudentDiscount mà không sửa công thức điều phối hiện có."
+    },
+    {
+      "id": "card-solid-foundations-v2-06",
+      "lessonId": "lesson-solid-foundations",
+      "front": "Liskov Substitution Principle (LSP) là gì?",
+      "back": "Đối tượng của lớp con phải có thể thay thế cho đối tượng của lớp cha mà không làm sai lệch tính đúng đắn của chương trình.",
+      "example": "Mọi bản triển khai PaymentGateway phải tuân thủ cùng quy tắc báo lỗi thanh toán đã công bố."
+    },
+    {
+      "id": "card-solid-foundations-v2-07",
+      "lessonId": "lesson-solid-foundations",
+      "front": "Ví dụ kinh điển vi phạm LSP là gì?",
+      "back": "Square kế thừa Rectangle: đặt setWidth(5) và setHeight(10) trên biến kiểu Rectangle bị phá vỡ vì hình vuông ép cả hai cạnh bằng nhau.",
+      "example": "Nếu Rectangle.setWidth() cam kết giữ nguyên height, Square không thể ghi đè bằng cách đổi cả hai cạnh."
+    },
+    {
+      "id": "card-solid-foundations-v2-08",
+      "lessonId": "lesson-solid-foundations",
+      "front": "Lớp con cần tuân thủ tiền điều kiện và hậu điều kiện nào để giữ LSP?",
+      "back": "Lớp con phải chấp nhận mọi đầu vào hợp lệ mà lớp cha đã cam kết, đồng thời giữ các bảo đảm đầu ra và hành vi đã công bố. Siết chặt tiền điều kiện hoặc làm yếu hậu điều kiện có thể vi phạm LSP.",
+      "example": "Nếu lớp cha chấp nhận mọi số tiền dương, lớp con chỉ nhận số tiền trên 100 sẽ siết chặt tiền điều kiện."
+    },
+    {
+      "id": "card-solid-foundations-v2-09",
+      "lessonId": "lesson-solid-foundations",
+      "front": "LSP liên quan gì tới tính kế thừa?",
+      "back": "LSP là thước đo chất lượng của kế thừa — đảm bảo quan hệ is-a đúng cả về hành vi lẫn hợp đồng, không chỉ về tên gọi.",
+      "example": "Một Bird không bay không nên được dùng ở nơi chỉ chấp nhận đối tượng có hợp đồng Flyable."
+    },
+    {
+      "id": "card-solid-foundations-v2-10",
+      "lessonId": "lesson-solid-foundations",
+      "front": "Lợi ích chung của SRP, OCP và LSP là gì?",
+      "back": "Giảm rủi ro phát sinh bug khi mở rộng tính năng và giúp từng thành phần dễ đọc, dễ test.",
+      "example": "Khi thêm một cách tính phí, chỉ kiểm thử lớp chính sách mới và chạy lại kiểm thử chung."
+    },
+    {
+      "id": "card-composition-v2-01",
+      "lessonId": "lesson-composition",
+      "front": "Interface Segregation Principle (ISP) là gì?",
+      "back": "Không ép một lớp phải cài đặt (implement) những phương thức mà nó không sử dụng; nên tách interface lớn thành các interface nhỏ, chuyên biệt.",
+      "example": "Tách Printable và Scannable để máy in đơn năng chỉ cần implements Printable."
+    },
+    {
+      "id": "card-composition-v2-02",
+      "lessonId": "lesson-composition",
+      "front": "Dấu hiệu vi phạm ISP là gì?",
+      "back": "Một interface quá lớn (fat interface) khiến nhiều lớp con phải để trống phương thức hoặc ném lỗi \"chưa hỗ trợ\".",
+      "example": "Nếu Printer buộc cài scan() bằng cách ném UnsupportedOperationException, interface có thể đang quá rộng."
+    },
+    {
+      "id": "card-composition-v2-03",
+      "lessonId": "lesson-composition",
+      "front": "Dependency Inversion Principle (DIP) là gì?",
+      "back": "Module cấp cao không nên phụ thuộc trực tiếp vào module cấp thấp; cả hai nên phụ thuộc vào abstraction (interface/lớp trừu tượng).",
+      "example": "OrderService phụ thuộc OrderRepository, còn MySqlOrderRepository triển khai interface đó."
+    },
+    {
+      "id": "card-composition-v2-04",
+      "lessonId": "lesson-composition",
+      "front": "Abstraction có nên phụ thuộc vào chi tiết cụ thể không?",
+      "back": "Không; chi tiết (như implementation cụ thể) nên phụ thuộc vào abstraction.",
+      "example": "OrderRepository mô tả thao tác lưu đơn mà không khai báo kiểu kết nối MySQL."
+    },
+    {
+      "id": "card-composition-v2-05",
+      "lessonId": "lesson-composition",
+      "front": "Dependency Injection (DI) là gì?",
+      "back": "Kỹ thuật truyền (inject) các dependency từ bên ngoài vào đối tượng (qua constructor, setter, tham số) thay vì để đối tượng tự new trực tiếp bên trong.",
+      "example": "OrderService(OrderRepository repo) nhận kho dữ liệu từ bên ngoài."
+    },
+    {
+      "id": "card-composition-v2-06",
+      "lessonId": "lesson-composition",
+      "front": "DI khác DIP ở điểm nào?",
+      "back": "DIP là nguyên lý thiết kế (hướng phụ thuộc vào abstraction); DI là kỹ thuật/cách thức cụ thể để cung cấp dependency đó vào đối tượng.",
+      "example": "OrderService phụ thuộc interface là DIP. Truyền FakeOrderRepository qua constructor là DI."
+    },
+    {
+      "id": "card-composition-v2-07",
+      "lessonId": "lesson-composition",
+      "front": "Association (Liên kết) là gì?",
+      "back": "Mối quan hệ giữa hai hoặc nhiều lớp thể hiện các đối tượng có tương tác hoặc liên kết với nhau (ví dụ BacSi khám cho BenhNhan).",
+      "example": "BacSi khám BenhNhan. Cả hai có vai trò riêng và được liên kết khi khám."
+    },
+    {
+      "id": "card-composition-v2-08",
+      "lessonId": "lesson-composition",
+      "front": "Aggregation (Tập hợp) là gì?",
+      "back": "Dạng Association đặc biệt mang tính \"có một\" (has-a) nhưng vòng đời tách rời — thành phần có thể tồn tại độc lập nếu đối tượng tổng bị hủy.",
+      "example": "Team giữ List<Player>, nhưng một Player vẫn tồn tại sau khi Team giải thể."
+    },
+    {
+      "id": "card-composition-08",
+      "lessonId": "lesson-composition",
+      "front": "Composition (Hợp thành) là gì?",
+      "back": "Composition mô tả quyền sở hữu chặt giữa toàn thể và bộ phận. Vòng đời bộ phận gắn với toàn thể trong mô hình nghiệp vụ. Thời điểm thu hồi bộ nhớ trong Java vẫn do GC quyết định.",
+      "example": "Order quản lý các OrderItem thuộc riêng đơn hàng đó. Từng dòng chỉ có ý nghĩa trong đơn của nó."
+    },
+    {
+      "id": "card-composition-v2-10",
+      "lessonId": "lesson-composition",
+      "front": "Ví dụ phân biệt Aggregation và Composition là gì?",
+      "back": "PhongBan và NhanVien (nhân viên vẫn tồn tại nếu phòng ban giải thể -> Aggregation); DonHang và ChiTietDonHang gắn chặt vòng đời đơn hàng -> Composition.",
+      "example": "PhongBan tập hợp NhanVien, còn DonHang sở hữu ChiTietDonHang."
+    },
+    {
+      "id": "card-factory-method-v2-01",
+      "lessonId": "lesson-factory-method",
+      "front": "Design Pattern (Mẫu thiết kế) là gì?",
+      "back": "Giải pháp lặp lại đã được kiểm chứng cho các bài toán thiết kế phần mềm phổ biến — là ý tưởng/cấu trúc, không phải đoạn code copy-paste cứng nhắc.",
+      "example": "Dùng Adapter để kết nối hệ thống thanh toán cũ với interface PaymentGateway của ứng dụng."
+    },
+    {
+      "id": "card-factory-method-v2-02",
+      "lessonId": "lesson-factory-method",
+      "front": "Creational Patterns (Nhóm khởi tạo) giải quyết vấn đề gì?",
+      "back": "Cách thức khởi tạo đối tượng linh hoạt, che giấu chi tiết new và kiểm soát việc tạo instance.",
+      "example": "Builder tạo một Report có nhiều tùy chọn mà không cần nhiều constructor dài."
+    },
+    {
+      "id": "card-factory-method-v2-03",
+      "lessonId": "lesson-factory-method",
+      "front": "Singleton Pattern là gì?",
+      "back": "Singleton giới hạn một lớp ở một thể hiện trong phạm vi được thiết kế và cung cấp điểm truy cập chung tới thể hiện đó.",
+      "example": "Trong một ứng dụng Java đơn giản, enum AppConfig { INSTANCE } cung cấp một thể hiện duy nhất của AppConfig."
+    },
+    {
+      "id": "card-factory-method-v2-04",
+      "lessonId": "lesson-factory-method",
+      "front": "Rủi ro phổ biến của Singleton là gì?",
+      "back": "Hoạt động như trạng thái toàn cục ẩn, dễ gây khó khăn khi unit test song song/độc lập và có thể gặp lỗi race condition nếu không an toàn đa luồng (thread-safe).",
+      "example": "Hai kiểm thử có thể ảnh hưởng lẫn nhau nếu cùng chỉnh trạng thái của AppSettings.INSTANCE."
+    },
+    {
+      "id": "card-factory-method-01",
+      "lessonId": "lesson-factory-method",
+      "front": "Factory Method Pattern là gì?",
+      "back": "Định nghĩa giao diện/phương thức tạo đối tượng nhưng để lớp con quyết định loại đối tượng cụ thể nào được khởi tạo.",
+      "example": "WebDialog ghi đè createButton() để trả HtmlButton, còn DesktopDialog trả DesktopButton."
+    },
+    {
+      "id": "card-factory-method-v2-06",
+      "lessonId": "lesson-factory-method",
+      "front": "Builder Pattern dùng khi nào?",
+      "back": "Khi tạo đối tượng phức tạp có nhiều tham số (nhiều tham số tùy chọn) để tránh constructor quá dài (\"telescoping constructor\") và dễ đọc hơn.",
+      "example": "Report.builder().title(\"Doanh thu\").includeCharts(true).build() mô tả từng lựa chọn."
+    },
+    {
+      "id": "card-factory-method-v2-07",
+      "lessonId": "lesson-factory-method",
+      "front": "Structural Patterns (Nhóm cấu trúc) giải quyết vấn đề gì?",
+      "back": "Cách tổ chức và kết nối các lớp/đối tượng thành cấu trúc lớn hơn mà vẫn linh hoạt và dễ mở rộng.",
+      "example": "Facade gom các lời gọi tới kho hàng, thanh toán và vận chuyển sau một phương thức checkout()."
+    },
+    {
+      "id": "card-factory-method-v2-08",
+      "lessonId": "lesson-factory-method",
+      "front": "Adapter Pattern là gì?",
+      "back": "Chuyển đổi giao diện của một lớp hiện có thành giao diện khác mà client mong đợi, giúp các lớp không tương thích giao diện vẫn làm việc cùng nhau.",
+      "example": "LegacyGatewayAdapter triển khai PaymentGateway và chuyển pay() sang lời gọi của hệ thống cũ."
+    },
+    {
+      "id": "card-factory-method-v2-09",
+      "lessonId": "lesson-factory-method",
+      "front": "Decorator Pattern là gì?",
+      "back": "Gắn thêm trách nhiệm/hành vi mới cho đối tượng một cách linh hoạt lúc chạy (wrapping) mà không cần tạo quá nhiều lớp con kế thừa tĩnh.",
+      "example": "new MilkDecorator(new BlackCoffee()) bổ sung sữa vào hành vi của đối tượng cà phê."
+    },
+    {
+      "id": "card-factory-method-v2-10",
+      "lessonId": "lesson-factory-method",
+      "front": "Facade Pattern là gì?",
+      "back": "Cung cấp một giao diện thống nhất, đơn giản hóa phía trước một hệ thống con phức tạp gồm nhiều lớp/thành phần.",
+      "example": "CheckoutFacade.placeOrder(cart) điều phối việc giữ hàng và thanh toán cho bên gọi."
+    },
+    {
+      "id": "card-observer-v2-01",
+      "lessonId": "lesson-observer",
+      "front": "Behavioral Patterns (Nhóm hành vi) giải quyết vấn đề gì?",
+      "back": "Cách các đối tượng giao tiếp, phân công trách nhiệm và phối hợp hành vi với nhau.",
+      "example": "Order thông báo trạng thái mới cho các listener, mỗi listener đảm nhận phần việc của mình."
+    },
+    {
+      "id": "card-observer-v2-02",
+      "lessonId": "lesson-observer",
+      "front": "Strategy Pattern là gì?",
+      "back": "Đóng gói một họ thuật toán/chiến lược thành các lớp riêng biệt có chung giao diện, cho phép hoán đổi thuật toán linh hoạt lúc chạy.",
+      "example": "ShippingCalculator chọn StandardShipping hoặc ExpressShipping qua kiểu ShippingPolicy."
+    },
+    {
+      "id": "card-observer-v2-03",
+      "lessonId": "lesson-observer",
+      "front": "Strategy Pattern giúp thay thế cấu trúc gì thường gặp?",
+      "back": "Giúp thay thế các khối if-else hoặc switch dài dòng khi chọn cách xử lý (ví dụ tính phí ship, sắp xếp, giảm giá).",
+      "example": "Thay nhiều nhánh tính phí bằng cách truyền ShippingPolicy đã chọn vào ShippingCalculator."
+    },
+    {
+      "id": "card-observer-01",
+      "lessonId": "lesson-observer",
+      "front": "Observer Pattern là gì?",
+      "back": "Định nghĩa cơ chế phụ thuộc 1-nhiều giữa các đối tượng: khi một đối tượng (Subject) đổi trạng thái, các đối tượng phụ thuộc (Observers) được thông báo và cập nhật.",
+      "example": "Subject gọi onOrderChanged(order) trên mọi OrderListener đã đăng ký."
+    },
+    {
+      "id": "card-observer-03",
+      "lessonId": "lesson-observer",
+      "front": "Ví dụ thực tế dễ hiểu của Observer Pattern là gì?",
+      "back": "Sự kiện thay đổi giá/trạng thái, nút bấm UI, hoặc hệ thống thông báo khi có đơn hàng mới.",
+      "example": "Khi có đơn mới, một listener gửi thông báo và một listener khác cập nhật thống kê."
+    },
+    {
+      "id": "card-observer-v2-06",
+      "lessonId": "lesson-observer",
+      "front": "Template Method Pattern là gì?",
+      "back": "Định nghĩa khung xương của một thuật toán trong phương thức ở lớp cha, để lớp con cài đặt chi tiết một số bước cụ thể mà không đổi cấu trúc tổng thể.",
+      "example": "ReportExporter.export() gọi read(), format() và write(). Lớp con quyết định cách format()."
+    },
+    {
+      "id": "card-observer-v2-07",
+      "lessonId": "lesson-observer",
+      "front": "Command Pattern là gì?",
+      "back": "Đóng gói một yêu cầu/thao tác thành một đối tượng riêng biệt, hỗ trợ xếp hàng, ghi log, thực thi trễ hoặc undo/redo.",
+      "example": "SaveCommand.execute() gói thao tác lưu, cho phép bộ điều phối xếp việc vào hàng đợi."
+    },
+    {
+      "id": "card-observer-v2-08",
+      "lessonId": "lesson-observer",
+      "front": "Khi bắt đầu thiết kế OOP cho một bài toán mới, bước đầu tiên nên làm là gì?",
+      "back": "Xác định danh từ (thực thể/khái niệm), động từ/nghiệp vụ (hành vi), ranh giới trách nhiệm và dữ liệu cốt lõi trước khi viết code.",
+      "example": "Trong thư viện, tách Book, Reader và Loan sau khi xác định hành vi mượn, trả và gia hạn."
+    },
+    {
+      "id": "card-observer-v2-09",
+      "lessonId": "lesson-observer",
+      "front": "Code smell \"God Class\" (Lớp Chúa) là gì?",
+      "back": "Một lớp ôm đồm quá nhiều thuộc tính và phương thức, làm mọi việc trong hệ thống, rất khó đọc, sửa và bảo trì.",
+      "example": "Tách LibraryManager thành LoanService, Catalog và NotificationService nếu mỗi phần có lý do thay đổi riêng."
+    },
+    {
+      "id": "card-observer-v2-10",
+      "lessonId": "lesson-observer",
+      "front": "Nguyên tắc vàng khi hoàn thiện một thiết kế OOP là gì?",
+      "back": "Giữ thiết kế vừa đủ đơn giản (tránh over-engineering), rõ ràng, có tính đóng gói và dễ mở rộng khi yêu cầu thực tế thay đổi.",
+      "example": "Dùng một lớp tính phí đơn giản khi chỉ có một công thức. Tách Strategy khi có nhu cầu hoán đổi công thức."
     }
   ],
   "quizzes": [
     {
       "id": "quiz-class",
       "lessonId": "lesson-class",
-      "title": "Trắc nghiệm lớp và đối tượng",
+      "title": "Trắc nghiệm · Tư duy OOP, Lớp (Class) & Đối tượng (Object)",
+      "revision": 2,
       "passingPercentage": 70,
-      "questionIds": ["question-class-01"]
+      "questionIds": [
+        "question-class-v2-01",
+        "question-class-v2-02",
+        "question-class-v2-03",
+        "question-class-v2-04",
+        "question-class-v2-05",
+        "question-class-v2-06",
+        "question-class-v2-07",
+        "question-class-v2-08",
+        "question-class-v2-09",
+        "question-class-v2-10"
+      ]
+    },
+    {
+      "id": "quiz-encapsulation",
+      "lessonId": "lesson-encapsulation",
+      "title": "Trắc nghiệm · Tính đóng gói (Encapsulation) & Access Modifiers",
+      "revision": 2,
+      "passingPercentage": 70,
+      "questionIds": [
+        "question-encapsulation-v2-01",
+        "question-encapsulation-v2-02",
+        "question-encapsulation-v2-03",
+        "question-encapsulation-v2-04",
+        "question-encapsulation-v2-05",
+        "question-encapsulation-v2-06",
+        "question-encapsulation-v2-07",
+        "question-encapsulation-v2-08",
+        "question-encapsulation-v2-09",
+        "question-encapsulation-v2-10"
+      ]
+    },
+    {
+      "id": "quiz-inheritance",
+      "lessonId": "lesson-inheritance",
+      "title": "Trắc nghiệm · Tính kế thừa (Inheritance) & Tái sử dụng",
+      "revision": 2,
+      "passingPercentage": 70,
+      "questionIds": [
+        "question-inheritance-v2-01",
+        "question-inheritance-v2-02",
+        "question-inheritance-v2-03",
+        "question-inheritance-v2-04",
+        "question-inheritance-v2-05",
+        "question-inheritance-v2-06",
+        "question-inheritance-v2-07",
+        "question-inheritance-v2-08",
+        "question-inheritance-v2-09",
+        "question-inheritance-v2-10"
+      ]
+    },
+    {
+      "id": "quiz-polymorphism",
+      "lessonId": "lesson-polymorphism",
+      "title": "Trắc nghiệm · Tính đa hình (Polymorphism) — Overloading & Overriding",
+      "revision": 2,
+      "passingPercentage": 70,
+      "questionIds": [
+        "question-polymorphism-v2-01",
+        "question-polymorphism-v2-02",
+        "question-polymorphism-v2-03",
+        "question-polymorphism-v2-04",
+        "question-polymorphism-v2-05",
+        "question-polymorphism-v2-06",
+        "question-polymorphism-v2-07",
+        "question-polymorphism-v2-08",
+        "question-polymorphism-v2-09",
+        "question-polymorphism-v2-10"
+      ]
+    },
+    {
+      "id": "quiz-abstraction",
+      "lessonId": "lesson-abstraction",
+      "title": "Trắc nghiệm · Tính trừu tượng (Abstraction) — Abstract Class & Interface",
+      "revision": 2,
+      "passingPercentage": 70,
+      "questionIds": [
+        "question-abstraction-v2-01",
+        "question-abstraction-v2-02",
+        "question-abstraction-v2-03",
+        "question-abstraction-v2-04",
+        "question-abstraction-v2-05",
+        "question-abstraction-v2-06",
+        "question-abstraction-v2-07",
+        "question-abstraction-v2-08",
+        "question-abstraction-v2-09",
+        "question-abstraction-v2-10"
+      ]
     },
     {
       "id": "quiz-method",
       "lessonId": "lesson-method",
-      "title": "Trắc nghiệm phương thức",
+      "title": "Trắc nghiệm · Thành viên static, Hằng số & Vòng đời đối tượng",
+      "revision": 2,
       "passingPercentage": 70,
       "questionIds": [
-        "question-method-01",
-        "question-method-02",
-        "question-method-03"
+        "question-method-v2-01",
+        "question-method-v2-02",
+        "question-method-v2-03",
+        "question-method-v2-04",
+        "question-method-v2-05",
+        "question-method-v2-06",
+        "question-method-v2-07",
+        "question-method-v2-08",
+        "question-method-v2-09",
+        "question-method-v2-10"
+      ]
+    },
+    {
+      "id": "quiz-solid-foundations",
+      "lessonId": "lesson-solid-foundations",
+      "title": "Trắc nghiệm · Nguyên lý SOLID (Phần 1: SRP, OCP, LSP)",
+      "revision": 2,
+      "passingPercentage": 70,
+      "questionIds": [
+        "question-solid-foundations-v2-01",
+        "question-solid-foundations-v2-02",
+        "question-solid-foundations-v2-03",
+        "question-solid-foundations-v2-04",
+        "question-solid-foundations-v2-05",
+        "question-solid-foundations-v2-06",
+        "question-solid-foundations-v2-07",
+        "question-solid-foundations-v2-08",
+        "question-solid-foundations-v2-09",
+        "question-solid-foundations-v2-10"
+      ]
+    },
+    {
+      "id": "quiz-composition",
+      "lessonId": "lesson-composition",
+      "title": "Trắc nghiệm · Nguyên lý SOLID (Phần 2: ISP, DIP) & Liên kết đối tượng",
+      "revision": 2,
+      "passingPercentage": 70,
+      "questionIds": [
+        "question-composition-v2-01",
+        "question-composition-v2-02",
+        "question-composition-v2-03",
+        "question-composition-v2-04",
+        "question-composition-v2-05",
+        "question-composition-v2-06",
+        "question-composition-v2-07",
+        "question-composition-v2-08",
+        "question-composition-v2-09",
+        "question-composition-v2-10"
+      ]
+    },
+    {
+      "id": "quiz-factory-method",
+      "lessonId": "lesson-factory-method",
+      "title": "Trắc nghiệm · Design Patterns cơ bản trong OOP (Creational & Structural)",
+      "revision": 2,
+      "passingPercentage": 70,
+      "questionIds": [
+        "question-factory-method-v2-01",
+        "question-factory-method-v2-02",
+        "question-factory-method-v2-03",
+        "question-factory-method-v2-04",
+        "question-factory-method-v2-05",
+        "question-factory-method-v2-06",
+        "question-factory-method-v2-07",
+        "question-factory-method-v2-08",
+        "question-factory-method-v2-09",
+        "question-factory-method-v2-10"
+      ]
+    },
+    {
+      "id": "quiz-observer",
+      "lessonId": "lesson-observer",
+      "title": "Trắc nghiệm · Design Patterns cơ bản (Behavioral) & Thực hành thiết kế OOP",
+      "revision": 2,
+      "passingPercentage": 70,
+      "questionIds": [
+        "question-observer-v2-01",
+        "question-observer-v2-02",
+        "question-observer-v2-03",
+        "question-observer-v2-04",
+        "question-observer-v2-05",
+        "question-observer-v2-06",
+        "question-observer-v2-07",
+        "question-observer-v2-08",
+        "question-observer-v2-09",
+        "question-observer-v2-10"
       ]
     }
   ],
   "questions": [
     {
-      "id": "question-class-01",
+      "id": "question-class-v2-01",
       "quizId": "quiz-class",
-      "content": "Đối tượng trong lập trình hướng đối tượng là gì?",
+      "content": "Khái niệm nào ví von chính xác nhất mối quan hệ giữa Class và Object?",
       "options": [
         {
-          "id": "option-class-01-a",
+          "id": "option-class-v2-01-a",
           "label": "A",
-          "content": "Một thể hiện cụ thể của lớp"
+          "content": "Bản vẽ ngôi nhà (Class) và ngôi nhà xây xong (Object)"
         },
         {
-          "id": "option-class-01-b",
+          "id": "option-class-v2-01-b",
           "label": "B",
-          "content": "Một kiểu dữ liệu nguyên thủy"
+          "content": "Ngôi nhà (Class) và bản vẽ (Object)"
         },
         {
-          "id": "option-class-01-c",
+          "id": "option-class-v2-01-c",
           "label": "C",
-          "content": "Một câu lệnh điều kiện"
+          "content": "Biến toàn cục (Class) và hàm (Object)"
         },
         {
-          "id": "option-class-01-d",
+          "id": "option-class-v2-01-d",
           "label": "D",
-          "content": "Một vòng lặp"
+          "content": "Cơ sở dữ liệu (Class) và câu truy vấn (Object)"
         }
       ],
-      "correctOptionId": "option-class-01-a",
-      "explanation": "Đối tượng là một thể hiện cụ thể được khởi tạo từ lớp."
+      "correctOptionId": "option-class-v2-01-a",
+      "explanation": "Class là khuôn mẫu/bản thiết kế, Object là thực thể cụ thể tạo từ khuôn mẫu đó."
     },
     {
-      "id": "question-method-01",
-      "quizId": "quiz-method",
-      "content": "Phương thức trong lập trình hướng đối tượng được định nghĩa chính xác nhất là gì?",
+      "id": "question-class-v2-02",
+      "quizId": "quiz-class",
+      "content": "Constructor được gọi khi nào?",
       "options": [
         {
-          "id": "option-method-01-a",
+          "id": "option-class-v2-02-a",
           "label": "A",
-          "content": "Các biến dùng để lưu trữ trạng thái hoặc thuộc tính của đối tượng"
+          "content": "Khi chương trình kết thúc"
         },
         {
-          "id": "option-method-01-b",
+          "id": "option-class-v2-02-b",
           "label": "B",
-          "content": "Đại diện cho các hành vi, thao tác hoặc chức năng mà đối tượng có thể thực hiện"
+          "content": "Khi đối tượng được khởi tạo (new / gọi class)"
         },
         {
-          "id": "option-method-01-c",
+          "id": "option-class-v2-02-c",
           "label": "C",
-          "content": "Tên gọi khác của một lớp khi chưa được khởi tạo"
+          "content": "Khi hủy bộ nhớ của biến"
         },
         {
-          "id": "option-method-01-d",
+          "id": "option-class-v2-02-d",
           "label": "D",
-          "content": "Cơ chế quản lý bộ nhớ tự động cho đối tượng"
+          "content": "Chỉ khi gọi thủ công bằng tên hàm"
         }
       ],
-      "correctOptionId": "option-method-01-b",
-      "explanation": "Phương thức mô tả hành vi hoặc chức năng mà một đối tượng có thể thực hiện."
+      "correctOptionId": "option-class-v2-02-b",
+      "explanation": "Constructor tự động chạy trong quá trình khởi tạo đối tượng."
     },
     {
-      "id": "question-method-02",
-      "quizId": "quiz-method",
-      "content": "Thành phần nào được truyền vào phương thức khi gọi phương thức?",
+      "id": "question-class-v2-03",
+      "quizId": "quiz-class",
+      "content": "Hai đối tượng cùng thuộc lớp SinhVien có thể có:",
       "options": [
         {
-          "id": "option-method-02-a",
+          "id": "option-class-v2-03-a",
           "label": "A",
-          "content": "Tham số"
+          "content": "Cùng kiểu dữ liệu nhưng khác giá trị thuộc tính"
         },
         {
-          "id": "option-method-02-b",
+          "id": "option-class-v2-03-b",
           "label": "B",
-          "content": "Tên lớp"
+          "content": "Cùng phương thức nhưng khác cấu trúc lớp"
         },
         {
-          "id": "option-method-02-c",
+          "id": "option-class-v2-03-c",
           "label": "C",
-          "content": "Bộ nhớ đệm"
+          "content": "Không thể tồn tại đồng thời"
         },
         {
-          "id": "option-method-02-d",
+          "id": "option-class-v2-03-d",
           "label": "D",
-          "content": "Trình biên dịch"
+          "content": "Luôn có giá trị thuộc tính giống hệt nhau"
         }
       ],
-      "correctOptionId": "option-method-02-a",
-      "explanation": "Tham số cung cấp dữ liệu đầu vào cho phương thức."
+      "correctOptionId": "option-class-v2-03-a",
+      "explanation": "Mỗi instance giữ trạng thái riêng nhưng chia sẻ chung định nghĩa lớp."
     },
     {
-      "id": "question-method-03",
-      "quizId": "quiz-method",
-      "content": "Từ khóa nào thường được dùng để trả kết quả từ một phương thức?",
+      "id": "question-class-v2-04",
+      "quizId": "quiz-class",
+      "content": "Mục đích chính của từ khóa this khi tham số hàm trùng tên thuộc tính là gì?",
       "options": [
         {
-          "id": "option-method-03-a",
+          "id": "option-class-v2-04-a",
           "label": "A",
-          "content": "break"
+          "content": "Tăng tốc độ biên dịch"
         },
         {
-          "id": "option-method-03-b",
+          "id": "option-class-v2-04-b",
           "label": "B",
-          "content": "continue"
+          "content": "Phân biệt thuộc tính của đối tượng hiện tại với tham số/biến cục bộ"
         },
         {
-          "id": "option-method-03-c",
+          "id": "option-class-v2-04-c",
           "label": "C",
-          "content": "return"
+          "content": "Tạo một đối tượng mới"
         },
         {
-          "id": "option-method-03-d",
+          "id": "option-class-v2-04-d",
           "label": "D",
-          "content": "import"
+          "content": "Biến thuộc tính thành hằng số"
         }
       ],
-      "correctOptionId": "option-method-03-c",
-      "explanation": "Từ khóa return được dùng để trả kết quả về nơi gọi phương thức."
+      "correctOptionId": "option-class-v2-04-b",
+      "explanation": "this.ten = ten gán tham số ten vào thuộc tính ten của instance hiện tại."
+    },
+    {
+      "id": "question-class-v2-05",
+      "quizId": "quiz-class",
+      "content": "Phát biểu nào đúng về phương thức (Method)?",
+      "options": [
+        {
+          "id": "option-class-v2-05-a",
+          "label": "A",
+          "content": "Không thể truy cập thuộc tính của đối tượng"
+        },
+        {
+          "id": "option-class-v2-05-b",
+          "label": "B",
+          "content": "Luôn phải trả về giá trị"
+        },
+        {
+          "id": "option-class-v2-05-c",
+          "label": "C",
+          "content": "Biểu diễn hành vi hoặc thao tác gắn với đối tượng/lớp"
+        },
+        {
+          "id": "option-class-v2-05-d",
+          "label": "D",
+          "content": "Chỉ tồn tại ở ngôn ngữ C"
+        }
+      ],
+      "correctOptionId": "option-class-v2-05-c",
+      "explanation": "Method mô tả hành vi và thường thao tác trên trạng thái của đối tượng."
+    },
+    {
+      "id": "question-class-v2-06",
+      "quizId": "quiz-class",
+      "content": "Nếu một lớp không khai báo bất kỳ constructor nào, chuyện gì thường xảy ra trong các ngôn ngữ như Java/C#?",
+      "options": [
+        {
+          "id": "option-class-v2-06-a",
+          "label": "A",
+          "content": "Lỗi biên dịch ngay lập tức"
+        },
+        {
+          "id": "option-class-v2-06-b",
+          "label": "B",
+          "content": "Trình biên dịch cung cấp constructor mặc định không tham số"
+        },
+        {
+          "id": "option-class-v2-06-c",
+          "label": "C",
+          "content": "Không thể tạo đối tượng nào từ lớp đó"
+        },
+        {
+          "id": "option-class-v2-06-d",
+          "label": "D",
+          "content": "Mọi thuộc tính tự động thành null vĩnh viễn"
+        }
+      ],
+      "correctOptionId": "option-class-v2-06-b",
+      "explanation": "Trong Java, nếu lớp không khai báo constructor, trình biên dịch cung cấp constructor mặc định. Constructor này thường gọi constructor không tham số của lớp cha."
+    },
+    {
+      "id": "question-class-v2-07",
+      "quizId": "quiz-class",
+      "content": "Lợi ích lớn nhất của việc gom dữ liệu và hành vi vào cùng một đối tượng là gì?",
+      "options": [
+        {
+          "id": "option-class-v2-07-a",
+          "label": "A",
+          "content": "Giảm kích thước file mã nguồn xuống 0"
+        },
+        {
+          "id": "option-class-v2-07-b",
+          "label": "B",
+          "content": "Tăng tính gắn kết (cohesion) và giảm phân tán logic xử lý dữ liệu"
+        },
+        {
+          "id": "option-class-v2-07-c",
+          "label": "C",
+          "content": "Loại bỏ hoàn toàn nhu cầu kiểm thử"
+        },
+        {
+          "id": "option-class-v2-07-d",
+          "label": "D",
+          "content": "Làm chương trình không cần dùng biến"
+        }
+      ],
+      "correctOptionId": "option-class-v2-07-b",
+      "explanation": "Dữ liệu và hàm xử lý dữ liệu nằm cạnh nhau giúp dễ hiểu và dễ bảo trì."
+    },
+    {
+      "id": "question-class-v2-08",
+      "quizId": "quiz-class",
+      "content": "Trạng thái (state) của một đối tượng tại một thời điểm được xác định bởi:",
+      "options": [
+        {
+          "id": "option-class-v2-08-a",
+          "label": "A",
+          "content": "Tên file chứa lớp"
+        },
+        {
+          "id": "option-class-v2-08-b",
+          "label": "B",
+          "content": "Giá trị hiện tại của các thuộc tính của đối tượng đó"
+        },
+        {
+          "id": "option-class-v2-08-c",
+          "label": "C",
+          "content": "Số dòng code trong dự án"
+        },
+        {
+          "id": "option-class-v2-08-d",
+          "label": "D",
+          "content": "Phiên bản hệ điều hành"
+        }
+      ],
+      "correctOptionId": "option-class-v2-08-b",
+      "explanation": "Trạng thái là tập giá trị thuộc tính tại thời điểm đang xét."
+    },
+    {
+      "id": "question-class-v2-09",
+      "quizId": "quiz-class",
+      "content": "Đâu KHÔNG phải đặc trưng cơ bản của OOP?",
+      "options": [
+        {
+          "id": "option-class-v2-09-a",
+          "label": "A",
+          "content": "Encapsulation"
+        },
+        {
+          "id": "option-class-v2-09-b",
+          "label": "B",
+          "content": "Inheritance"
+        },
+        {
+          "id": "option-class-v2-09-c",
+          "label": "C",
+          "content": "Polymorphism"
+        },
+        {
+          "id": "option-class-v2-09-d",
+          "label": "D",
+          "content": "Compilation (Biên dịch)"
+        }
+      ],
+      "correctOptionId": "option-class-v2-09-d",
+      "explanation": "Biên dịch là giai đoạn xử lý mã nguồn, không phải trụ cột của mô hình OOP."
+    },
+    {
+      "id": "question-class-v2-10",
+      "quizId": "quiz-class",
+      "content": "Khi thiết kế lớp TaiKhoanNganHang, hành vi nào phù hợp nhất làm phương thức của lớp?",
+      "options": [
+        {
+          "id": "option-class-v2-10-a",
+          "label": "A",
+          "content": "tinhThueThuNhapCaNhan()"
+        },
+        {
+          "id": "option-class-v2-10-b",
+          "label": "B",
+          "content": "rutTien(soTien)"
+        },
+        {
+          "id": "option-class-v2-10-c",
+          "label": "C",
+          "content": "veBieuDoThoiTiet()"
+        },
+        {
+          "id": "option-class-v2-10-d",
+          "label": "D",
+          "content": "docFileAnh()"
+        }
+      ],
+      "correctOptionId": "option-class-v2-10-b",
+      "explanation": "Rút tiền là hành vi trực tiếp gắn với nghiệp vụ của tài khoản ngân hàng."
+    },
+    {
+      "id": "question-encapsulation-v2-01",
+      "quizId": "quiz-encapsulation",
+      "content": "Mục tiêu cốt lõi của Encapsulation là gì?",
+      "options": [
+        {
+          "id": "option-encapsulation-v2-01-a",
+          "label": "A",
+          "content": "Làm mã chạy nhanh hơn gấp 10 lần"
+        },
+        {
+          "id": "option-encapsulation-v2-01-b",
+          "label": "B",
+          "content": "Bảo vệ trạng thái đối tượng và kiểm soát cách dữ liệu được đọc/ghi"
+        },
+        {
+          "id": "option-encapsulation-v2-01-c",
+          "label": "C",
+          "content": "Cho phép một lớp kế thừa nhiều lớp cha"
+        },
+        {
+          "id": "option-encapsulation-v2-01-d",
+          "label": "D",
+          "content": "Tự động sinh giao diện người dùng"
+        }
+      ],
+      "correctOptionId": "option-encapsulation-v2-01-b",
+      "explanation": "Encapsulation ngăn can thiệp tùy tiện vào dữ liệu nội bộ."
+    },
+    {
+      "id": "question-encapsulation-v2-02",
+      "quizId": "quiz-encapsulation",
+      "content": "Trong Java, phạm vi truy cập hẹp nhất là từ khóa nào?",
+      "options": [
+        {
+          "id": "option-encapsulation-v2-02-a",
+          "label": "A",
+          "content": "public"
+        },
+        {
+          "id": "option-encapsulation-v2-02-b",
+          "label": "B",
+          "content": "protected"
+        },
+        {
+          "id": "option-encapsulation-v2-02-c",
+          "label": "C",
+          "content": "private"
+        },
+        {
+          "id": "option-encapsulation-v2-02-d",
+          "label": "D",
+          "content": "Không có từ khóa (default)"
+        }
+      ],
+      "correctOptionId": "option-encapsulation-v2-02-c",
+      "explanation": "private chỉ cho phép truy cập bên trong cùng một class."
+    },
+    {
+      "id": "question-encapsulation-v2-03",
+      "quizId": "quiz-encapsulation",
+      "content": "Khi viết setDiem(double diem), lợi ích lớn nhất so với gán thẳng sv.diem = diem là gì?",
+      "options": [
+        {
+          "id": "option-encapsulation-v2-03-a",
+          "label": "A",
+          "content": "Có thể kiểm tra 0 <= diem <= 10 trước khi gán"
+        },
+        {
+          "id": "option-encapsulation-v2-03-b",
+          "label": "B",
+          "content": "Tiết kiệm bộ nhớ cho biến double"
+        },
+        {
+          "id": "option-encapsulation-v2-03-c",
+          "label": "C",
+          "content": "Không cần khai báo kiểu dữ liệu"
+        },
+        {
+          "id": "option-encapsulation-v2-03-d",
+          "label": "D",
+          "content": "Tự động lưu xuống cơ sở dữ liệu"
+        }
+      ],
+      "correctOptionId": "option-encapsulation-v2-03-a",
+      "explanation": "Setter cho phép validate dữ liệu đầu vào."
+    },
+    {
+      "id": "question-encapsulation-v2-04",
+      "quizId": "quiz-encapsulation",
+      "content": "Nếu một thuộc tính matKhau chỉ cần kiểm tra khớp chứ không bao giờ nên trả về giá trị gốc ra ngoài, ta nên làm gì?",
+      "options": [
+        {
+          "id": "option-encapsulation-v2-04-a",
+          "label": "A",
+          "content": "Để public String matKhau"
+        },
+        {
+          "id": "option-encapsulation-v2-04-b",
+          "label": "B",
+          "content": "Viết getMatKhau() trả về chuỗi gốc"
+        },
+        {
+          "id": "option-encapsulation-v2-04-c",
+          "label": "C",
+          "content": "Giữ private và viết phương thức kiemTraMatKhau(input)"
+        },
+        {
+          "id": "option-encapsulation-v2-04-d",
+          "label": "D",
+          "content": "Đổi thành static"
+        }
+      ],
+      "correctOptionId": "option-encapsulation-v2-04-c",
+      "explanation": "Đóng gói giúp bảo mật thông tin nhạy cảm thay vì lộ dữ liệu gốc."
+    },
+    {
+      "id": "question-encapsulation-v2-05",
+      "quizId": "quiz-encapsulation",
+      "content": "Tình huống nào thể hiện vi phạm tính đóng gói?",
+      "options": [
+        {
+          "id": "option-encapsulation-v2-05-a",
+          "label": "A",
+          "content": "Gọi cart.addItem(item) để thêm sản phẩm"
+        },
+        {
+          "id": "option-encapsulation-v2-05-b",
+          "label": "B",
+          "content": "Gán trực tiếp order.totalAmount = -50000 từ lớp bên ngoài"
+        },
+        {
+          "id": "option-encapsulation-v2-05-c",
+          "label": "C",
+          "content": "Gọi account.getBalance() để xem số dư"
+        },
+        {
+          "id": "option-encapsulation-v2-05-d",
+          "label": "D",
+          "content": "Khai báo biến tạm bên trong phương thức"
+        }
+      ],
+      "correctOptionId": "option-encapsulation-v2-05-b",
+      "explanation": "Gán trực tiếp giá trị âm làm hỏng trạng thái hợp lệ của đơn hàng."
+    },
+    {
+      "id": "question-encapsulation-v2-06",
+      "quizId": "quiz-encapsulation",
+      "content": "Phát biểu nào đúng về protected?",
+      "options": [
+        {
+          "id": "option-encapsulation-v2-06-a",
+          "label": "A",
+          "content": "Hoàn toàn không thể dùng ở lớp con"
+        },
+        {
+          "id": "option-encapsulation-v2-06-b",
+          "label": "B",
+          "content": "Luôn mở cho mọi class ở mọi nơi"
+        },
+        {
+          "id": "option-encapsulation-v2-06-c",
+          "label": "C",
+          "content": "Hỗ trợ chia sẻ thành viên cho lớp con trong cơ chế kế thừa"
+        },
+        {
+          "id": "option-encapsulation-v2-06-d",
+          "label": "D",
+          "content": "Chỉ dùng cho biến hằng"
+        }
+      ],
+      "correctOptionId": "option-encapsulation-v2-06-c",
+      "explanation": "protected thường phục vụ cho lớp kế thừa và/hoặc cùng phạm vi gói/module."
+    },
+    {
+      "id": "question-encapsulation-v2-07",
+      "quizId": "quiz-encapsulation",
+      "content": "Tại sao nên ưu tiên phương thức nghiệp vụ như napTien(soTien) thay vì chỉ có setSoDu(soDuMoi)?",
+      "options": [
+        {
+          "id": "option-encapsulation-v2-07-a",
+          "label": "A",
+          "content": "Vì setSoDu bị cấm trong OOP"
+        },
+        {
+          "id": "option-encapsulation-v2-07-b",
+          "label": "B",
+          "content": "Vì napTien thể hiện rõ ý nghĩa nghiệp vụ và kiểm soát biến thiên số dư chuẩn xác hơn"
+        },
+        {
+          "id": "option-encapsulation-v2-07-c",
+          "label": "C",
+          "content": "Vì napTien không cần tham số"
+        },
+        {
+          "id": "option-encapsulation-v2-07-d",
+          "label": "D",
+          "content": "Vì OOP không có khái niệm set"
+        }
+      ],
+      "correctOptionId": "option-encapsulation-v2-07-b",
+      "explanation": "Phương thức đúng nghiệp vụ giúp code rõ nghĩa và tránh ghi đè sai trạng thái."
+    },
+    {
+      "id": "question-encapsulation-v2-08",
+      "quizId": "quiz-encapsulation",
+      "content": "Nếu một lớp có thuộc tính private int tuoi, lớp khác có thể truy cập trực tiếp obj.tuoi không?",
+      "options": [
+        {
+          "id": "option-encapsulation-v2-08-a",
+          "label": "A",
+          "content": "Có, nếu cùng thư mục"
+        },
+        {
+          "id": "option-encapsulation-v2-08-b",
+          "label": "B",
+          "content": "Không, sẽ báo lỗi truy cập/biên dịch"
+        },
+        {
+          "id": "option-encapsulation-v2-08-c",
+          "label": "C",
+          "content": "Có, nếu dùng dấu phẩy"
+        },
+        {
+          "id": "option-encapsulation-v2-08-d",
+          "label": "D",
+          "content": "Chỉ khi chạy chế độ debug"
+        }
+      ],
+      "correctOptionId": "option-encapsulation-v2-08-b",
+      "explanation": "Thuộc tính private bị ẩn khỏi các lớp khác."
+    },
+    {
+      "id": "question-encapsulation-v2-09",
+      "quizId": "quiz-encapsulation",
+      "content": "Đâu là ví dụ đúng của phương thức Getter theo quy ước phổ biến?",
+      "options": [
+        {
+          "id": "option-encapsulation-v2-09-a",
+          "label": "A",
+          "content": "void getName()"
+        },
+        {
+          "id": "option-encapsulation-v2-09-b",
+          "label": "B",
+          "content": "String getName()"
+        },
+        {
+          "id": "option-encapsulation-v2-09-c",
+          "label": "C",
+          "content": "setName(String n)"
+        },
+        {
+          "id": "option-encapsulation-v2-09-d",
+          "label": "D",
+          "content": "deleteName()"
+        }
+      ],
+      "correctOptionId": "option-encapsulation-v2-09-b",
+      "explanation": "Getter trả về giá trị thuộc tính với kiểu dữ liệu tương ứng."
+    },
+    {
+      "id": "question-encapsulation-v2-10",
+      "quizId": "quiz-encapsulation",
+      "content": "Encapsulation giúp gì khi thay đổi cấu trúc lưu trữ bên trong một lớp?",
+      "options": [
+        {
+          "id": "option-encapsulation-v2-10-a",
+          "label": "A",
+          "content": "Bắt buộc sửa toàn bộ mã nguồn gọi lớp đó"
+        },
+        {
+          "id": "option-encapsulation-v2-10-b",
+          "label": "B",
+          "content": "Giảm tác động tới mã bên ngoài nếu giao diện công khai không đổi"
+        },
+        {
+          "id": "option-encapsulation-v2-10-c",
+          "label": "C",
+          "content": "Làm mất dữ liệu cũ"
+        },
+        {
+          "id": "option-encapsulation-v2-10-d",
+          "label": "D",
+          "content": "Ngăn không cho biên dịch lại"
+        }
+      ],
+      "correctOptionId": "option-encapsulation-v2-10-b",
+      "explanation": "Khi chi tiết nội bộ được giấu kín, đổi cách lưu trữ ít ảnh hưởng đến caller."
+    },
+    {
+      "id": "question-inheritance-v2-01",
+      "quizId": "quiz-inheritance",
+      "content": "Mối quan hệ nào phù hợp nhất để dùng kế thừa?",
+      "options": [
+        {
+          "id": "option-inheritance-v2-01-a",
+          "label": "A",
+          "content": "XeHoi kế thừa DongCo"
+        },
+        {
+          "id": "option-inheritance-v2-01-b",
+          "label": "B",
+          "content": "SinhVien kế thừa Nguoi"
+        },
+        {
+          "id": "option-inheritance-v2-01-c",
+          "label": "C",
+          "content": "MayTinh kế thừa BanPhim"
+        },
+        {
+          "id": "option-inheritance-v2-01-d",
+          "label": "D",
+          "content": "HoaDon kế thừa KhachHang"
+        }
+      ],
+      "correctOptionId": "option-inheritance-v2-01-b",
+      "explanation": "Sinh viên \"là một\" người (is-a), trong khi xe có động cơ (has-a)."
+    },
+    {
+      "id": "question-inheritance-v2-02",
+      "quizId": "quiz-inheritance",
+      "content": "Khi tạo một đối tượng lớp con, constructor nào khởi tạo phần trạng thái chung trước khi lớp con hoàn tất khởi tạo?",
+      "options": [
+        {
+          "id": "option-inheritance-v2-02-a",
+          "label": "A",
+          "content": "Constructor của lớp con"
+        },
+        {
+          "id": "option-inheritance-v2-02-b",
+          "label": "B",
+          "content": "Constructor của lớp cha"
+        },
+        {
+          "id": "option-inheritance-v2-02-c",
+          "label": "C",
+          "content": "Chạy ngẫu nhiên"
+        },
+        {
+          "id": "option-inheritance-v2-02-d",
+          "label": "D",
+          "content": "Không constructor nào chạy"
+        }
+      ],
+      "correctOptionId": "option-inheritance-v2-02-b",
+      "explanation": "Phần lớp cha cần được khởi tạo trước để lớp con kế thừa trạng thái hợp lệ."
+    },
+    {
+      "id": "question-inheritance-v2-03",
+      "quizId": "quiz-inheritance",
+      "content": "Từ khóa super trong lớp con thường dùng để:",
+      "options": [
+        {
+          "id": "option-inheritance-v2-03-a",
+          "label": "A",
+          "content": "Xóa lớp cha"
+        },
+        {
+          "id": "option-inheritance-v2-03-b",
+          "label": "B",
+          "content": "Gọi constructor hoặc phương thức của lớp cha"
+        },
+        {
+          "id": "option-inheritance-v2-03-c",
+          "label": "C",
+          "content": "Tạo biến toàn cục"
+        },
+        {
+          "id": "option-inheritance-v2-03-d",
+          "label": "D",
+          "content": "Ngăn kế thừa"
+        }
+      ],
+      "correctOptionId": "option-inheritance-v2-03-b",
+      "explanation": "super giúp truy cập thành viên/constructor của lớp cha."
+    },
+    {
+      "id": "question-inheritance-v2-04",
+      "quizId": "quiz-inheritance",
+      "content": "Java giải quyết rủi ro xung đột của đa kế thừa lớp bằng cách nào?",
+      "options": [
+        {
+          "id": "option-inheritance-v2-04-a",
+          "label": "A",
+          "content": "Cho phép kế thừa vô hạn lớp cha"
+        },
+        {
+          "id": "option-inheritance-v2-04-b",
+          "label": "B",
+          "content": "Chỉ cho đơn kế thừa lớp (extends 1 class) và hỗ trợ triển khai nhiều interface"
+        },
+        {
+          "id": "option-inheritance-v2-04-c",
+          "label": "C",
+          "content": "Xóa bỏ hoàn toàn tính đa hình"
+        },
+        {
+          "id": "option-inheritance-v2-04-d",
+          "label": "D",
+          "content": "Cấm dùng từ khóa extends"
+        }
+      ],
+      "correctOptionId": "option-inheritance-v2-04-b",
+      "explanation": "Java dùng đơn kế thừa class và đa thực thi interface để tránh mơ hồ trạng thái."
+    },
+    {
+      "id": "question-inheritance-v2-05",
+      "quizId": "quiz-inheritance",
+      "content": "Nếu lớp ChimCanhCut kế thừa Chim nhưng lớp Chim có phương thức bay() mà chim cánh cụt không bay được, điều đó cho thấy:",
+      "options": [
+        {
+          "id": "option-inheritance-v2-05-a",
+          "label": "A",
+          "content": "Thiết kế kế thừa đang chưa chuẩn xác về hành vi"
+        },
+        {
+          "id": "option-inheritance-v2-05-b",
+          "label": "B",
+          "content": "Chim cánh cụt biết bay trong OOP"
+        },
+        {
+          "id": "option-inheritance-v2-05-c",
+          "label": "C",
+          "content": "Cần xóa phương thức tinhNang()"
+        },
+        {
+          "id": "option-inheritance-v2-05-d",
+          "label": "D",
+          "content": "Không cần quan tâm đến hành vi"
+        }
+      ],
+      "correctOptionId": "option-inheritance-v2-05-a",
+      "explanation": "Ép lớp con có hành vi không phù hợp là dấu hiệu thiết kế phân cấp sai."
+    },
+    {
+      "id": "question-inheritance-v2-06",
+      "quizId": "quiz-inheritance",
+      "content": "Composition khác Inheritance ở điểm nào?",
+      "options": [
+        {
+          "id": "option-inheritance-v2-06-a",
+          "label": "A",
+          "content": "Composition dựa trên quan hệ \"có một\" (has-a) và ghép đối tượng linh hoạt hơn"
+        },
+        {
+          "id": "option-inheritance-v2-06-b",
+          "label": "B",
+          "content": "Composition không dùng object"
+        },
+        {
+          "id": "option-inheritance-v2-06-c",
+          "label": "C",
+          "content": "Composition chỉ dùng được trong C"
+        },
+        {
+          "id": "option-inheritance-v2-06-d",
+          "label": "D",
+          "content": "Composition bắt buộc phải dùng extends"
+        }
+      ],
+      "correctOptionId": "option-inheritance-v2-06-a",
+      "explanation": "Composition lồng/ghép đối tượng để tái sử dụng linh hoạt, ít ràng buộc hơn."
+    },
+    {
+      "id": "question-inheritance-v2-07",
+      "quizId": "quiz-inheritance",
+      "content": "Lớp con có thể thêm gì so với lớp cha?",
+      "options": [
+        {
+          "id": "option-inheritance-v2-07-a",
+          "label": "A",
+          "content": "Chỉ có thể xóa thuộc tính"
+        },
+        {
+          "id": "option-inheritance-v2-07-b",
+          "label": "B",
+          "content": "Thêm thuộc tính mới, phương thức mới và ghi đè phương thức kế thừa"
+        },
+        {
+          "id": "option-inheritance-v2-07-c",
+          "label": "C",
+          "content": "Không thể thêm gì cả"
+        },
+        {
+          "id": "option-inheritance-v2-07-d",
+          "label": "D",
+          "content": "Chỉ có thể đổi tên file"
+        }
+      ],
+      "correctOptionId": "option-inheritance-v2-07-b",
+      "explanation": "Lớp con vừa kế thừa vừa mở rộng hoặc ghi đè hành vi."
+    },
+    {
+      "id": "question-inheritance-v2-08",
+      "quizId": "quiz-inheritance",
+      "content": "Nếu constructor lớp cha bắt buộc có tham số String ten mà không có constructor không tham số, lớp con cần làm gì?",
+      "options": [
+        {
+          "id": "option-inheritance-v2-08-a",
+          "label": "A",
+          "content": "Không cần làm gì"
+        },
+        {
+          "id": "option-inheritance-v2-08-b",
+          "label": "B",
+          "content": "Gọi super(ten) trong constructor của lớp con"
+        },
+        {
+          "id": "option-inheritance-v2-08-c",
+          "label": "C",
+          "content": "Đổi tên lớp con thành super"
+        },
+        {
+          "id": "option-inheritance-v2-08-d",
+          "label": "D",
+          "content": "Xóa toàn bộ thuộc tính của lớp cha"
+        }
+      ],
+      "correctOptionId": "option-inheritance-v2-08-b",
+      "explanation": "Lớp con phải truyền tham số phù hợp lên constructor của lớp cha."
+    },
+    {
+      "id": "question-inheritance-v2-09",
+      "quizId": "quiz-inheritance",
+      "content": "Nhược điểm thường gặp khi phân cấp kế thừa quá sâu (4–5 tầng trở lên) là gì?",
+      "options": [
+        {
+          "id": "option-inheritance-v2-09-a",
+          "label": "A",
+          "content": "Dễ theo dõi và sửa đổi"
+        },
+        {
+          "id": "option-inheritance-v2-09-b",
+          "label": "B",
+          "content": "Khó truy vết hành vi và dễ phát sinh lỗi dây chuyền khi sửa lớp trên"
+        },
+        {
+          "id": "option-inheritance-v2-09-c",
+          "label": "C",
+          "content": "Tự động tối ưu SQL"
+        },
+        {
+          "id": "option-inheritance-v2-09-d",
+          "label": "D",
+          "content": "Không thể dùng biến tham chiếu cha"
+        }
+      ],
+      "correctOptionId": "option-inheritance-v2-09-b",
+      "explanation": "Cây kế thừa càng sâu càng khó đọc và dễ vỡ khi thay đổi."
+    },
+    {
+      "id": "question-inheritance-v2-10",
+      "quizId": "quiz-inheritance",
+      "content": "Phát biểu nào đúng về quan hệ is-a?",
+      "options": [
+        {
+          "id": "option-inheritance-v2-10-a",
+          "label": "A",
+          "content": "Mọi HìnhVuong đều có thể coi là HinhChuNhat về mặt hình học cơ bản"
+        },
+        {
+          "id": "option-inheritance-v2-10-b",
+          "label": "B",
+          "content": "Mọi TraiCay đều là Tao"
+        },
+        {
+          "id": "option-inheritance-v2-10-c",
+          "label": "C",
+          "content": "Mọi DongVat đều là Cho"
+        },
+        {
+          "id": "option-inheritance-v2-10-d",
+          "label": "D",
+          "content": "Mọi XeMay đều là XeTai"
+        }
+      ],
+      "correctOptionId": "option-inheritance-v2-10-a",
+      "explanation": "Về hình học, hình vuông là trường hợp đặc biệt của hình chữ nhật. Dùng kế thừa trong mã còn cần xét hợp đồng hành vi của hai lớp, như bài LSP sẽ giải thích."
+    },
+    {
+      "id": "question-polymorphism-v2-01",
+      "quizId": "quiz-polymorphism",
+      "content": "Method Overloading yêu cầu điều kiện nào?",
+      "options": [
+        {
+          "id": "option-polymorphism-v2-01-a",
+          "label": "A",
+          "content": "Cùng tên phương thức nhưng khác tham số (số lượng, kiểu hoặc thứ tự)"
+        },
+        {
+          "id": "option-polymorphism-v2-01-b",
+          "label": "B",
+          "content": "Bắt buộc khác tên phương thức"
+        },
+        {
+          "id": "option-polymorphism-v2-01-c",
+          "label": "C",
+          "content": "Bắt buộc phải ở 2 file khác nhau"
+        },
+        {
+          "id": "option-polymorphism-v2-01-d",
+          "label": "D",
+          "content": "Chỉ khác mỗi kiểu trả về"
+        }
+      ],
+      "correctOptionId": "option-polymorphism-v2-01-a",
+      "explanation": "Overloading dựa trên sự khác biệt của parameter list."
+    },
+    {
+      "id": "question-polymorphism-v2-02",
+      "quizId": "quiz-polymorphism",
+      "content": "Method Overriding xảy ra khi nào?",
+      "options": [
+        {
+          "id": "option-polymorphism-v2-02-a",
+          "label": "A",
+          "content": "Viết 2 hàm hoàn toàn độc lập không liên quan"
+        },
+        {
+          "id": "option-polymorphism-v2-02-b",
+          "label": "B",
+          "content": "Lớp con cài đặt lại phương thức đã kế thừa từ lớp cha với chữ ký tương thích"
+        },
+        {
+          "id": "option-polymorphism-v2-02-c",
+          "label": "C",
+          "content": "Đổi tên biến thành chữ hoa"
+        },
+        {
+          "id": "option-polymorphism-v2-02-d",
+          "label": "D",
+          "content": "Xóa phương thức ở lớp cha"
+        }
+      ],
+      "correctOptionId": "option-polymorphism-v2-02-b",
+      "explanation": "Overriding là lớp con tùy biến lại hành vi kế thừa từ lớp cha."
+    },
+    {
+      "id": "question-polymorphism-v2-03",
+      "quizId": "quiz-polymorphism",
+      "content": "Trong ví dụ Shape s = new Circle(); s.draw();, hành vi của draw() xác định ở thời điểm nào?",
+      "options": [
+        {
+          "id": "option-polymorphism-v2-03-a",
+          "label": "A",
+          "content": "Lúc biên dịch (Compile-time)"
+        },
+        {
+          "id": "option-polymorphism-v2-03-b",
+          "label": "B",
+          "content": "Lúc chạy (Runtime) dựa trên đối tượng Circle"
+        },
+        {
+          "id": "option-polymorphism-v2-03-c",
+          "label": "C",
+          "content": "Lúc cài đặt hệ điều hành"
+        },
+        {
+          "id": "option-polymorphism-v2-03-d",
+          "label": "D",
+          "content": "Không bao giờ chạy"
+        }
+      ],
+      "correctOptionId": "option-polymorphism-v2-03-b",
+      "explanation": "Đây là runtime polymorphism theo kiểu thực tế của đối tượng."
+    },
+    {
+      "id": "question-polymorphism-v2-04",
+      "quizId": "quiz-polymorphism",
+      "content": "Lợi ích của việc dùng override / @Override là gì?",
+      "options": [
+        {
+          "id": "option-polymorphism-v2-04-a",
+          "label": "A",
+          "content": "Tăng dung lượng file thực thi"
+        },
+        {
+          "id": "option-polymorphism-v2-04-b",
+          "label": "B",
+          "content": "Giúp trình biên dịch phát hiện sớm nếu gõ sai chữ ký phương thức"
+        },
+        {
+          "id": "option-polymorphism-v2-04-c",
+          "label": "C",
+          "content": "Biến phương thức thành static"
+        },
+        {
+          "id": "option-polymorphism-v2-04-d",
+          "label": "D",
+          "content": "Tự động sinh test case"
+        }
+      ],
+      "correctOptionId": "option-polymorphism-v2-04-b",
+      "explanation": "Trình biên dịch sẽ báo lỗi nếu không khớp phương thức cha."
+    },
+    {
+      "id": "question-polymorphism-v2-05",
+      "quizId": "quiz-polymorphism",
+      "content": "Phát biểu nào đúng về Overloading?",
+      "options": [
+        {
+          "id": "option-polymorphism-v2-05-a",
+          "label": "A",
+          "content": "Luôn xảy ra lúc runtime"
+        },
+        {
+          "id": "option-polymorphism-v2-05-b",
+          "label": "B",
+          "content": "Thường được phân giải lúc compile-time dựa trên kiểu tham số truyền vào"
+        },
+        {
+          "id": "option-polymorphism-v2-05-c",
+          "label": "C",
+          "content": "Không thể dùng trong cùng một lớp"
+        },
+        {
+          "id": "option-polymorphism-v2-05-d",
+          "label": "D",
+          "content": "Bắt buộc phải dùng từ khóa abstract"
+        }
+      ],
+      "correctOptionId": "option-polymorphism-v2-05-b",
+      "explanation": "Trình biên dịch chọn overload phù hợp với đối số truyền vào."
+    },
+    {
+      "id": "question-polymorphism-v2-06",
+      "quizId": "quiz-polymorphism",
+      "content": "Nếu có danh sách List<PaymentMethod> gồm CreditCard, MoMo, BankTransfer và gọi p.pay(amount) cho từng phần tử, đây là ví dụ của:",
+      "options": [
+        {
+          "id": "option-polymorphism-v2-06-a",
+          "label": "A",
+          "content": "Encapsulation"
+        },
+        {
+          "id": "option-polymorphism-v2-06-b",
+          "label": "B",
+          "content": "Polymorphism"
+        },
+        {
+          "id": "option-polymorphism-v2-06-c",
+          "label": "C",
+          "content": "Recursion"
+        },
+        {
+          "id": "option-polymorphism-v2-06-d",
+          "label": "D",
+          "content": "Serialization"
+        }
+      ],
+      "correctOptionId": "option-polymorphism-v2-06-b",
+      "explanation": "Xử lý thống nhất qua giao diện chung cho nhiều cài đặt khác nhau."
+    },
+    {
+      "id": "question-polymorphism-v2-07",
+      "quizId": "quiz-polymorphism",
+      "content": "Hai phương thức int sum(int a, int b) và double sum(int a, int b) trong cùng một lớp sẽ:",
+      "options": [
+        {
+          "id": "option-polymorphism-v2-07-a",
+          "label": "A",
+          "content": "Hợp lệ và chạy bình thường"
+        },
+        {
+          "id": "option-polymorphism-v2-07-b",
+          "label": "B",
+          "content": "Gây lỗi biên dịch vì trùng tham số (int, int)"
+        },
+        {
+          "id": "option-polymorphism-v2-07-c",
+          "label": "C",
+          "content": "Tự động chuyển thành mảng"
+        },
+        {
+          "id": "option-polymorphism-v2-07-d",
+          "label": "D",
+          "content": "Chỉ chạy phương thức double"
+        }
+      ],
+      "correctOptionId": "option-polymorphism-v2-07-b",
+      "explanation": "Không thể overload chỉ bằng cách đổi kiểu trả về."
+    },
+    {
+      "id": "question-polymorphism-v2-08",
+      "quizId": "quiz-polymorphism",
+      "content": "Tính chất nào giúp giảm chuỗi if-else / switch khi thêm một loại hình học mới như Triangle?",
+      "options": [
+        {
+          "id": "option-polymorphism-v2-08-a",
+          "label": "A",
+          "content": "Polymorphism"
+        },
+        {
+          "id": "option-polymorphism-v2-08-b",
+          "label": "B",
+          "content": "Hardcoding"
+        },
+        {
+          "id": "option-polymorphism-v2-08-c",
+          "label": "C",
+          "content": "Global state"
+        },
+        {
+          "id": "option-polymorphism-v2-08-d",
+          "label": "D",
+          "content": "Goto statement"
+        }
+      ],
+      "correctOptionId": "option-polymorphism-v2-08-a",
+      "explanation": "Lớp mới chỉ cần implement/override phương thức chung mà không cần sửa nhiều chỗ gọi cũ."
+    },
+    {
+      "id": "question-polymorphism-v2-09",
+      "quizId": "quiz-polymorphism",
+      "content": "Trong C++, từ khóa nào ở lớp cơ sở cho phép lớp dẫn xuất ghi đè đa hình lúc chạy?",
+      "options": [
+        {
+          "id": "option-polymorphism-v2-09-a",
+          "label": "A",
+          "content": "virtual"
+        },
+        {
+          "id": "option-polymorphism-v2-09-b",
+          "label": "B",
+          "content": "const"
+        },
+        {
+          "id": "option-polymorphism-v2-09-c",
+          "label": "C",
+          "content": "goto"
+        },
+        {
+          "id": "option-polymorphism-v2-09-d",
+          "label": "D",
+          "content": "sizeof"
+        }
+      ],
+      "correctOptionId": "option-polymorphism-v2-09-a",
+      "explanation": "virtual đánh dấu phương thức hỗ trợ dynamic dispatch trong C++."
+    },
+    {
+      "id": "question-polymorphism-v2-10",
+      "quizId": "quiz-polymorphism",
+      "content": "Khi gọi overload print(int x) với đối số 5, phương thức nào được chọn?",
+      "options": [
+        {
+          "id": "option-polymorphism-v2-10-a",
+          "label": "A",
+          "content": "print(int x)"
+        },
+        {
+          "id": "option-polymorphism-v2-10-b",
+          "label": "B",
+          "content": "print(String s)"
+        },
+        {
+          "id": "option-polymorphism-v2-10-c",
+          "label": "C",
+          "content": "Không chọn được"
+        },
+        {
+          "id": "option-polymorphism-v2-10-d",
+          "label": "D",
+          "content": "Cả hai cùng chạy"
+        }
+      ],
+      "correctOptionId": "option-polymorphism-v2-10-a",
+      "explanation": "Khớp trực tiếp với tham số kiểu int."
+    },
+    {
+      "id": "question-abstraction-v2-01",
+      "quizId": "quiz-abstraction",
+      "content": "Phát biểu nào đúng về Abstract Class?",
+      "options": [
+        {
+          "id": "option-abstraction-v2-01-a",
+          "label": "A",
+          "content": "Có thể tạo trực tiếp bằng new AbstractClass()"
+        },
+        {
+          "id": "option-abstraction-v2-01-b",
+          "label": "B",
+          "content": "Không thể tạo đối tượng trực tiếp nếu chưa được lớp con cụ thể hóa"
+        },
+        {
+          "id": "option-abstraction-v2-01-c",
+          "label": "C",
+          "content": "Không bao giờ có thuộc tính hay phương thức thường"
+        },
+        {
+          "id": "option-abstraction-v2-01-d",
+          "label": "D",
+          "content": "Chỉ tồn tại trong ngôn ngữ Python"
+        }
+      ],
+      "correctOptionId": "option-abstraction-v2-01-b",
+      "explanation": "Abstract class đóng vai trò khuôn mẫu nền cho lớp con."
+    },
+    {
+      "id": "question-abstraction-v2-02",
+      "quizId": "quiz-abstraction",
+      "content": "Interface mô tả điều gì là chính?",
+      "options": [
+        {
+          "id": "option-abstraction-v2-02-a",
+          "label": "A",
+          "content": "Bản hợp đồng về các hành vi cần có"
+        },
+        {
+          "id": "option-abstraction-v2-02-b",
+          "label": "B",
+          "content": "Cách lưu trữ dữ liệu trên ổ cứng"
+        },
+        {
+          "id": "option-abstraction-v2-02-c",
+          "label": "C",
+          "content": "Giao diện màu sắc của ứng dụng"
+        },
+        {
+          "id": "option-abstraction-v2-02-d",
+          "label": "D",
+          "content": "Cấu trúc bảng SQL"
+        }
+      ],
+      "correctOptionId": "option-abstraction-v2-02-a",
+      "explanation": "Interface quy định các hành vi mà lớp implement phải đáp ứng."
+    },
+    {
+      "id": "question-abstraction-v2-03",
+      "quizId": "quiz-abstraction",
+      "content": "Một lớp có thể triển khai (implement) nhiều Interface không?",
+      "options": [
+        {
+          "id": "option-abstraction-v2-03-a",
+          "label": "A",
+          "content": "Không bao giờ"
+        },
+        {
+          "id": "option-abstraction-v2-03-b",
+          "label": "B",
+          "content": "Có, ở nhiều ngôn ngữ OOP như Java, C#, TypeScript"
+        },
+        {
+          "id": "option-abstraction-v2-03-c",
+          "label": "C",
+          "content": "Chỉ khi không có phương thức nào"
+        },
+        {
+          "id": "option-abstraction-v2-03-d",
+          "label": "D",
+          "content": "Chỉ khi đổi tên thành struct"
+        }
+      ],
+      "correctOptionId": "option-abstraction-v2-03-b",
+      "explanation": "Nhiều ngôn ngữ hỗ trợ một lớp thực thi nhiều interface."
+    },
+    {
+      "id": "question-abstraction-v2-04",
+      "quizId": "quiz-abstraction",
+      "content": "Tình huống nào hợp dùng Interface nhất?",
+      "options": [
+        {
+          "id": "option-abstraction-v2-04-a",
+          "label": "A",
+          "content": "Quy định khả năng Exportable cho Report, Invoice, Chart"
+        },
+        {
+          "id": "option-abstraction-v2-04-b",
+          "label": "B",
+          "content": "Lưu hoTen và ngaySinh cho SinhVien và GiangVien"
+        },
+        {
+          "id": "option-abstraction-v2-04-c",
+          "label": "C",
+          "content": "Viết hàm cộng hai số nguyên"
+        },
+        {
+          "id": "option-abstraction-v2-04-d",
+          "label": "D",
+          "content": "Khai báo hằng số PI"
+        }
+      ],
+      "correctOptionId": "option-abstraction-v2-04-a",
+      "explanation": "Exportable là năng lực/hành vi có thể gắn cho nhiều loại thực thể khác nhau."
+    },
+    {
+      "id": "question-abstraction-v2-05",
+      "quizId": "quiz-abstraction",
+      "content": "Nếu lớp HinhHoc có phương thức trừu tượng tinhDienTich(), lớp con cụ thể HinhTron bắt buộc phải:",
+      "options": [
+        {
+          "id": "option-abstraction-v2-05-a",
+          "label": "A",
+          "content": "Xóa thuộc tính bán kính"
+        },
+        {
+          "id": "option-abstraction-v2-05-b",
+          "label": "B",
+          "content": "Cài đặt (implement) phương thức tinhDienTich()"
+        },
+        {
+          "id": "option-abstraction-v2-05-c",
+          "label": "C",
+          "content": "Không được có constructor"
+        },
+        {
+          "id": "option-abstraction-v2-05-d",
+          "label": "D",
+          "content": "Đổi tên thành Interface"
+        }
+      ],
+      "correctOptionId": "option-abstraction-v2-05-b",
+      "explanation": "Lớp cụ thể phải cài đặt đầy đủ phương thức trừu tượng kế thừa từ lớp cha."
+    },
+    {
+      "id": "question-abstraction-v2-06",
+      "quizId": "quiz-abstraction",
+      "content": "Điểm khác biệt trực quan giữa Abstraction và Encapsulation là gì?",
+      "options": [
+        {
+          "id": "option-abstraction-v2-06-a",
+          "label": "A",
+          "content": "Abstraction là ẩn độ phức tạp & rút trích ý nghĩa; Encapsulation là đóng gói và kiểm soát quyền truy cập dữ liệu/hành vi"
+        },
+        {
+          "id": "option-abstraction-v2-06-b",
+          "label": "B",
+          "content": "Hai khái niệm hoàn toàn đồng nghĩa và giống nhau 100%"
+        },
+        {
+          "id": "option-abstraction-v2-06-c",
+          "label": "C",
+          "content": "Encapsulation chỉ dùng cho giao diện web"
+        },
+        {
+          "id": "option-abstraction-v2-06-d",
+          "label": "D",
+          "content": "Abstraction không dùng trong OOP"
+        }
+      ],
+      "correctOptionId": "option-abstraction-v2-06-a",
+      "explanation": "Cả hai bổ trợ nhau nhưng nhấn mạnh khía cạnh khác nhau."
+    },
+    {
+      "id": "question-abstraction-v2-07",
+      "quizId": "quiz-abstraction",
+      "content": "Lợi ích khi phụ thuộc vào Interface thay vì lớp cụ thể là gì?",
+      "options": [
+        {
+          "id": "option-abstraction-v2-07-a",
+          "label": "A",
+          "content": "Khó thay đổi cài đặt hơn"
+        },
+        {
+          "id": "option-abstraction-v2-07-b",
+          "label": "B",
+          "content": "Dễ thay thế cài đặt khác và dễ mock khi kiểm thử"
+        },
+        {
+          "id": "option-abstraction-v2-07-c",
+          "label": "C",
+          "content": "Làm mã chạy chậm hơn"
+        },
+        {
+          "id": "option-abstraction-v2-07-d",
+          "label": "D",
+          "content": "Bắt buộc viết nhiều code lặp hơn"
+        }
+      ],
+      "correctOptionId": "option-abstraction-v2-07-b",
+      "explanation": "Giảm phụ thuộc trực tiếp vào lớp cụ thể giúp hệ thống linh hoạt hơn."
+    },
+    {
+      "id": "question-abstraction-v2-08",
+      "quizId": "quiz-abstraction",
+      "content": "Một Abstract Class có thể chứa phương thức đã có phần thân (code) không?",
+      "options": [
+        {
+          "id": "option-abstraction-v2-08-a",
+          "label": "A",
+          "content": "Có, abstract class có thể có cả phương thức cụ thể và phương thức trừu tượng"
+        },
+        {
+          "id": "option-abstraction-v2-08-b",
+          "label": "B",
+          "content": "Không, mọi phương thức đều phải rỗng"
+        },
+        {
+          "id": "option-abstraction-v2-08-c",
+          "label": "C",
+          "content": "Chỉ khi lớp không có thuộc tính"
+        },
+        {
+          "id": "option-abstraction-v2-08-d",
+          "label": "D",
+          "content": "Chỉ khi dùng từ khóa final"
+        }
+      ],
+      "correctOptionId": "option-abstraction-v2-08-a",
+      "explanation": "Abstract class cho phép chia sẻ sẵn hành vi chung cho lớp con."
+    },
+    {
+      "id": "question-abstraction-v2-09",
+      "quizId": "quiz-abstraction",
+      "content": "Khi lái ô tô, việc chỉ cần dùng vô lăng, chân ga, chân phanh mà không cần biết chi tiết đánh lửa trong xi-lanh minh họa cho:",
+      "options": [
+        {
+          "id": "option-abstraction-v2-09-a",
+          "label": "A",
+          "content": "Tính trừu tượng (Abstraction)"
+        },
+        {
+          "id": "option-abstraction-v2-09-b",
+          "label": "B",
+          "content": "Đệ quy (Recursion)"
+        },
+        {
+          "id": "option-abstraction-v2-09-c",
+          "label": "C",
+          "content": "Đa luồng (Multithreading)"
+        },
+        {
+          "id": "option-abstraction-v2-09-d",
+          "label": "D",
+          "content": "Chuẩn hóa dữ liệu (Normalization)"
+        }
+      ],
+      "correctOptionId": "option-abstraction-v2-09-a",
+      "explanation": "Giao diện điều khiển đơn giản che giấu cơ chế vận hành phức tạp bên trong."
+    },
+    {
+      "id": "question-abstraction-v2-10",
+      "quizId": "quiz-abstraction",
+      "content": "Nếu lớp Animal là abstract và có abstract void speak(), lớp Cat extends Animal cần làm gì để không bị lỗi biên dịch?",
+      "options": [
+        {
+          "id": "option-abstraction-v2-10-a",
+          "label": "A",
+          "content": "Cài đặt speak() hoặc khai báo Cat là abstract"
+        },
+        {
+          "id": "option-abstraction-v2-10-b",
+          "label": "B",
+          "content": "Không làm gì cả"
+        },
+        {
+          "id": "option-abstraction-v2-10-c",
+          "label": "C",
+          "content": "Đổi tên Animal thành String"
+        },
+        {
+          "id": "option-abstraction-v2-10-d",
+          "label": "D",
+          "content": "Xóa hàm main"
+        }
+      ],
+      "correctOptionId": "option-abstraction-v2-10-a",
+      "explanation": "Phải hiện thực phương thức trừu tượng hoặc tiếp tục để lớp con ở dạng trừu tượng."
+    },
+    {
+      "id": "question-method-v2-01",
+      "quizId": "quiz-method",
+      "content": "Thuộc tính static được chia sẻ như thế nào?",
+      "options": [
+        {
+          "id": "option-method-v2-01-a",
+          "label": "A",
+          "content": "Mỗi object có một bản riêng biệt"
+        },
+        {
+          "id": "option-method-v2-01-b",
+          "label": "B",
+          "content": "Dùng chung cho toàn bộ các object của lớp đó"
+        },
+        {
+          "id": "option-method-v2-01-c",
+          "label": "C",
+          "content": "Tự động xóa sau mỗi lần gọi hàm"
+        },
+        {
+          "id": "option-method-v2-01-d",
+          "label": "D",
+          "content": "Chỉ tồn tại trong 1 vòng lặp"
+        }
+      ],
+      "correctOptionId": "option-method-v2-01-b",
+      "explanation": "Thành viên static gắn với lớp nên mọi instance đều thấy chung giá trị."
+    },
+    {
+      "id": "question-method-v2-02",
+      "quizId": "quiz-method",
+      "content": "Trong phương thức static, việc truy cập trực tiếp biến instance không static sẽ gây ra gì?",
+      "options": [
+        {
+          "id": "option-method-v2-02-a",
+          "label": "A",
+          "content": "Lỗi biên dịch (hoặc lỗi tham chiếu thiếu instance)"
+        },
+        {
+          "id": "option-method-v2-02-b",
+          "label": "B",
+          "content": "Tự động tạo object mới"
+        },
+        {
+          "id": "option-method-v2-02-c",
+          "label": "C",
+          "content": "Chạy nhanh hơn bình thường"
+        },
+        {
+          "id": "option-method-v2-02-d",
+          "label": "D",
+          "content": "Không có ảnh hưởng gì"
+        }
+      ],
+      "correctOptionId": "option-method-v2-02-a",
+      "explanation": "Phương thức static không gắn với một instance cụ thể nào."
+    },
+    {
+      "id": "question-method-v2-03",
+      "quizId": "quiz-method",
+      "content": "Trường hợp nào phù hợp dùng static?",
+      "options": [
+        {
+          "id": "option-method-v2-03-a",
+          "label": "A",
+          "content": "Đếm tổng số User đã tạo trong hệ thống"
+        },
+        {
+          "id": "option-method-v2-03-b",
+          "label": "B",
+          "content": "Lưu tên đăng nhập riêng của từng User"
+        },
+        {
+          "id": "option-method-v2-03-c",
+          "label": "C",
+          "content": "Lưu số dư riêng của từng tài khoản"
+        },
+        {
+          "id": "option-method-v2-03-d",
+          "label": "D",
+          "content": "Lưu giỏ hàng riêng của từng khách hàng"
+        }
+      ],
+      "correctOptionId": "option-method-v2-03-a",
+      "explanation": "Tổng số lượng đối tượng là thông tin cấp lớp, còn dữ liệu riêng từng người là instance field."
+    },
+    {
+      "id": "question-method-v2-04",
+      "quizId": "quiz-method",
+      "content": "Mục đích chính của hằng số (final / const / readonly) là gì?",
+      "options": [
+        {
+          "id": "option-method-v2-04-a",
+          "label": "A",
+          "content": "Ngăn giá trị bị gán lại ngoài ý muốn sau khi khởi tạo"
+        },
+        {
+          "id": "option-method-v2-04-b",
+          "label": "B",
+          "content": "Làm chương trình chạy đa luồng"
+        },
+        {
+          "id": "option-method-v2-04-c",
+          "label": "C",
+          "content": "Tự động mã hóa mật khẩu"
+        },
+        {
+          "id": "option-method-v2-04-d",
+          "label": "D",
+          "content": "Thay thế hoàn toàn cho class"
+        }
+      ],
+      "correctOptionId": "option-method-v2-04-a",
+      "explanation": "Hằng số giữ giá trị ổn định, tránh sửa nhầm."
+    },
+    {
+      "id": "question-method-v2-05",
+      "quizId": "quiz-method",
+      "content": "Garbage Collector thu gom đối tượng nào?",
+      "options": [
+        {
+          "id": "option-method-v2-05-a",
+          "label": "A",
+          "content": "Mọi đối tượng được tạo ra"
+        },
+        {
+          "id": "option-method-v2-05-b",
+          "label": "B",
+          "content": "Đối tượng không còn được tham chiếu (không còn đường truy cập từ chương trình)"
+        },
+        {
+          "id": "option-method-v2-05-c",
+          "label": "C",
+          "content": "Chỉ đối tượng có kiểu int"
+        },
+        {
+          "id": "option-method-v2-05-d",
+          "label": "D",
+          "content": "Đối tượng đang được sử dụng trong hàm main"
+        }
+      ],
+      "correctOptionId": "option-method-v2-05-b",
+      "explanation": "GC dọn dẹp các đối tượng không còn reachable."
+    },
+    {
+      "id": "question-method-v2-06",
+      "quizId": "quiz-method",
+      "content": "Vì sao nên hạn chế lạm dụng biến static mutable (có thể đổi giá trị)?",
+      "options": [
+        {
+          "id": "option-method-v2-06-a",
+          "label": "A",
+          "content": "Dễ sinh side-effect toàn cục và khó cô lập khi unit test"
+        },
+        {
+          "id": "option-method-v2-06-b",
+          "label": "B",
+          "content": "Vì static không lưu được số nguyên"
+        },
+        {
+          "id": "option-method-v2-06-c",
+          "label": "C",
+          "content": "Vì static gây lỗi cú pháp ở mọi ngôn ngữ"
+        },
+        {
+          "id": "option-method-v2-06-d",
+          "label": "D",
+          "content": "Vì biến static không thể đọc được"
+        }
+      ],
+      "correctOptionId": "option-method-v2-06-a",
+      "explanation": "Trạng thái dùng chung dễ gây phụ thuộc ngầm giữa các phần code."
+    },
+    {
+      "id": "question-method-v2-07",
+      "quizId": "quiz-method",
+      "content": "Phương thức tiện ích như Math.sqrt(x) thường được khai báo static vì:",
+      "options": [
+        {
+          "id": "option-method-v2-07-a",
+          "label": "A",
+          "content": "Không phụ thuộc vào trạng thái của một đối tượng cụ thể nào"
+        },
+        {
+          "id": "option-method-v2-07-b",
+          "label": "B",
+          "content": "Bắt buộc phải kế thừa từ String"
+        },
+        {
+          "id": "option-method-v2-07-c",
+          "label": "C",
+          "content": "Chỉ dùng được trong vòng lặp while"
+        },
+        {
+          "id": "option-method-v2-07-d",
+          "label": "D",
+          "content": "Không nhận tham số"
+        }
+      ],
+      "correctOptionId": "option-method-v2-07-a",
+      "explanation": "Hàm tiện ích thuần túy nhận đầu vào và trả kết quả không cần trạng thái instance."
+    },
+    {
+      "id": "question-method-v2-08",
+      "quizId": "quiz-method",
+      "content": "Khi gán obj = null;, điều gì xảy ra?",
+      "options": [
+        {
+          "id": "option-method-v2-08-a",
+          "label": "A",
+          "content": "Đối tượng cũ lập tức bị xóa khỏi RAM trong 1 nano giây"
+        },
+        {
+          "id": "option-method-v2-08-b",
+          "label": "B",
+          "content": "Biến obj không còn trỏ tới đối tượng đó nữa; nếu không còn tham chiếu khác, đối tượng đủ điều kiện để GC thu hồi"
+        },
+        {
+          "id": "option-method-v2-08-c",
+          "label": "C",
+          "content": "Toàn bộ class bị hủy"
+        },
+        {
+          "id": "option-method-v2-08-d",
+          "label": "D",
+          "content": "Chương trình bị dừng đột ngột"
+        }
+      ],
+      "correctOptionId": "option-method-v2-08-b",
+      "explanation": "Gán null chỉ ngắt tham chiếu từ biến đó, việc thu hồi do GC quản lý."
+    },
+    {
+      "id": "question-method-v2-09",
+      "quizId": "quiz-method",
+      "content": "Đâu là ví dụ tốt cho hằng số trong lớp?",
+      "options": [
+        {
+          "id": "option-method-v2-09-a",
+          "label": "A",
+          "content": "MAX_LOGIN_ATTEMPTS = 5"
+        },
+        {
+          "id": "option-method-v2-09-b",
+          "label": "B",
+          "content": "currentUserName"
+        },
+        {
+          "id": "option-method-v2-09-c",
+          "label": "C",
+          "content": "shoppingCartItems"
+        },
+        {
+          "id": "option-method-v2-09-d",
+          "label": "D",
+          "content": "requestCount"
+        }
+      ],
+      "correctOptionId": "option-method-v2-09-a",
+      "explanation": "Số lần đăng nhập tối đa là hằng số cấu hình/nghiệp vụ cố định."
+    },
+    {
+      "id": "question-method-v2-10",
+      "quizId": "quiz-method",
+      "content": "Vòng đời đối tượng trong OOP thường bắt đầu từ bước nào?",
+      "options": [
+        {
+          "id": "option-method-v2-10-a",
+          "label": "A",
+          "content": "Khởi tạo (tạo instance và chạy constructor)"
+        },
+        {
+          "id": "option-method-v2-10-b",
+          "label": "B",
+          "content": "Thu gom rác"
+        },
+        {
+          "id": "option-method-v2-10-c",
+          "label": "C",
+          "content": "Đóng kết nối mạng"
+        },
+        {
+          "id": "option-method-v2-10-d",
+          "label": "D",
+          "content": "Xuất báo cáo"
+        }
+      ],
+      "correctOptionId": "option-method-v2-10-a",
+      "explanation": "Đối tượng phải được khởi tạo trước khi sử dụng và giải phóng."
+    },
+    {
+      "id": "question-solid-foundations-v2-01",
+      "quizId": "quiz-solid-foundations",
+      "content": "Nguyên tắc SRP nhấn mạnh điều gì?",
+      "options": [
+        {
+          "id": "option-solid-foundations-v2-01-a",
+          "label": "A",
+          "content": "Mỗi lớp chỉ nên có một trách nhiệm / lý do duy nhất để thay đổi"
+        },
+        {
+          "id": "option-solid-foundations-v2-01-b",
+          "label": "B",
+          "content": "Mỗi chương trình chỉ có một lớp duy nhất"
+        },
+        {
+          "id": "option-solid-foundations-v2-01-c",
+          "label": "C",
+          "content": "Không dùng interface"
+        },
+        {
+          "id": "option-solid-foundations-v2-01-d",
+          "label": "D",
+          "content": "Viết tất cả logic vào một hàm"
+        }
+      ],
+      "correctOptionId": "option-solid-foundations-v2-01-a",
+      "explanation": "SRP tách bạch trách nhiệm để giảm xung đột khi thay đổi."
+    },
+    {
+      "id": "question-solid-foundations-v2-02",
+      "quizId": "quiz-solid-foundations",
+      "content": "Câu nào mô tả đúng OCP?",
+      "options": [
+        {
+          "id": "option-solid-foundations-v2-02-a",
+          "label": "A",
+          "content": "Mở để mở rộng, đóng để sửa đổi"
+        },
+        {
+          "id": "option-solid-foundations-v2-02-b",
+          "label": "B",
+          "content": "Mở để sửa đổi, đóng để mở rộng"
+        },
+        {
+          "id": "option-solid-foundations-v2-02-c",
+          "label": "C",
+          "content": "Không cho phép kế thừa"
+        },
+        {
+          "id": "option-solid-foundations-v2-02-d",
+          "label": "D",
+          "content": "Không cho phép tạo file mới"
+        }
+      ],
+      "correctOptionId": "option-solid-foundations-v2-02-a",
+      "explanation": "Thêm tính năng mới bằng cách mở rộng thay vì sửa code cũ đã ổn định."
+    },
+    {
+      "id": "question-solid-foundations-v2-03",
+      "quizId": "quiz-solid-foundations",
+      "content": "LSP khẳng định điều gì khi thay thế lớp cha bằng lớp con?",
+      "options": [
+        {
+          "id": "option-solid-foundations-v2-03-a",
+          "label": "A",
+          "content": "Chương trình phải chạy đúng kỳ vọng như khi dùng lớp cha"
+        },
+        {
+          "id": "option-solid-foundations-v2-03-b",
+          "label": "B",
+          "content": "Lớp con phải đổi tên phương thức"
+        },
+        {
+          "id": "option-solid-foundations-v2-03-c",
+          "label": "C",
+          "content": "Lớp con không được có thuộc tính"
+        },
+        {
+          "id": "option-solid-foundations-v2-03-d",
+          "label": "D",
+          "content": "Lớp cha phải chuyển thành private"
+        }
+      ],
+      "correctOptionId": "option-solid-foundations-v2-03-a",
+      "explanation": "Thay thế lớp con vào chỗ lớp cha không được làm hỏng hành vi/hợp đồng."
+    },
+    {
+      "id": "question-solid-foundations-v2-04",
+      "quizId": "quiz-solid-foundations",
+      "content": "Trong bài toán Rectangle và Square, vi phạm LSP thể hiện rõ nhất ở đâu?",
+      "options": [
+        {
+          "id": "option-solid-foundations-v2-04-a",
+          "label": "A",
+          "content": "Khi chỉnh độc lập chiều rộng và chiều cao qua hợp đồng của Rectangle"
+        },
+        {
+          "id": "option-solid-foundations-v2-04-b",
+          "label": "B",
+          "content": "Khi tính chu vi hình chữ nhật bình thường"
+        },
+        {
+          "id": "option-solid-foundations-v2-04-c",
+          "label": "C",
+          "content": "Khi đặt tên biến là shape"
+        },
+        {
+          "id": "option-solid-foundations-v2-04-d",
+          "label": "D",
+          "content": "Khi dùng kiểu double"
+        }
+      ],
+      "correctOptionId": "option-solid-foundations-v2-04-a",
+      "explanation": "Hình vuông ràng buộc width == height, phá vỡ kỳ vọng độc lập của hình chữ nhật."
+    },
+    {
+      "id": "question-solid-foundations-v2-05",
+      "quizId": "quiz-solid-foundations",
+      "content": "Nếu thêm phương thức thanh toán ApplePay bằng cách tạo class ApplePayPayment implements PaymentMethod thay vì sửa switch-case cũ, ta đang hướng tới nguyên lý nào?",
+      "options": [
+        {
+          "id": "option-solid-foundations-v2-05-a",
+          "label": "A",
+          "content": "OCP"
+        },
+        {
+          "id": "option-solid-foundations-v2-05-b",
+          "label": "B",
+          "content": "Vi phạm SRP"
+        },
+        {
+          "id": "option-solid-foundations-v2-05-c",
+          "label": "C",
+          "content": "Đệ quy"
+        },
+        {
+          "id": "option-solid-foundations-v2-05-d",
+          "label": "D",
+          "content": "Phân trang"
+        }
+      ],
+      "correctOptionId": "option-solid-foundations-v2-05-a",
+      "explanation": "Mở rộng qua cài đặt mới mà ít đụng chạm logic điều phối cũ."
+    },
+    {
+      "id": "question-solid-foundations-v2-06",
+      "quizId": "quiz-solid-foundations",
+      "content": "Lớp InvoiceService vừa tính tiền hóa đơn, vừa xuất file Excel, vừa gửi email cho khách. Đây là dấu hiệu của:",
+      "options": [
+        {
+          "id": "option-solid-foundations-v2-06-a",
+          "label": "A",
+          "content": "Tuân thủ tốt SRP"
+        },
+        {
+          "id": "option-solid-foundations-v2-06-b",
+          "label": "B",
+          "content": "Vi phạm SRP (ôm quá nhiều trách nhiệm)"
+        },
+        {
+          "id": "option-solid-foundations-v2-06-c",
+          "label": "C",
+          "content": "Tính đa hình lúc biên dịch"
+        },
+        {
+          "id": "option-solid-foundations-v2-06-d",
+          "label": "D",
+          "content": "Tối ưu bộ nhớ"
+        }
+      ],
+      "correctOptionId": "option-solid-foundations-v2-06-b",
+      "explanation": "Tính toán, xuất báo cáo và gửi thông báo là các trách nhiệm riêng biệt."
+    },
+    {
+      "id": "question-solid-foundations-v2-07",
+      "quizId": "quiz-solid-foundations",
+      "content": "Một lớp con ReadOnlyList kế thừa danh sách có thể ghi nhưng ném UnsupportedOperationException khi gọi add() sẽ:",
+      "options": [
+        {
+          "id": "option-solid-foundations-v2-07-a",
+          "label": "A",
+          "content": "Có nguy cơ vi phạm LSP nếu caller kỳ vọng add() hoạt động"
+        },
+        {
+          "id": "option-solid-foundations-v2-07-b",
+          "label": "B",
+          "content": "Luôn cải thiện hiệu năng gấp đôi"
+        },
+        {
+          "id": "option-solid-foundations-v2-07-c",
+          "label": "C",
+          "content": "Tự động chuyển thành cơ sở dữ liệu"
+        },
+        {
+          "id": "option-solid-foundations-v2-07-d",
+          "label": "D",
+          "content": "Không liên quan gì đến hợp đồng kiểu cha"
+        }
+      ],
+      "correctOptionId": "option-solid-foundations-v2-07-a",
+      "explanation": "Phá vỡ kỳ vọng hành vi của kiểu cha khi được dùng thay thế."
+    },
+    {
+      "id": "question-solid-foundations-v2-08",
+      "quizId": "quiz-solid-foundations",
+      "content": "Lợi ích chính của việc tách nhỏ lớp theo SRP là gì?",
+      "options": [
+        {
+          "id": "option-solid-foundations-v2-08-a",
+          "label": "A",
+          "content": "Dễ hiểu, dễ bảo trì và dễ viết unit test cho từng phần"
+        },
+        {
+          "id": "option-solid-foundations-v2-08-b",
+          "label": "B",
+          "content": "Tăng số lượng lỗi ngầm"
+        },
+        {
+          "id": "option-solid-foundations-v2-08-c",
+          "label": "C",
+          "content": "Làm mất tính đóng gói"
+        },
+        {
+          "id": "option-solid-foundations-v2-08-d",
+          "label": "D",
+          "content": "Không cần đặt tên biến"
+        }
+      ],
+      "correctOptionId": "option-solid-foundations-v2-08-a",
+      "explanation": "Thành phần nhỏ, rõ vai trò dễ kiểm thử và sửa đổi hơn."
+    },
+    {
+      "id": "question-solid-foundations-v2-09",
+      "quizId": "quiz-solid-foundations",
+      "content": "Đâu là cách tốt để áp dụng OCP khi có nhiều quy tắc giảm giá (VIP, Voucher, FlashSale)?",
+      "options": [
+        {
+          "id": "option-solid-foundations-v2-09-a",
+          "label": "A",
+          "content": "Tạo interface DiscountStrategy với các lớp cài đặt riêng"
+        },
+        {
+          "id": "option-solid-foundations-v2-09-b",
+          "label": "B",
+          "content": "Viết một hàm 500 dòng if-else"
+        },
+        {
+          "id": "option-solid-foundations-v2-09-c",
+          "label": "C",
+          "content": "Lưu toàn bộ giảm giá vào biến toàn cục"
+        },
+        {
+          "id": "option-solid-foundations-v2-09-d",
+          "label": "D",
+          "content": "Bỏ qua kiểm tra điều kiện"
+        }
+      ],
+      "correctOptionId": "option-solid-foundations-v2-09-a",
+      "explanation": "Dễ thêm chiến lược giảm giá mới mà không sửa các chiến lược cũ."
+    },
+    {
+      "id": "question-solid-foundations-v2-10",
+      "quizId": "quiz-solid-foundations",
+      "content": "Nếu sửa một lớp cũ liên tục mỗi khi có tính năng mới và hay gây lỗi ở chỗ không liên quan, nguyên lý nào đang bị đe dọa?",
+      "options": [
+        {
+          "id": "option-solid-foundations-v2-10-a",
+          "label": "A",
+          "content": "OCP (và có thể cả SRP/LSP)"
+        },
+        {
+          "id": "option-solid-foundations-v2-10-b",
+          "label": "B",
+          "content": "Kiểu dữ liệu nguyên thủy"
+        },
+        {
+          "id": "option-solid-foundations-v2-10-c",
+          "label": "C",
+          "content": "Cấu trúc vòng lặp for"
+        },
+        {
+          "id": "option-solid-foundations-v2-10-d",
+          "label": "D",
+          "content": "Cú pháp chú thích"
+        }
+      ],
+      "correctOptionId": "option-solid-foundations-v2-10-a",
+      "explanation": "Sửa code cũ liên tục làm tăng nguy cơ hồi quy (regression)."
+    },
+    {
+      "id": "question-composition-v2-01",
+      "quizId": "quiz-composition",
+      "content": "ISP khuyên điều gì về thiết kế interface?",
+      "options": [
+        {
+          "id": "option-composition-v2-01-a",
+          "label": "A",
+          "content": "Chia nhỏ interface theo từng nhóm hành vi cụ thể thay vì dồn quá nhiều vào một interface lớn"
+        },
+        {
+          "id": "option-composition-v2-01-b",
+          "label": "B",
+          "content": "Gộp mọi phương thức của toàn hệ thống vào 1 interface"
+        },
+        {
+          "id": "option-composition-v2-01-c",
+          "label": "C",
+          "content": "Không bao giờ dùng interface"
+        },
+        {
+          "id": "option-composition-v2-01-d",
+          "label": "D",
+          "content": "Chỉ dùng interface có 0 phương thức"
+        }
+      ],
+      "correctOptionId": "option-composition-v2-01-a",
+      "explanation": "Tránh buộc lớp cài đặt phương thức không liên quan."
+    },
+    {
+      "id": "question-composition-v2-02",
+      "quizId": "quiz-composition",
+      "content": "Nếu RobotWorker implements Worker mà buộc phải cài đặt eat() dù robot không ăn, đó là dấu hiệu của:",
+      "options": [
+        {
+          "id": "option-composition-v2-02-a",
+          "label": "A",
+          "content": "Vi phạm ISP"
+        },
+        {
+          "id": "option-composition-v2-02-b",
+          "label": "B",
+          "content": "Tính kế thừa chuẩn xác"
+        },
+        {
+          "id": "option-composition-v2-02-c",
+          "label": "C",
+          "content": "Tối ưu hóa bộ nhớ"
+        },
+        {
+          "id": "option-composition-v2-02-d",
+          "label": "D",
+          "content": "Đệ quy đuôi"
+        }
+      ],
+      "correctOptionId": "option-composition-v2-02-a",
+      "explanation": "Nên tách Workable và Eatable riêng biệt."
+    },
+    {
+      "id": "question-composition-v2-03",
+      "quizId": "quiz-composition",
+      "content": "DIP phát biểu điều gì về sự phụ thuộc?",
+      "options": [
+        {
+          "id": "option-composition-v2-03-a",
+          "label": "A",
+          "content": "Module cấp cao và cấp thấp cùng phụ thuộc vào abstraction"
+        },
+        {
+          "id": "option-composition-v2-03-b",
+          "label": "B",
+          "content": "Module cấp cao phụ thuộc cứng vào lớp cụ thể cấp thấp"
+        },
+        {
+          "id": "option-composition-v2-03-c",
+          "label": "C",
+          "content": "Abstraction phụ thuộc vào lớp cụ thể"
+        },
+        {
+          "id": "option-composition-v2-03-d",
+          "label": "D",
+          "content": "Không được có lớp trừu tượng"
+        }
+      ],
+      "correctOptionId": "option-composition-v2-03-a",
+      "explanation": "Cả hai dựa trên abstraction giúp tách rời sự phụ thuộc trực tiếp."
+    },
+    {
+      "id": "question-composition-v2-04",
+      "quizId": "quiz-composition",
+      "content": "Constructor Injection là hình thức của:",
+      "options": [
+        {
+          "id": "option-composition-v2-04-a",
+          "label": "A",
+          "content": "Dependency Injection (DI)"
+        },
+        {
+          "id": "option-composition-v2-04-b",
+          "label": "B",
+          "content": "Method Overloading"
+        },
+        {
+          "id": "option-composition-v2-04-c",
+          "label": "C",
+          "content": "Multiple Inheritance"
+        },
+        {
+          "id": "option-composition-v2-04-d",
+          "label": "D",
+          "content": "Garbage Collection"
+        }
+      ],
+      "correctOptionId": "option-composition-v2-04-a",
+      "explanation": "Truyền dependency qua tham số của constructor."
+    },
+    {
+      "id": "question-composition-v2-05",
+      "quizId": "quiz-composition",
+      "content": "Mối quan hệ nào thể hiện mức độ gắn kết vòng đời chặt chẽ nhất?",
+      "options": [
+        {
+          "id": "option-composition-v2-05-a",
+          "label": "A",
+          "content": "Composition"
+        },
+        {
+          "id": "option-composition-v2-05-b",
+          "label": "B",
+          "content": "Association thông thường"
+        },
+        {
+          "id": "option-composition-v2-05-c",
+          "label": "C",
+          "content": "Không có quan hệ"
+        },
+        {
+          "id": "option-composition-v2-05-d",
+          "label": "D",
+          "content": "Biến cục bộ"
+        }
+      ],
+      "correctOptionId": "option-composition-v2-05-a",
+      "explanation": "Composition gắn chặt vòng đời thành phần với đối tượng bao ngoài."
+    },
+    {
+      "id": "question-composition-v2-06",
+      "quizId": "quiz-composition",
+      "content": "Trong quan hệ Aggregation, nếu đối tượng cha bị hủy thì các đối tượng thành phần:",
+      "options": [
+        {
+          "id": "option-composition-v2-06-a",
+          "label": "A",
+          "content": "Có thể tiếp tục tồn tại độc lập"
+        },
+        {
+          "id": "option-composition-v2-06-b",
+          "label": "B",
+          "content": "Luôn bị xóa khỏi ổ đĩa"
+        },
+        {
+          "id": "option-composition-v2-06-c",
+          "label": "C",
+          "content": "Tự động biến thành kiểu int"
+        },
+        {
+          "id": "option-composition-v2-06-d",
+          "label": "D",
+          "content": "Không thể tạo mới nữa"
+        }
+      ],
+      "correctOptionId": "option-composition-v2-06-a",
+      "explanation": "Aggregation là liên kết lỏng hơn Composition về vòng đời."
+    },
+    {
+      "id": "question-composition-v2-07",
+      "quizId": "quiz-composition",
+      "content": "Lợi ích lớn nhất khi áp dụng DIP + DI trong service nghiệp vụ là gì?",
+      "options": [
+        {
+          "id": "option-composition-v2-07-a",
+          "label": "A",
+          "content": "Dễ thay thế cài đặt (như đổi repository/gateway) và dễ test bằng mock/fake"
+        },
+        {
+          "id": "option-composition-v2-07-b",
+          "label": "B",
+          "content": "Không cần viết code kiểm tra lỗi"
+        },
+        {
+          "id": "option-composition-v2-07-c",
+          "label": "C",
+          "content": "Tự động thiết kế giao diện Figma"
+        },
+        {
+          "id": "option-composition-v2-07-d",
+          "label": "D",
+          "content": "Giảm số lượng từ khóa ngôn ngữ"
+        }
+      ],
+      "correctOptionId": "option-composition-v2-07-a",
+      "explanation": "Dễ hoán đổi thành phần và cô lập logic khi test."
+    },
+    {
+      "id": "question-composition-v2-08",
+      "quizId": "quiz-composition",
+      "content": "Một lớp OrderService tự gọi new MySqlOrderRepository() bên trong constructor có nhược điểm gì?",
+      "options": [
+        {
+          "id": "option-composition-v2-08-a",
+          "label": "A",
+          "content": "Gắn chặt với MySqlOrderRepository, khó đổi nơi lưu trữ hoặc mock khi test"
+        },
+        {
+          "id": "option-composition-v2-08-b",
+          "label": "B",
+          "content": "Không thể gọi phương thức nào"
+        },
+        {
+          "id": "option-composition-v2-08-c",
+          "label": "C",
+          "content": "Làm mất cú pháp OOP"
+        },
+        {
+          "id": "option-composition-v2-08-d",
+          "label": "D",
+          "content": "Tự động mã hóa dữ liệu"
+        }
+      ],
+      "correctOptionId": "option-composition-v2-08-a",
+      "explanation": "Phụ thuộc trực tiếp vào cài đặt cụ thể làm giảm tính linh hoạt."
+    },
+    {
+      "id": "question-composition-v2-09",
+      "quizId": "quiz-composition",
+      "content": "Ví dụ nào sát với Composition nhất?",
+      "options": [
+        {
+          "id": "option-composition-v2-09-a",
+          "label": "A",
+          "content": "HoaDon và các dòng ChiTietHoaDon thuộc riêng hóa đơn đó"
+        },
+        {
+          "id": "option-composition-v2-09-b",
+          "label": "B",
+          "content": "LopHoc và SinhVien"
+        },
+        {
+          "id": "option-composition-v2-09-c",
+          "label": "C",
+          "content": "CongTy và KhachHang"
+        },
+        {
+          "id": "option-composition-v2-09-d",
+          "label": "D",
+          "content": "ThuVien và DocGia"
+        }
+      ],
+      "correctOptionId": "option-composition-v2-09-a",
+      "explanation": "Chi tiết hóa đơn gắn trực tiếp với vòng đời của hóa đơn đó."
+    },
+    {
+      "id": "question-composition-v2-10",
+      "quizId": "quiz-composition",
+      "content": "Khi nào nên tách một interface lớn thành 2–3 interface nhỏ hơn?",
+      "options": [
+        {
+          "id": "option-composition-v2-10-a",
+          "label": "A",
+          "content": "Khi các lớp cài đặt chỉ cần một phần nhỏ phương thức của interface lớn"
+        },
+        {
+          "id": "option-composition-v2-10-b",
+          "label": "B",
+          "content": "Khi mọi lớp đều dùng đủ 100% phương thức"
+        },
+        {
+          "id": "option-composition-v2-10-c",
+          "label": "C",
+          "content": "Khi không có lớp nào dùng tới"
+        },
+        {
+          "id": "option-composition-v2-10-d",
+          "label": "D",
+          "content": "Khi muốn tăng độ dài file"
+        }
+      ],
+      "correctOptionId": "option-composition-v2-10-a",
+      "explanation": "Tách interface giúp giảm dư thừa và tăng tính rõ ràng."
+    },
+    {
+      "id": "question-factory-method-v2-01",
+      "quizId": "quiz-factory-method",
+      "content": "Mục đích chính của Singleton Pattern là gì?",
+      "options": [
+        {
+          "id": "option-factory-method-v2-01-a",
+          "label": "A",
+          "content": "Đảm bảo chỉ có một instance duy nhất của lớp và có điểm truy cập chung tới nó"
+        },
+        {
+          "id": "option-factory-method-v2-01-b",
+          "label": "B",
+          "content": "Tạo hàng triệu object ngẫu nhiên"
+        },
+        {
+          "id": "option-factory-method-v2-01-c",
+          "label": "C",
+          "content": "Thay thế mọi vòng lặp for"
+        },
+        {
+          "id": "option-factory-method-v2-01-d",
+          "label": "D",
+          "content": "Tự động biên dịch mã nguồn"
+        }
+      ],
+      "correctOptionId": "option-factory-method-v2-01-a",
+      "explanation": "Singleton kiểm soát duy nhất một thể hiện của lớp."
+    },
+    {
+      "id": "question-factory-method-v2-02",
+      "quizId": "quiz-factory-method",
+      "content": "Builder Pattern đặc biệt hữu ích khi:",
+      "options": [
+        {
+          "id": "option-factory-method-v2-02-a",
+          "label": "A",
+          "content": "Đối tượng có nhiều thuộc tính/tùy chọn cấu hình và muốn khởi tạo rõ ràng từng bước"
+        },
+        {
+          "id": "option-factory-method-v2-02-b",
+          "label": "B",
+          "content": "Cộng hai số nguyên"
+        },
+        {
+          "id": "option-factory-method-v2-02-c",
+          "label": "C",
+          "content": "Kiểm tra số chẵn lẻ"
+        },
+        {
+          "id": "option-factory-method-v2-02-d",
+          "label": "D",
+          "content": "Đóng gói file zip"
+        }
+      ],
+      "correctOptionId": "option-factory-method-v2-02-a",
+      "explanation": "Builder giúp xây dựng đối tượng nhiều tham số rõ ràng, dễ đọc."
+    },
+    {
+      "id": "question-factory-method-v2-03",
+      "quizId": "quiz-factory-method",
+      "content": "Pattern nào đóng vai trò \"bộ chuyển đổi\" để khớp hai giao diện không tương thích?",
+      "options": [
+        {
+          "id": "option-factory-method-v2-03-a",
+          "label": "A",
+          "content": "Adapter"
+        },
+        {
+          "id": "option-factory-method-v2-03-b",
+          "label": "B",
+          "content": "Singleton"
+        },
+        {
+          "id": "option-factory-method-v2-03-c",
+          "label": "C",
+          "content": "Observer"
+        },
+        {
+          "id": "option-factory-method-v2-03-d",
+          "label": "D",
+          "content": "State"
+        }
+      ],
+      "correctOptionId": "option-factory-method-v2-03-a",
+      "explanation": "Adapter chuyển đổi interface này sang interface khác."
+    },
+    {
+      "id": "question-factory-method-v2-04",
+      "quizId": "quiz-factory-method",
+      "content": "Pattern nào cho phép thêm hành vi linh hoạt bằng cách bọc (wrap) đối tượng?",
+      "options": [
+        {
+          "id": "option-factory-method-v2-04-a",
+          "label": "A",
+          "content": "Decorator"
+        },
+        {
+          "id": "option-factory-method-v2-04-b",
+          "label": "B",
+          "content": "Singleton"
+        },
+        {
+          "id": "option-factory-method-v2-04-c",
+          "label": "C",
+          "content": "Prototype"
+        },
+        {
+          "id": "option-factory-method-v2-04-d",
+          "label": "D",
+          "content": "Memento"
+        }
+      ],
+      "correctOptionId": "option-factory-method-v2-04-a",
+      "explanation": "Decorator bọc đối tượng gốc để bổ sung hành vi theo lớp."
+    },
+    {
+      "id": "question-factory-method-v2-05",
+      "quizId": "quiz-factory-method",
+      "content": "Facade Pattern giúp ích gì khi làm việc với hệ thống phức tạp?",
+      "options": [
+        {
+          "id": "option-factory-method-v2-05-a",
+          "label": "A",
+          "content": "Cung cấp điểm vào đơn giản, che giấu độ phức tạp của nhiều lớp bên trong"
+        },
+        {
+          "id": "option-factory-method-v2-05-b",
+          "label": "B",
+          "content": "Xóa toàn bộ lớp con"
+        },
+        {
+          "id": "option-factory-method-v2-05-c",
+          "label": "C",
+          "content": "Cấm gọi phương thức"
+        },
+        {
+          "id": "option-factory-method-v2-05-d",
+          "label": "D",
+          "content": "Tăng số lượng tham số bắt buộc"
+        }
+      ],
+      "correctOptionId": "option-factory-method-v2-05-a",
+      "explanation": "Facade đơn giản hóa việc tương tác với hệ thống con."
+    },
+    {
+      "id": "question-factory-method-v2-06",
+      "quizId": "quiz-factory-method",
+      "content": "Điểm cần lưu ý nhất khi dùng Singleton trong ứng dụng đa luồng là gì?",
+      "options": [
+        {
+          "id": "option-factory-method-v2-06-a",
+          "label": "A",
+          "content": "Đảm bảo an toàn đa luồng (thread-safe) khi khởi tạo instance"
+        },
+        {
+          "id": "option-factory-method-v2-06-b",
+          "label": "B",
+          "content": "Luôn đặt tên biến là x"
+        },
+        {
+          "id": "option-factory-method-v2-06-c",
+          "label": "C",
+          "content": "Không dùng kiểu dữ liệu số"
+        },
+        {
+          "id": "option-factory-method-v2-06-d",
+          "label": "D",
+          "content": "Chỉ chạy trên trình duyệt IE"
+        }
+      ],
+      "correctOptionId": "option-factory-method-v2-06-a",
+      "explanation": "Nếu không đồng bộ hóa đúng cách, hai luồng có thể tạo hai instance."
+    },
+    {
+      "id": "question-factory-method-v2-07",
+      "quizId": "quiz-factory-method",
+      "content": "Factory Method giúp tách rời điều gì?",
+      "options": [
+        {
+          "id": "option-factory-method-v2-07-a",
+          "label": "A",
+          "content": "Việc sử dụng đối tượng với việc quyết định cụ thể lớp nào được khởi tạo"
+        },
+        {
+          "id": "option-factory-method-v2-07-b",
+          "label": "B",
+          "content": "Tên biến với kiểu dữ liệu"
+        },
+        {
+          "id": "option-factory-method-v2-07-c",
+          "label": "C",
+          "content": "CSS với HTML"
+        },
+        {
+          "id": "option-factory-method-v2-07-d",
+          "label": "D",
+          "content": "Mạng LAN với Wi-Fi"
+        }
+      ],
+      "correctOptionId": "option-factory-method-v2-07-a",
+      "explanation": "Client làm việc với kiểu trừu tượng, việc tạo instance cụ thể được ủy quyền."
+    },
+    {
+      "id": "question-factory-method-v2-08",
+      "quizId": "quiz-factory-method",
+      "content": "Nhược điểm tiềm ẩn nếu lạm dụng Singleton quá nhiều là gì?",
+      "options": [
+        {
+          "id": "option-factory-method-v2-08-a",
+          "label": "A",
+          "content": "Tạo phụ thuộc ngầm toàn cục và gây khó cho unit test độc lập"
+        },
+        {
+          "id": "option-factory-method-v2-08-b",
+          "label": "B",
+          "content": "Không thể lưu dữ liệu vào biến"
+        },
+        {
+          "id": "option-factory-method-v2-08-c",
+          "label": "C",
+          "content": "Làm mất tính kế thừa"
+        },
+        {
+          "id": "option-factory-method-v2-08-d",
+          "label": "D",
+          "content": "Không biên dịch được"
+        }
+      ],
+      "correctOptionId": "option-factory-method-v2-08-a",
+      "explanation": "Trạng thái toàn cục khó cô lập giữa các bài test."
+    },
+    {
+      "id": "question-factory-method-v2-09",
+      "quizId": "quiz-factory-method",
+      "content": "Ví dụ Cà phê đen -> thêm Sữa -> thêm Trân châu bằng cách bọc các lớp trang trí quanh ly cà phê gợi tới pattern nào?",
+      "options": [
+        {
+          "id": "option-factory-method-v2-09-a",
+          "label": "A",
+          "content": "Decorator"
+        },
+        {
+          "id": "option-factory-method-v2-09-b",
+          "label": "B",
+          "content": "Singleton"
+        },
+        {
+          "id": "option-factory-method-v2-09-c",
+          "label": "C",
+          "content": "Command"
+        },
+        {
+          "id": "option-factory-method-v2-09-d",
+          "label": "D",
+          "content": "Iterator"
+        }
+      ],
+      "correctOptionId": "option-factory-method-v2-09-a",
+      "explanation": "Mỗi lớp bọc thêm chức năng/chi phí quanh đối tượng gốc."
+    },
+    {
+      "id": "question-factory-method-v2-10",
+      "quizId": "quiz-factory-method",
+      "content": "Design Pattern có phải là thư viện có sẵn cài bằng 1 câu lệnh không?",
+      "options": [
+        {
+          "id": "option-factory-method-v2-10-a",
+          "label": "A",
+          "content": "Không, đó là mẫu giải pháp thiết kế áp dụng vào mã nguồn của bạn"
+        },
+        {
+          "id": "option-factory-method-v2-10-b",
+          "label": "B",
+          "content": "Có, luôn là một file .exe"
+        },
+        {
+          "id": "option-factory-method-v2-10-c",
+          "label": "C",
+          "content": "Có, luôn là một bảng SQL"
+        },
+        {
+          "id": "option-factory-method-v2-10-d",
+          "label": "D",
+          "content": "Không liên quan đến lập trình"
+        }
+      ],
+      "correctOptionId": "option-factory-method-v2-10-a",
+      "explanation": "Design pattern là tư duy/mẫu tổ chức mã nguồn."
+    },
+    {
+      "id": "question-observer-v2-01",
+      "quizId": "quiz-observer",
+      "content": "Strategy Pattern phù hợp nhất khi nào?",
+      "options": [
+        {
+          "id": "option-observer-v2-01-a",
+          "label": "A",
+          "content": "Có nhiều thuật toán/cách làm cho cùng một bài toán và muốn đổi qua lại linh hoạt lúc chạy"
+        },
+        {
+          "id": "option-observer-v2-01-b",
+          "label": "B",
+          "content": "Chỉ có duy nhất một công thức tính toán cố định mãi mãi"
+        },
+        {
+          "id": "option-observer-v2-01-c",
+          "label": "C",
+          "content": "Khi muốn ẩn cột trong Excel"
+        },
+        {
+          "id": "option-observer-v2-01-d",
+          "label": "D",
+          "content": "Khi xóa cơ sở dữ liệu"
+        }
+      ],
+      "correctOptionId": "option-observer-v2-01-a",
+      "explanation": "Strategy tách từng thuật toán thành lớp riêng để dễ hoán đổi."
+    },
+    {
+      "id": "question-observer-v2-02",
+      "quizId": "quiz-observer",
+      "content": "Observer Pattern hoạt động theo nguyên tắc nào?",
+      "options": [
+        {
+          "id": "option-observer-v2-02-a",
+          "label": "A",
+          "content": "Khi đối tượng nguồn thay đổi trạng thái, các observer đăng ký sẽ được thông báo"
+        },
+        {
+          "id": "option-observer-v2-02-b",
+          "label": "B",
+          "content": "Mọi biến đều phải là số nguyên"
+        },
+        {
+          "id": "option-observer-v2-02-c",
+          "label": "C",
+          "content": "Chỉ chạy khi mất mạng"
+        },
+        {
+          "id": "option-observer-v2-02-d",
+          "label": "D",
+          "content": "Cấm dùng vòng lặp"
+        }
+      ],
+      "correctOptionId": "option-observer-v2-02-a",
+      "explanation": "Cơ chế thông báo/cập nhật tự động khi trạng thái thay đổi."
+    },
+    {
+      "id": "question-observer-v2-03",
+      "quizId": "quiz-observer",
+      "content": "Template Method Pattern thường dùng khi:",
+      "options": [
+        {
+          "id": "option-observer-v2-03-a",
+          "label": "A",
+          "content": "Quy trình tổng quát giống nhau nhưng một vài bước nhỏ do lớp con tự cài đặt"
+        },
+        {
+          "id": "option-observer-v2-03-b",
+          "label": "B",
+          "content": "Không có bất kỳ bước nào chung"
+        },
+        {
+          "id": "option-observer-v2-03-c",
+          "label": "C",
+          "content": "Muốn bỏ qua toàn bộ lớp cha"
+        },
+        {
+          "id": "option-observer-v2-03-d",
+          "label": "D",
+          "content": "Chỉ dùng cho biến char"
+        }
+      ],
+      "correctOptionId": "option-observer-v2-03-a",
+      "explanation": "Lớp cha giữ khung quy trình, lớp con điền chi tiết từng bước."
+    },
+    {
+      "id": "question-observer-v2-04",
+      "quizId": "quiz-observer",
+      "content": "Command Pattern hỗ trợ tốt tính năng nào sau đây?",
+      "options": [
+        {
+          "id": "option-observer-v2-04-a",
+          "label": "A",
+          "content": "Đóng gói thao tác thành object để lưu lịch sử, xếp hàng hoặc undo"
+        },
+        {
+          "id": "option-observer-v2-04-b",
+          "label": "B",
+          "content": "Ép kiểu dữ liệu số sang màu sắc"
+        },
+        {
+          "id": "option-observer-v2-04-c",
+          "label": "C",
+          "content": "Tăng xung nhịp CPU"
+        },
+        {
+          "id": "option-observer-v2-04-d",
+          "label": "D",
+          "content": "Xóa trình biên dịch"
+        }
+      ],
+      "correctOptionId": "option-observer-v2-04-a",
+      "explanation": "Đóng gói hành động thành object giúp quản lý việc thực thi/hoàn tác dễ hơn."
+    },
+    {
+      "id": "question-observer-v2-05",
+      "quizId": "quiz-observer",
+      "content": "God Class là dấu hiệu của:",
+      "options": [
+        {
+          "id": "option-observer-v2-05-a",
+          "label": "A",
+          "content": "Thiết kế kém vì lớp ôm đồm quá nhiều trách nhiệm"
+        },
+        {
+          "id": "option-observer-v2-05-b",
+          "label": "B",
+          "content": "Thiết kế tối ưu nhất mọi thời đại"
+        },
+        {
+          "id": "option-observer-v2-05-c",
+          "label": "C",
+          "content": "Tính đa hình lúc biên dịch"
+        },
+        {
+          "id": "option-observer-v2-05-d",
+          "label": "D",
+          "content": "Hằng số toàn cục"
+        }
+      ],
+      "correctOptionId": "option-observer-v2-05-a",
+      "explanation": "God class làm phình to độ phức tạp và khó bảo trì."
+    },
+    {
+      "id": "question-observer-v2-06",
+      "quizId": "quiz-observer",
+      "content": "Trong bài toán tính phí vận chuyển theo GiaoHangNhanh, GiaoHangTieuChuan, TuLayTaiShop, pattern nào rất tự nhiên để áp dụng?",
+      "options": [
+        {
+          "id": "option-observer-v2-06-a",
+          "label": "A",
+          "content": "Strategy"
+        },
+        {
+          "id": "option-observer-v2-06-b",
+          "label": "B",
+          "content": "Singleton"
+        },
+        {
+          "id": "option-observer-v2-06-c",
+          "label": "C",
+          "content": "Prototype"
+        },
+        {
+          "id": "option-observer-v2-06-d",
+          "label": "D",
+          "content": "Flyweight"
+        }
+      ],
+      "correctOptionId": "option-observer-v2-06-a",
+      "explanation": "Mỗi cách tính phí là một chiến lược có thể thay thế linh hoạt."
+    },
+    {
+      "id": "question-observer-v2-07",
+      "quizId": "quiz-observer",
+      "content": "Over-engineering trong OOP là gì?",
+      "options": [
+        {
+          "id": "option-observer-v2-07-a",
+          "label": "A",
+          "content": "Thiết kế quá phức tạp, thêm quá nhiều lớp/pattern/abstraction không cần thiết cho bài toán hiện tại"
+        },
+        {
+          "id": "option-observer-v2-07-b",
+          "label": "B",
+          "content": "Viết code dễ hiểu và gọn gàng"
+        },
+        {
+          "id": "option-observer-v2-07-c",
+          "label": "C",
+          "content": "Đặt tên biến rõ ràng"
+        },
+        {
+          "id": "option-observer-v2-07-d",
+          "label": "D",
+          "content": "Viết unit test cho hàm quan trọng"
+        }
+      ],
+      "correctOptionId": "option-observer-v2-07-a",
+      "explanation": "Phức tạp hóa quá mức làm tốn công sức và khó đọc."
+    },
+    {
+      "id": "question-observer-v2-08",
+      "quizId": "quiz-observer",
+      "content": "Khi phân tích yêu cầu bài toán quản lý thư viện, Sach, DocGia, PhieuMuon thường là:",
+      "options": [
+        {
+          "id": "option-observer-v2-08-a",
+          "label": "A",
+          "content": "Các thực thể / lớp cốt lõi (từ danh từ nghiệp vụ)"
+        },
+        {
+          "id": "option-observer-v2-08-b",
+          "label": "B",
+          "content": "Các từ khóa vòng lặp"
+        },
+        {
+          "id": "option-observer-v2-08-c",
+          "label": "C",
+          "content": "Các cổng mạng TCP"
+        },
+        {
+          "id": "option-observer-v2-08-d",
+          "label": "D",
+          "content": "Các file ảnh nền"
+        }
+      ],
+      "correctOptionId": "option-observer-v2-08-a",
+      "explanation": "Danh từ nghiệp vụ thường gợi ý các thực thể/lớp chính."
+    },
+    {
+      "id": "question-observer-v2-09",
+      "quizId": "quiz-observer",
+      "content": "Sự kiện \"nhấn nút Lưu thông báo cho các thành phần lắng nghe cập nhật trạng thái\" gần với pattern nào?",
+      "options": [
+        {
+          "id": "option-observer-v2-09-a",
+          "label": "A",
+          "content": "Observer"
+        },
+        {
+          "id": "option-observer-v2-09-b",
+          "label": "B",
+          "content": "Adapter"
+        },
+        {
+          "id": "option-observer-v2-09-c",
+          "label": "C",
+          "content": "Bridge"
+        },
+        {
+          "id": "option-observer-v2-09-d",
+          "label": "D",
+          "content": "Flyweight"
+        }
+      ],
+      "correctOptionId": "option-observer-v2-09-a",
+      "explanation": "Các listener/observer nhận thông báo khi sự kiện xảy ra."
+    },
+    {
+      "id": "question-observer-v2-10",
+      "quizId": "quiz-observer",
+      "content": "Mục tiêu cuối cùng của việc học và áp dụng OOP + Design Pattern là gì?",
+      "options": [
+        {
+          "id": "option-observer-v2-10-a",
+          "label": "A",
+          "content": "Xây dựng phần mềm dễ hiểu, dễ bảo trì, dễ mở rộng và đáng tin cậy"
+        },
+        {
+          "id": "option-observer-v2-10-b",
+          "label": "B",
+          "content": "Viết càng nhiều class càng tốt kể cả khi không dùng"
+        },
+        {
+          "id": "option-observer-v2-10-c",
+          "label": "C",
+          "content": "Làm người khác khó đọc code nhất có thể"
+        },
+        {
+          "id": "option-observer-v2-10-d",
+          "label": "D",
+          "content": "Tránh mọi cấu trúc điều kiện"
+        }
+      ],
+      "correctOptionId": "option-observer-v2-10-a",
+      "explanation": "Chất lượng thiết kế phục vụ khả năng bảo trì và phát triển lâu dài."
     }
   ],
   "initialUserState": {
@@ -351,16 +4064,16 @@
         "status": "completed",
         "currentFlashcardIndex": 9,
         "knownFlashcardIds": [
+          "card-class-v2-01",
           "card-class-01",
           "card-class-02",
           "card-class-03",
+          "card-class-v2-05",
           "card-class-04",
-          "card-class-05",
+          "card-class-v2-07",
           "card-class-06",
-          "card-class-07",
-          "card-class-08",
-          "card-class-09",
-          "card-class-10"
+          "card-class-v2-09",
+          "card-class-v2-10"
         ],
         "reviewFlashcardIds": [],
         "completedAt": "2026-10-11T08:30:00+07:00"

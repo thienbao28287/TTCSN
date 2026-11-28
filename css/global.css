@@ -26,12 +26,24 @@ h6 {
   text-wrap: balance;
 }
 
-h1 { font-size: var(--oq-display-lg); }
-h2 { font-size: var(--oq-heading-xxl); }
-h3 { font-size: var(--oq-heading-xl); }
-h4 { font-size: var(--oq-heading-lg); }
-h5 { font-size: var(--oq-heading-md); }
-h6 { font-size: var(--oq-heading-sm); }
+h1 {
+  font-size: var(--oq-display-lg);
+}
+h2 {
+  font-size: var(--oq-heading-xxl);
+}
+h3 {
+  font-size: var(--oq-heading-xl);
+}
+h4 {
+  font-size: var(--oq-heading-lg);
+}
+h5 {
+  font-size: var(--oq-heading-md);
+}
+h6 {
+  font-size: var(--oq-heading-sm);
+}
 
 p {
   max-width: 70ch;

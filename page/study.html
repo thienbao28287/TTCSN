@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="../css/reset.css" />
     <link rel="stylesheet" href="../css/variables.css" />
     <link rel="stylesheet" href="../css/global.css" />
-    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/components.css?v=compact-sidebar" />
     <link rel="stylesheet" href="../css/responsive.css" />
     <link rel="stylesheet" href="../css/account.css" />
   </head>
@@ -87,20 +87,24 @@
               <p class="oq-study__eyebrow">Học qua thẻ</p>
               <h1 id="study-title" data-lesson-title>Phương thức và hành vi</h1>
             </div>
-            <p class="oq-study__counter" aria-live="polite">
-              <span data-card-position>1</span>
-              <span aria-hidden="true">/</span>
-              <span data-card-total>3</span>
-            </p>
+            <div class="oq-study__status" aria-live="polite">
+              <p class="oq-study__counter">
+                Thẻ <span data-card-position>1</span>/<span data-card-total>3</span>
+              </p>
+              <p>
+                <span id="study-progress-label" data-assessed-label>Đã đánh giá</span>
+                <span data-assessed-count>0</span>/<span data-assessed-total>3</span>
+              </p>
+            </div>
           </header>
 
           <div
             class="oq-study__progress"
             role="progressbar"
-            aria-label="Tiến độ flashcard"
-            aria-valuemin="1"
+            aria-labelledby="study-progress-label"
+            aria-valuemin="0"
             aria-valuemax="3"
-            aria-valuenow="1"
+            aria-valuenow="0"
             data-study-progress
           >
             <span data-study-progress-fill></span>
@@ -143,7 +147,28 @@
             </button>
           </div>
 
-          <div class="oq-study-controls" aria-label="Điều khiển flashcard">
+          <div class="oq-study-controls" role="group" aria-label="Điều khiển flashcard">
+            <div class="oq-study-assessment" role="group" aria-label="Tự đánh giá">
+              <button
+                class="oq-study-assessment__button oq-study-assessment__button--review"
+                type="button"
+                aria-pressed="false"
+                data-card-rating="review"
+              >
+                <span class="oq-icon oq-icon--close" aria-hidden="true"></span>
+                <span>Chưa nhớ</span>
+              </button>
+              <button
+                class="oq-study-assessment__button oq-study-assessment__button--known"
+                type="button"
+                aria-pressed="false"
+                data-card-rating="known"
+              >
+                <span class="oq-icon oq-icon--check" aria-hidden="true"></span>
+                <span>Đã nhớ</span>
+              </button>
+            </div>
+
             <button
               class="oq-btn oq-btn--outline oq-btn--lg oq-btn--flat oq-study-controls__previous"
               type="button"
@@ -155,40 +180,6 @@
               ></span>
               <span>Trước</span>
             </button>
-
-            <div class="oq-study-assessment" aria-label="Tự đánh giá">
-              <div class="oq-study-assessment__option">
-                <button
-                  class="oq-study-assessment__button oq-study-assessment__button--review"
-                  type="button"
-                  aria-label="Đánh dấu chưa nhớ"
-                  aria-pressed="false"
-                  data-card-rating="review"
-                >
-                  <span
-                    class="oq-icon oq-icon--close"
-                    aria-hidden="true"
-                  ></span>
-                </button>
-                <span>Chưa nhớ</span>
-              </div>
-
-              <div class="oq-study-assessment__option">
-                <button
-                  class="oq-study-assessment__button oq-study-assessment__button--known"
-                  type="button"
-                  aria-label="Đánh dấu đã nhớ"
-                  aria-pressed="false"
-                  data-card-rating="known"
-                >
-                  <span
-                    class="oq-icon oq-icon--check"
-                    aria-hidden="true"
-                  ></span>
-                </button>
-                <span>Đã nhớ</span>
-              </div>
-            </div>
 
             <button
               class="oq-btn oq-btn--primary oq-btn--lg oq-btn--flat oq-study-controls__next"
@@ -204,11 +195,12 @@
     </div>
 
     <dialog
-      class="oq-result-modal"
+      class="oq-result-modal oq-study-result"
       aria-labelledby="result-title"
+      aria-describedby="study-result-message"
       data-result-dialog
     >
-      <div class="oq-result-modal__panel">
+      <div class="oq-study-result__panel">
         <button
           class="oq-btn oq-btn--icon oq-btn--flat oq-result-modal__close"
           type="button"
@@ -218,57 +210,71 @@
           <span class="oq-icon oq-icon--close" aria-hidden="true"></span>
         </button>
 
-        <span class="oq-result-modal__icon" aria-hidden="true">
-          <span class="oq-icon oq-icon--style"></span>
-        </span>
-        <p class="oq-result-modal__eyebrow" data-result-eyebrow>
-          Kết quả học thẻ
-        </p>
-        <h2 id="result-title" data-result-title>Bạn đã đi hết bộ thẻ</h2>
-        <p class="oq-result-modal__description" data-result-message>
-          Tiếp tục ôn tập để ghi nhớ kiến thức lâu hơn.
-        </p>
-
-        <div class="oq-result-modal__stats">
+        <header class="oq-study-result__header">
+          <span class="oq-study-result__icon" aria-hidden="true">
+            <span class="oq-icon oq-icon--style" data-result-icon></span>
+          </span>
           <div>
-            <span>Đã nhớ</span>
-            <strong
-              ><span data-result-known>0</span>/<span data-result-total
-                >0</span
-              ></strong
-            >
+            <p class="oq-study-result__lesson" data-result-lesson></p>
+            <h2 id="result-title" tabindex="-1" data-result-title></h2>
           </div>
-          <div>
-            <span>Phần trăm</span>
+        </header>
+        <p
+          id="study-result-message"
+          class="oq-study-result__message"
+          data-result-message
+        ></p>
+
+        <div class="oq-study-result__summary">
+          <div class="oq-study-result__numbers">
+            <span>
+              <strong><span data-result-known>0</span>/<span data-result-total>0</span></strong>
+              thẻ đã nhớ
+            </span>
             <strong data-result-percentage>0%</strong>
           </div>
+          <progress
+            class="oq-study-result__progress"
+            max="1"
+            value="0"
+            aria-label="Số thẻ đã nhớ"
+            data-result-progress
+          ></progress>
         </div>
 
-        <div class="oq-result-modal__actions">
+        <div class="oq-study-result__actions">
           <button
-            class="oq-btn oq-btn--outline oq-btn--lg oq-btn--flat"
+            class="oq-btn oq-btn--primary oq-btn--flat"
             type="button"
-            data-result-review
-            disabled
+            data-continue-study
+            hidden
           >
-            Ôn thẻ chưa nhớ
+            Học tiếp
+            <span class="oq-icon oq-icon--arrow" aria-hidden="true"></span>
           </button>
           <button
-            class="oq-btn oq-btn--outline oq-btn--lg oq-btn--flat"
+            class="oq-btn oq-btn--primary oq-btn--flat"
+            type="button"
+            data-result-review
+            hidden
+          ></button>
+          <a
+            class="oq-btn oq-btn--primary oq-btn--flat"
+            href="./quiz.html"
+            data-continue-quiz
+            hidden
+          >
+            Làm bài kiểm tra
+            <span class="oq-icon oq-icon--arrow" aria-hidden="true"></span>
+          </a>
+          <button
+            class="oq-btn oq-btn--flat oq-study-result__restart"
             type="button"
             data-study-restart
           >
             <span class="oq-icon oq-icon--replay" aria-hidden="true"></span>
-            Học lại
+            Học lại từ đầu
           </button>
-          <a
-            class="oq-btn oq-btn--primary oq-btn--lg oq-btn--flat"
-            href="./quiz.html"
-            data-continue-quiz
-          >
-            Kiểm tra
-            <span class="oq-icon oq-icon--arrow" aria-hidden="true"></span>
-          </a>
         </div>
       </div>
     </dialog>
@@ -278,6 +284,6 @@
         Trang Study cần JavaScript để tải flashcard và lưu tiến độ học.
       </p>
     </noscript>
-    <script type="module" src="../js/study.js"></script>
+    <script type="module" src="../js/study.js?v=compact-sidebar"></script>
   </body>
 </html>

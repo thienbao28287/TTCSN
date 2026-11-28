@@ -1,6 +1,6 @@
 import { getCurrentUser } from "./auth.js";
 
-const MOCK_DATA_URL = "../mockData/mockdata.json";
+const MOCK_DATA_URL = "../mockData/mockdata.json?v=compact-sidebar";
 const USER_STATE_KEY = "openquiz-user-state";
 
 // Đọc dữ liệu dùng chung cho các trang học, kiểm tra và thống kê.
@@ -11,12 +11,14 @@ export async function loadDatabase() {
   }
 
   const database = await response.json();
-  if (!Array.isArray(database.courses) ||
-      !Array.isArray(database.lessons) ||
-      !Array.isArray(database.flashcards) ||
-      !Array.isArray(database.quizzes) ||
-      !Array.isArray(database.questions) ||
-      !isObject(database.initialUserState)) {
+  if (
+    !Array.isArray(database.courses) ||
+    !Array.isArray(database.lessons) ||
+    !Array.isArray(database.flashcards) ||
+    !Array.isArray(database.quizzes) ||
+    !Array.isArray(database.questions) ||
+    !isObject(database.initialUserState)
+  ) {
     throw new Error("Dữ liệu không đúng cấu trúc yêu cầu.");
   }
   prepareDatabaseIndex(database);
@@ -154,10 +156,11 @@ export function getQuizQuestions(database, quiz) {
   return questions;
 }
 
-export function getLatestQuizAttempt(state, quizId) {
+export function getLatestQuizAttempt(state, quizId, revision = 1) {
   for (let i = state.quizAttempts.length - 1; i >= 0; i--) {
-    if (state.quizAttempts[i].quizId === quizId) {
-      return state.quizAttempts[i];
+    const attempt = state.quizAttempts[i];
+    if (attempt.quizId === quizId && (attempt.quizRevision ?? 1) === revision) {
+      return attempt;
     }
   }
   return null;
@@ -189,8 +192,8 @@ export function getStudyMetrics(database, lesson, progress) {
   let studiedPercentage = 0;
   let knownPercentage = 0;
   if (cards.length > 0) {
-    studiedPercentage = Math.round(studiedCount / cards.length * 100);
-    knownPercentage = Math.round(knownCount / cards.length * 100);
+    studiedPercentage = Math.round((studiedCount / cards.length) * 100);
+    knownPercentage = Math.round((knownCount / cards.length) * 100);
   }
 
   return {
@@ -224,7 +227,10 @@ function getValidCardIds(ids, cards) {
 
 function normalizeProgress(progress, database, lesson) {
   const cards = getLessonCards(database, lesson);
-  progress.knownFlashcardIds = getValidCardIds(progress.knownFlashcardIds, cards);
+  progress.knownFlashcardIds = getValidCardIds(
+    progress.knownFlashcardIds,
+    cards,
+  );
   const reviewIds = getValidCardIds(progress.reviewFlashcardIds, cards);
   progress.reviewFlashcardIds = [];
   for (let i = 0; i < reviewIds.length; i++) {
@@ -263,8 +269,12 @@ function normalizeProgress(progress, database, lesson) {
 
 // Giữ tiến độ cũ và loại bỏ các mục hỏng hoặc thẻ đã bị xóa.
 export function normalizeUserState(value, database) {
-  if (!isObject(value) || !Array.isArray(value.lessonProgress) ||
-      !Array.isArray(value.quizAttempts) || !Array.isArray(value.activities)) {
+  if (
+    !isObject(value) ||
+    !Array.isArray(value.lessonProgress) ||
+    !Array.isArray(value.quizAttempts) ||
+    !Array.isArray(value.activities)
+  ) {
     throw new Error("Tiến độ đã lưu không đúng định dạng.");
   }
 
@@ -303,7 +313,11 @@ export function normalizeUserState(value, database) {
   if (Array.isArray(savedDrafts)) {
     for (let i = 0; i < savedDrafts.length; i++) {
       const draft = savedDrafts[i];
-      if (isObject(draft) && typeof draft.quizId === "string" && Array.isArray(draft.answers)) {
+      if (
+        isObject(draft) &&
+        typeof draft.quizId === "string" &&
+        Array.isArray(draft.answers)
+      ) {
         state.quizDrafts.push(draft);
       }
     }
@@ -315,7 +329,11 @@ export function createEmptyUserState(database, ownerId) {
   return {
     ownerId: ownerId,
     activeCourseId: database.courses[0] ? database.courses[0].id : null,
-    activeLessonId: null, lessonProgress: [], quizAttempts: [], activities: [], quizDrafts: [],
+    activeLessonId: null,
+    lessonProgress: [],
+    quizAttempts: [],
+    activities: [],
+    quizDrafts: [],
   };
 }
 
@@ -328,7 +346,8 @@ export function canTakeQuiz(database, state, lesson) {
   if (!lesson || !getQuizForLesson(database, lesson)) {
     return false;
   }
-  return getStudyMetrics(database, lesson, getLessonProgress(state, lesson.id)).allStudied;
+  return getStudyMetrics(database, lesson, getLessonProgress(state, lesson.id))
+    .allStudied;
 }
 
 export function readUserState(database) {
@@ -343,7 +362,8 @@ export function readUserState(database) {
   try {
     stored = localStorage.getItem(getUserStateKey());
   } catch (error) {
-    warning = "Không thể đọc bộ nhớ cục bộ. Tiến độ và bài làm chỉ được giữ trong trang hiện tại.";
+    warning =
+      "Không thể đọc bộ nhớ cục bộ. Tiến độ và bài làm chỉ được giữ trong trang hiện tại.";
   }
 
   try {
@@ -355,7 +375,8 @@ export function readUserState(database) {
     }
     state = normalizeUserState(state, database);
   } catch (error) {
-    warning = "Tiến độ đã lưu không đúng định dạng. Đang sử dụng dữ liệu mặc định.";
+    warning =
+      "Tiến độ đã lưu không đúng định dạng. Đang sử dụng dữ liệu mặc định.";
     state = normalizeUserState(initialState, database);
   }
   return { state: state, warning: warning };
@@ -365,7 +386,10 @@ export function readUserState(database) {
 export function writeUserState(state) {
   try {
     const user = getCurrentUser();
-    if ((state.ownerId && (!user || state.ownerId !== user.id)) || (user && state.ownerId !== user.id)) {
+    if (
+      (state.ownerId && (!user || state.ownerId !== user.id)) ||
+      (user && state.ownerId !== user.id)
+    ) {
       return "Tài khoản đã thay đổi. Hãy tải lại trang trước khi tiếp tục.";
     }
     localStorage.setItem(getUserStateKey(), JSON.stringify(state));
@@ -433,7 +457,10 @@ function isValidDraftAnswer(answer, questionsById) {
 export function getQuizSignature(database, quiz) {
   const index = prepareDatabaseIndex(database);
   if (typeof index.quizSignatures[quiz.id] !== "string") {
-    index.quizSignatures[quiz.id] = quizSignature(quiz, getQuizQuestions(database, quiz));
+    index.quizSignatures[quiz.id] = quizSignature(
+      quiz,
+      getQuizQuestions(database, quiz),
+    );
   }
   return index.quizSignatures[quiz.id];
 }
@@ -489,15 +516,24 @@ function answersAreEqual(first, second) {
     return false;
   }
   for (let i = 0; i < first.length; i++) {
-    if (first[i].questionId !== second[i].questionId ||
-        first[i].selectedOptionId !== second[i].selectedOptionId) {
+    if (
+      first[i].questionId !== second[i].questionId ||
+      first[i].selectedOptionId !== second[i].selectedOptionId
+    ) {
       return false;
     }
   }
   return true;
 }
 
-export function setQuizDraft(state, quizId, signature, answers, currentIndex, startedAt) {
+export function setQuizDraft(
+  state,
+  quizId,
+  signature,
+  answers,
+  currentIndex,
+  startedAt,
+) {
   let draft = null;
   for (let i = 0; i < state.quizDrafts.length; i++) {
     if (state.quizDrafts[i].quizId === quizId) {
@@ -505,8 +541,13 @@ export function setQuizDraft(state, quizId, signature, answers, currentIndex, st
       break;
     }
   }
-  if (draft && draft.signature === signature && draft.currentIndex === currentIndex &&
-      draft.startedAt === startedAt && answersAreEqual(draft.answers, answers)) {
+  if (
+    draft &&
+    draft.signature === signature &&
+    draft.currentIndex === currentIndex &&
+    draft.startedAt === startedAt &&
+    answersAreEqual(draft.answers, answers)
+  ) {
     return false;
   }
   if (!draft) {

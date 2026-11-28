@@ -1,10 +1,23 @@
 import {
-  loadDatabase, readUserState, writeUserState,
-  getCourseById, getLessonById, getQuizForLesson, getCourseLessons,
-  getQuizQuestions, getLatestQuizAttempt, getSelectedOptionId, saveAnswer, copyAnswers,
-  getQuizDraft, setQuizDraft, removeQuizDraft, getQuizSignature, canTakeQuiz,
-} from "./data.js";
-import { initSidebar } from "./sidebar.js";
+  loadDatabase,
+  readUserState,
+  writeUserState,
+  getCourseById,
+  getLessonById,
+  getQuizForLesson,
+  getCourseLessons,
+  getQuizQuestions,
+  getLatestQuizAttempt,
+  getSelectedOptionId,
+  saveAnswer,
+  copyAnswers,
+  getQuizDraft,
+  setQuizDraft,
+  removeQuizDraft,
+  getQuizSignature,
+  canTakeQuiz,
+} from "./data.js?v=compact-sidebar";
+import { initSidebar } from "./sidebar.js?v=compact-sidebar";
 import { requireLogin } from "./auth.js";
 
 const elements = {
@@ -78,8 +91,14 @@ function saveDraft() {
   if (!currentQuiz || submitted) {
     return false;
   }
-  const changed = setQuizDraft(userState, currentQuiz.id, currentQuizSignature,
-    answers, currentIndex, startedAt);
+  const changed = setQuizDraft(
+    userState,
+    currentQuiz.id,
+    currentQuizSignature,
+    answers,
+    currentIndex,
+    startedAt,
+  );
   if (changed) {
     saveProgress();
   }
@@ -126,8 +145,14 @@ function showFeedback(title, text, type) {
   elements.feedback.hidden = false;
   elements.feedbackTitle.textContent = title;
   elements.feedbackText.textContent = text;
-  elements.feedback.classList.toggle("oq-quiz-feedback--success", type === "success");
-  elements.feedback.classList.toggle("oq-quiz-feedback--error", type === "error");
+  elements.feedback.classList.toggle(
+    "oq-quiz-feedback--success",
+    type === "success",
+  );
+  elements.feedback.classList.toggle(
+    "oq-quiz-feedback--error",
+    type === "error",
+  );
 }
 
 // Tạo một mục trong danh sách quiz, ưu tiên hiển thị bản nháp đang làm.
@@ -149,16 +174,25 @@ function getLibraryCardStatus(quiz, lesson) {
     };
   }
   const signature = getQuizSignature(database, quiz);
-  const draft = getQuizDraft(userState, quiz, getQuizQuestions(database, quiz), signature);
+  const draft = getQuizDraft(
+    userState,
+    quiz,
+    getQuizQuestions(database, quiz),
+    signature,
+  );
   if (draft) {
     return {
       label: "Đang làm",
       className: "is-new",
-      score: draft.answers.length + "/" + quiz.questionIds.length + " câu đã trả lời",
+      score:
+        draft.answers.length +
+        "/" +
+        quiz.questionIds.length +
+        " câu đã trả lời",
       action: "Tiếp tục bài làm",
     };
   }
-  const attempt = getLatestQuizAttempt(userState, quiz.id);
+  const attempt = getLatestQuizAttempt(userState, quiz.id, quiz.revision);
   if (!attempt) {
     return {
       label: "Chưa làm",
@@ -194,7 +228,9 @@ function createLibraryCard(lesson) {
     const unlocked = canTakeQuiz(database, userState, lesson);
     card.dataset.quizLocked = String(!unlocked);
     card.classList.toggle("is-locked", !unlocked);
-    card.href = (unlocked ? "./quiz.html?lesson=" : "./study.html?lesson=") + encodeURIComponent(lesson.id);
+    card.href =
+      (unlocked ? "./quiz.html?lesson=" : "./study.html?lesson=") +
+      encodeURIComponent(lesson.id);
     card.setAttribute("aria-label", status.action + " " + quiz.title);
   } else {
     card.classList.add("is-disabled");
@@ -243,7 +279,14 @@ function appendLibraryCardContent(card, lesson, quiz, status) {
 }
 
 function handleLibraryClick(event) {
-  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
     return;
   }
   const card = event.target.closest("a[data-lesson-id]");
@@ -296,7 +339,7 @@ function renderAnswerProgress() {
   const total = currentQuestions.length;
   elements.answeredCount.textContent = count;
   elements.progress.setAttribute("aria-valuenow", count);
-  elements.progressFill.style.width = count / total * 100 + "%";
+  elements.progressFill.style.width = (count / total) * 100 + "%";
 }
 
 function handleAnswerChange(event) {
@@ -400,8 +443,12 @@ function restoreQuiz(quiz, questions) {
     currentIndex = draft.currentIndex;
     startedAt = draft.startedAt;
     elements.draftNotice.hidden = false;
-    elements.draftNotice.textContent = "Đã khôi phục bài làm: " + answers.length + "/" +
-      questions.length + " câu đã trả lời. Bạn có thể tiếp tục hoặc làm lại từ đầu.";
+    elements.draftNotice.textContent =
+      "Đã khôi phục bài làm: " +
+      answers.length +
+      "/" +
+      questions.length +
+      " câu đã trả lời. Bạn có thể tiếp tục hoặc làm lại từ đầu.";
   }
 }
 
@@ -419,7 +466,10 @@ function renderQuizHeader(lesson) {
 function openQuiz(lessonId, updateHistory) {
   const lesson = getLessonById(database, lessonId);
   if (!lesson || lesson.courseId !== activeCourse.id) {
-    showLibrary(false, "Không tìm thấy bài kiểm tra được yêu cầu. Hãy chọn một bài trong danh sách.");
+    showLibrary(
+      false,
+      "Không tìm thấy bài kiểm tra được yêu cầu. Hãy chọn một bài trong danh sách.",
+    );
     updateUrl(null, true);
     return;
   }
@@ -450,7 +500,9 @@ function openQuiz(lessonId, updateHistory) {
   saveDraft();
   closeResult();
   restoreQuiz(quiz, questions);
-  const activeLessonChanged = userState.activeLessonId !== lesson.id || userState.activeCourseId !== lesson.courseId;
+  const activeLessonChanged =
+    userState.activeLessonId !== lesson.id ||
+    userState.activeCourseId !== lesson.courseId;
   userState.activeCourseId = lesson.courseId;
   userState.activeLessonId = lesson.id;
   renderQuizHeader(lesson);
@@ -478,11 +530,15 @@ function showResult(attempt, trigger) {
   if (attempt.passed) {
     elements.resultEyebrow.textContent = "Đã vượt qua";
     elements.resultTitle.textContent = "Bạn đã hoàn thành xuất sắc";
-    elements.resultMessage.textContent = "Bạn đạt yêu cầu " + currentQuiz.passingPercentage + "% của bài học này.";
+    elements.resultMessage.textContent =
+      "Bạn đạt yêu cầu " + currentQuiz.passingPercentage + "% của bài học này.";
   } else {
     elements.resultEyebrow.textContent = "Cần ôn tập thêm";
     elements.resultTitle.textContent = "Bạn đã hoàn thành bài kiểm tra";
-    elements.resultMessage.textContent = "Bạn cần đạt tối thiểu " + currentQuiz.passingPercentage + "%. Hãy xem lại đáp án và thử lại.";
+    elements.resultMessage.textContent =
+      "Bạn cần đạt tối thiểu " +
+      currentQuiz.passingPercentage +
+      "%. Hãy xem lại đáp án và thử lại.";
   }
   elements.resultCorrect.textContent = attempt.correctCount;
   elements.resultTotal.textContent = attempt.totalQuestions;
@@ -505,7 +561,9 @@ function countCorrectAnswers() {
   let count = 0;
   for (let i = 0; i < currentQuestions.length; i++) {
     const question = currentQuestions[i];
-    if (getSelectedOptionId(answers, question.id) === question.correctOptionId) {
+    if (
+      getSelectedOptionId(answers, question.id) === question.correctOptionId
+    ) {
       count++;
     }
   }
@@ -521,11 +579,18 @@ function submitQuiz() {
   }
   userState = savedState;
   if (!canTakeQuiz(database, userState, lesson)) {
-    showLibrary(true, "Tiến độ bài học đã thay đổi. Hãy đánh giá tất cả thẻ để mở lại bài kiểm tra.");
+    showLibrary(
+      true,
+      "Tiến độ bài học đã thay đổi. Hãy đánh giá tất cả thẻ để mở lại bài kiểm tra.",
+    );
     return;
   }
   if (submitted) {
-    const attempt = getLatestQuizAttempt(userState, currentQuiz.id);
+    const attempt = getLatestQuizAttempt(
+      userState,
+      currentQuiz.id,
+      currentQuiz.revision,
+    );
     if (attempt) {
       showResult(attempt, elements.next);
     }
@@ -534,7 +599,13 @@ function submitQuiz() {
   const unansweredIndex = findUnansweredQuestion();
   if (unansweredIndex !== -1) {
     goToQuestion(unansweredIndex);
-    showFeedback("Chưa thể nộp bài", "Bạn còn " + (currentQuestions.length - answers.length) + " câu chưa trả lời.", "error");
+    showFeedback(
+      "Chưa thể nộp bài",
+      "Bạn còn " +
+        (currentQuestions.length - answers.length) +
+        " câu chưa trả lời.",
+      "error",
+    );
     const input = elements.options.querySelector("input");
     if (input) {
       input.focus();
@@ -543,11 +614,12 @@ function submitQuiz() {
   }
 
   const correctCount = countCorrectAnswers();
-  const percentage = Math.round(correctCount / currentQuestions.length * 100);
+  const percentage = Math.round((correctCount / currentQuestions.length) * 100);
   const completedAt = new Date().toISOString();
   const attempt = {
     id: "attempt-" + Date.now(),
     quizId: currentQuiz.id,
+    quizRevision: currentQuiz.revision ?? 1,
     answers: copyAnswers(answers),
     correctCount: correctCount,
     totalQuestions: currentQuestions.length,
@@ -613,7 +685,9 @@ function bindEvents() {
   elements.restart.addEventListener("click", restartQuiz);
   elements.startOver.addEventListener("click", function () {
     if (answers.length > 0) {
-      const confirmed = window.confirm("Xóa các câu trả lời và làm lại từ đầu?");
+      const confirmed = window.confirm(
+        "Xóa các câu trả lời và làm lại từ đầu?",
+      );
       if (!confirmed) {
         return;
       }
@@ -667,7 +741,8 @@ async function init() {
         activeLessonId: null,
         activePage: "quiz",
         onLessonChange: function (lessonId) {
-          window.location.href = "./study.html?lesson=" + encodeURIComponent(lessonId);
+          window.location.href =
+            "./study.html?lesson=" + encodeURIComponent(lessonId);
         },
       });
     } catch (error) {

@@ -1,8 +1,13 @@
 import {
-  loadDatabase, readUserState, getCourseById, getQuizForLesson, getQuizById,
-  getCourseLessons, getStudyMetrics,
-} from "./data.js";
-import { initSidebar } from "./sidebar.js";
+  loadDatabase,
+  readUserState,
+  getCourseById,
+  getQuizForLesson,
+  getQuizById,
+  getCourseLessons,
+  getStudyMetrics,
+} from "./data.js?v=compact-sidebar";
+import { initSidebar } from "./sidebar.js?v=compact-sidebar";
 import { requireLogin } from "./auth.js";
 
 const elements = {
@@ -41,6 +46,7 @@ function prepareStatistics() {
   latestAttemptsByQuizId = {};
   completedLessons = 0;
   const progressByLessonId = {};
+  const latestCurrentAttemptsByQuizId = {};
   for (let i = 0; i < userState.lessonProgress.length; i++) {
     const progress = userState.lessonProgress[i];
     if (!progressByLessonId[progress.lessonId]) {
@@ -53,16 +59,29 @@ function prepareStatistics() {
       attemptsById[attempt.id] = attempt;
     }
     latestAttemptsByQuizId[attempt.quizId] = attempt;
+    const quiz = getQuizById(database, attempt.quizId);
+    if (quiz && (attempt.quizRevision ?? 1) === (quiz.revision ?? 1)) {
+      latestCurrentAttemptsByQuizId[quiz.id] = attempt;
+    }
   }
   for (let i = 0; i < courseLessons.length; i++) {
     const lesson = courseLessons[i];
-    const metrics = getStudyMetrics(database, lesson, progressByLessonId[lesson.id]);
+    const metrics = getStudyMetrics(
+      database,
+      lesson,
+      progressByLessonId[lesson.id],
+    );
     const quiz = getQuizForLesson(database, lesson);
     let attempt = null;
     if (quiz) {
-      attempt = latestAttemptsByQuizId[quiz.id] || null;
+      attempt = latestCurrentAttemptsByQuizId[quiz.id] || null;
     }
-    const statistics = { lesson: lesson, metrics: metrics, quiz: quiz, attempt: attempt };
+    const statistics = {
+      lesson: lesson,
+      metrics: metrics,
+      quiz: quiz,
+      attempt: attempt,
+    };
     lessonStatistics.push(statistics);
     statisticsByLessonId[lesson.id] = statistics;
     if (metrics.allKnown) {
@@ -121,11 +140,15 @@ function createLessonProgress(statistics, index) {
 
   let reviewPercentage = 0;
   if (metrics.total > 0) {
-    reviewPercentage = metrics.reviewCount / metrics.total * 100;
+    reviewPercentage = (metrics.reviewCount / metrics.total) * 100;
   }
   bars.className = "oq-lesson-progress__bars";
-  bars.append(createProgressBar("Đã học", metrics.studiedPercentage, "study", ""));
-  bars.append(createProgressBar("Đã nhớ", metrics.knownPercentage, "known", ""));
+  bars.append(
+    createProgressBar("Đã học", metrics.studiedPercentage, "study", ""),
+  );
+  bars.append(
+    createProgressBar("Đã nhớ", metrics.knownPercentage, "known", ""),
+  );
   bars.append(createProgressBar("Cần ôn", reviewPercentage, "review", ""));
 
   const quiz = statistics.quiz;
@@ -159,7 +182,8 @@ function createLessonProgress(statistics, index) {
   if (metrics.reviewCount > 0) {
     const review = document.createElement("a");
     review.className = "oq-btn oq-btn--outline oq-btn--flat";
-    review.href = "./study.html?lesson=" + encodeURIComponent(lesson.id) + "&mode=review";
+    review.href =
+      "./study.html?lesson=" + encodeURIComponent(lesson.id) + "&mode=review";
     review.textContent = "Ôn " + metrics.reviewCount + " thẻ chưa nhớ";
     bars.append(review);
   }
@@ -200,9 +224,12 @@ function renderCourseOverview() {
   const completed = completedLessons;
   let percentage = 0;
   if (courseLessons.length > 0) {
-    percentage = Math.round(completed / courseLessons.length * 100);
+    percentage = Math.round((completed / courseLessons.length) * 100);
   }
-  elements.courseProgress.style.setProperty("--oq-course-angle", percentage * 3.6 + "deg");
+  elements.courseProgress.style.setProperty(
+    "--oq-course-angle",
+    percentage * 3.6 + "deg",
+  );
   elements.courseProgress.setAttribute("aria-valuenow", percentage);
   elements.coursePercentage.textContent = percentage + "%";
   elements.courseCompleted.textContent = completed;
@@ -210,7 +237,8 @@ function renderCourseOverview() {
   const lesson = getContinueLesson();
   elements.continueLearning.hidden = !lesson;
   if (lesson) {
-    elements.continueLearning.href = "./study.html?lesson=" + encodeURIComponent(lesson.id);
+    elements.continueLearning.href =
+      "./study.html?lesson=" + encodeURIComponent(lesson.id);
   }
 }
 
@@ -294,8 +322,15 @@ function createActivityItem(activity, lesson) {
   time.textContent = "—";
   time.title = "Không có thời gian";
   if (!Number.isNaN(date.getTime())) {
-    time.textContent = date.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", hour12: false });
-    time.title = date.toLocaleString("vi-VN", { dateStyle: "medium", timeStyle: "short" });
+    time.textContent = date.toLocaleTimeString("vi-VN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
+    time.title = date.toLocaleString("vi-VN", {
+      dateStyle: "medium",
+      timeStyle: "short",
+    });
   }
   content.append(title, detail);
   item.append(marker, content, time);
@@ -321,7 +356,9 @@ function renderActivities() {
   elements.activityList.replaceChildren();
   for (let i = 0; i < activities.length && i < 5; i++) {
     const item = activities[i];
-    elements.activityList.append(createActivityItem(item.activity, item.lesson));
+    elements.activityList.append(
+      createActivityItem(item.activity, item.lesson),
+    );
   }
   elements.activityEmpty.hidden = activities.length > 0;
 }
@@ -366,7 +403,8 @@ async function init() {
       activeLessonId: null,
       activePage: "statistics",
       onLessonChange: function (lessonId) {
-        window.location.href = "./study.html?lesson=" + encodeURIComponent(lessonId);
+        window.location.href =
+          "./study.html?lesson=" + encodeURIComponent(lessonId);
       },
     });
     renderDashboard();

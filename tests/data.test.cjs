@@ -11,10 +11,10 @@ const modulePromise = import(`data:text/javascript;base64,${Buffer.from(source).
 const copy = (value) => JSON.parse(JSON.stringify(value));
 
 test("migrate old completion flags without confusing studied with known", async () => {
-  const { normalizeUserState, getStudyMetrics, canTakeQuiz } = await modulePromise;
+  const { normalizeUserState, getStudyMetrics, canTakeQuiz, getLatestQuizAttempt } = await modulePromise;
   const legacyDatabase = copy(database);
   const originalLesson = legacyDatabase.lessons[0];
-  originalLesson.flashcardIds = originalLesson.flashcardIds.slice(0, 2);
+  originalLesson.flashcardIds = ["card-class-01", "card-class-02"];
   const seed = copy(legacyDatabase.initialUserState);
   seed.lessonProgress[0].knownFlashcardIds = ["card-class-01", "card-class-01", "removed"];
   seed.lessonProgress[0].reviewFlashcardIds = ["card-class-02", "card-class-01", "removed"];
@@ -37,6 +37,9 @@ test("migrate old completion flags without confusing studied with known", async 
   assert.equal(getStudyMetrics(database, lesson, migratedProgress).studiedPercentage, 20);
   assert.equal(canTakeQuiz(database, migrated, lesson), false);
   assert.deepEqual(migrated.quizAttempts, state.quizAttempts);
+  const quiz = database.quizzes[0];
+  assert.equal(getLatestQuizAttempt(migrated, quiz.id, quiz.revision), null);
+  assert.equal(getLatestQuizAttempt(migrated, quiz.id).id, "attempt-001");
 });
 
 test("drafts retain independent answers, question position, and start time", async () => {
@@ -55,10 +58,10 @@ test("drafts retain independent answers, question position, and start time", asy
     changedQuestions[0].content += " updated";
     assert.equal(getQuizDraft(state, quiz, changedQuestions), null);
   }
-  assert.equal(state.quizDrafts.length, 2);
-  removeQuizDraft(state, database.quizzes[0].id);
-  assert.equal(state.quizDrafts.length, 1);
-  assert.equal(state.quizDrafts[0].quizId, database.quizzes[1].id);
+  const expectedQuizIds = database.quizzes.map((quiz) => quiz.id);
+  assert.deepEqual(state.quizDrafts.map((draft) => draft.quizId), expectedQuizIds);
+  removeQuizDraft(state, expectedQuizIds[0]);
+  assert.deepEqual(state.quizDrafts.map((draft) => draft.quizId), expectedQuizIds.slice(1));
 });
 
 test("malformed draft entries cannot restore invalid answers or positions", async () => {
@@ -115,8 +118,9 @@ test("ID lookups preserve requested order and avoid scanning all cards on repeat
   assert.ok(idReads < 1000, "repeated lookups should not rescan the entire card collection");
   assert.equal(getLessonById(fixture, "toString"), null);
   const quiz = copy(fixture.quizzes[1]);
-  quiz.questionIds = [quiz.questionIds[2], "missing", quiz.questionIds[0]];
-  assert.deepEqual(getQuizQuestions(fixture, quiz).map((question) => question.id), ["question-method-03", "question-method-01"]);
+  const [firstQuestionId, , thirdQuestionId] = quiz.questionIds;
+  quiz.questionIds = [thirdQuestionId, "missing", firstQuestionId];
+  assert.deepEqual(getQuizQuestions(fixture, quiz).map((question) => question.id), [thirdQuestionId, firstQuestionId]);
   const otherDatabase = copy(database);
   otherDatabase.lessons[0].title = "Changed course data";
   assert.equal(getLessonById(otherDatabase, "lesson-class").title, "Changed course data");

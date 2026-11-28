@@ -11,16 +11,23 @@ function readUsers() {
   try {
     users = JSON.parse(stored);
   } catch (error) {
-    throw new Error("Danh sách tài khoản bị lỗi. Không thể đọc tài khoản đã lưu.");
+    throw new Error(
+      "Danh sách tài khoản bị lỗi. Không thể đọc tài khoản đã lưu.",
+    );
   }
   if (!Array.isArray(users)) {
     throw new Error("Danh sách tài khoản không đúng định dạng.");
   }
   for (let i = 0; i < users.length; i++) {
     const user = users[i];
-    if (!user || typeof user.id !== "string" || typeof user.name !== "string" ||
-        typeof user.email !== "string" || typeof user.salt !== "string" ||
-        typeof user.passwordHash !== "string") {
+    if (
+      !user ||
+      typeof user.id !== "string" ||
+      typeof user.name !== "string" ||
+      typeof user.email !== "string" ||
+      typeof user.salt !== "string" ||
+      typeof user.passwordHash !== "string"
+    ) {
       throw new Error("Thông tin tài khoản đã lưu không đúng định dạng.");
     }
   }
@@ -64,16 +71,28 @@ function randomHex(length) {
 // Dùng Web Crypto để lưu bản băm có salt, không lưu mật khẩu gốc.
 async function hashPassword(password, salt) {
   if (!window.crypto || !window.crypto.subtle) {
-    throw new Error("Hãy mở ứng dụng qua localhost hoặc HTTPS để sử dụng tài khoản.");
+    throw new Error(
+      "Hãy mở ứng dụng qua localhost hoặc HTTPS để sử dụng tài khoản.",
+    );
   }
   const encoder = new TextEncoder();
   const key = await crypto.subtle.importKey(
-    "raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]
+    "raw",
+    encoder.encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"],
   );
-  const bits = await crypto.subtle.deriveBits({
-    name: "PBKDF2", salt: encoder.encode(salt),
-    iterations: PASSWORD_ITERATIONS, hash: "SHA-256",
-  }, key, 256);
+  const bits = await crypto.subtle.deriveBits(
+    {
+      name: "PBKDF2",
+      salt: encoder.encode(salt),
+      iterations: PASSWORD_ITERATIONS,
+      hash: "SHA-256",
+    },
+    key,
+    256,
+  );
   return bytesToHex(new Uint8Array(bits));
 }
 
@@ -102,15 +121,20 @@ export async function registerUser(name, email, password, confirmation) {
     }
   }
   const user = {
-    id: "user-" + randomHex(16), name: name, email: email,
-    salt: salt, passwordHash: passwordHash,
+    id: "user-" + randomHex(16),
+    name: name,
+    email: email,
+    salt: salt,
+    passwordHash: passwordHash,
   };
   users.push(user);
   localStorage.setItem(USERS_KEY, JSON.stringify(users));
   try {
     localStorage.setItem(SESSION_KEY, JSON.stringify({ userId: user.id }));
   } catch (error) {
-    throw new Error("Đã tạo tài khoản nhưng chưa lưu được phiên. Hãy thử đăng nhập lại.");
+    throw new Error(
+      "Đã tạo tài khoản nhưng chưa lưu được phiên. Hãy thử đăng nhập lại.",
+    );
   }
   return publicUser(user);
 }
@@ -120,7 +144,10 @@ export async function loginUser(email, password) {
   const users = readUsers();
   for (let i = 0; i < users.length; i++) {
     const user = users[i];
-    if (user.email === email && user.passwordHash === await hashPassword(password, user.salt)) {
+    if (
+      user.email === email &&
+      user.passwordHash === (await hashPassword(password, user.salt))
+    ) {
       localStorage.setItem(SESSION_KEY, JSON.stringify({ userId: user.id }));
       return publicUser(user);
     }
@@ -133,7 +160,8 @@ export function logoutUser() {
 }
 
 export function getNextPage() {
-  const next = new URLSearchParams(window.location.search).get("next") || "study.html";
+  const next =
+    new URLSearchParams(window.location.search).get("next") || "study.html";
   const url = new URL(next, window.location.href);
   const allowed = ["study.html", "quiz.html", "statistics.html"];
   for (let i = 0; i < allowed.length; i++) {
@@ -147,7 +175,8 @@ export function getNextPage() {
 
 function showLogin() {
   document.body.removeAttribute("data-authenticated");
-  const next = window.location.pathname.split("/").pop() + window.location.search;
+  const next =
+    window.location.pathname.split("/").pop() + window.location.search;
   window.location.replace("./login.html?next=" + encodeURIComponent(next));
 }
 
@@ -167,7 +196,11 @@ export function requireLogin() {
   window.addEventListener("pageshow", checkSession);
   window.addEventListener("focus", checkSession);
   window.addEventListener("storage", function (event) {
-    if (event.key === SESSION_KEY || event.key === USERS_KEY || event.key === null) {
+    if (
+      event.key === SESSION_KEY ||
+      event.key === USERS_KEY ||
+      event.key === null
+    ) {
       checkSession();
     }
   });

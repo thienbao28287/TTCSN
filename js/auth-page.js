@@ -1,4 +1,9 @@
-import { getCurrentUser, registerUser, loginUser, getNextPage } from "./auth.js";
+import {
+  getCurrentUser,
+  registerUser,
+  loginUser,
+  getNextPage,
+} from "./auth.js";
 
 const form = document.querySelector("[data-auth-form]");
 const errorBox = document.querySelector("[data-auth-error]");
@@ -25,7 +30,12 @@ async function handleSubmit(event) {
     const email = form.elements.email.value;
     const password = form.elements.password.value;
     if (form.dataset.authForm === "register") {
-      await registerUser(form.elements.fullName.value, email, password, form.elements.confirmPassword.value);
+      await registerUser(
+        form.elements.fullName.value,
+        email,
+        password,
+        form.elements.confirmPassword.value,
+      );
     } else {
       await loginUser(email, password);
     }
@@ -33,14 +43,17 @@ async function handleSubmit(event) {
     window.location.replace(getNextPage());
   } catch (error) {
     if (error.name === "QuotaExceededError" || error.name === "SecurityError") {
-      showError("Không thể lưu tài khoản. Hãy cho phép bộ nhớ cục bộ và kiểm tra dung lượng trình duyệt.");
+      showError(
+        "Không thể lưu tài khoản. Hãy cho phép bộ nhớ cục bộ và kiểm tra dung lượng trình duyệt.",
+      );
     } else {
       showError(error.message);
     }
   } finally {
     busy = false;
     submit.disabled = false;
-    submit.textContent = form.dataset.authForm === "register" ? "Tạo tài khoản" : "Đăng nhập";
+    submit.textContent =
+      form.dataset.authForm === "register" ? "Tạo tài khoản" : "Đăng nhập";
   }
 }
 
@@ -50,7 +63,9 @@ form.addEventListener("submit", handleSubmit);
 try {
   localStorage.getItem("openquiz-users");
 } catch (error) {
-  showError("Không thể đọc bộ nhớ cục bộ. Hãy cho phép trình duyệt lưu dữ liệu để đăng nhập.");
+  showError(
+    "Không thể đọc bộ nhớ cục bộ. Hãy cho phép trình duyệt lưu dữ liệu để đăng nhập.",
+  );
 }
 if (getCurrentUser()) {
   window.location.replace(next);

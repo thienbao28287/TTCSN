@@ -1,9 +1,16 @@
 import {
-  loadDatabase, readUserState, writeUserState,
-  getCourseById, getLessonById, getLessonProgress,
-  getCourseLessons, getLessonCards, getStudyMetrics,
-} from "./data.js";
-import { initSidebar } from "./sidebar.js";
+  loadDatabase,
+  readUserState,
+  writeUserState,
+  getCourseById,
+  getLessonById,
+  getLessonProgress,
+  getCourseLessons,
+  getLessonCards,
+  getStudyMetrics,
+  getQuizForLesson,
+} from "./data.js?v=compact-sidebar";
+import { initSidebar } from "./sidebar.js?v=compact-sidebar";
 import { requireLogin } from "./auth.js";
 
 const elements = {
@@ -16,6 +23,9 @@ const elements = {
   lessonTitle: document.querySelector("[data-lesson-title]"),
   cardPosition: document.querySelector("[data-card-position]"),
   cardTotal: document.querySelector("[data-card-total]"),
+  assessedLabel: document.querySelector("[data-assessed-label]"),
+  assessedCount: document.querySelector("[data-assessed-count]"),
+  assessedTotal: document.querySelector("[data-assessed-total]"),
   progress: document.querySelector("[data-study-progress]"),
   progressFill: document.querySelector("[data-study-progress-fill]"),
   studyCard: document.querySelector("[data-study-card]"),
@@ -33,12 +43,15 @@ const elements = {
   resultKnown: document.querySelector("[data-result-known]"),
   resultTotal: document.querySelector("[data-result-total]"),
   resultPercentage: document.querySelector("[data-result-percentage]"),
+  resultProgress: document.querySelector("[data-result-progress]"),
+  resultIcon: document.querySelector("[data-result-icon]"),
   resultMessage: document.querySelector("[data-result-message]"),
   restart: document.querySelector("[data-study-restart]"),
   continueQuiz: document.querySelector("[data-continue-quiz]"),
+  continueStudy: document.querySelector("[data-continue-study]"),
   resultReview: document.querySelector("[data-result-review]"),
   resultTitle: document.querySelector("[data-result-title]"),
-  resultEyebrow: document.querySelector("[data-result-eyebrow]"),
+  resultLesson: document.querySelector("[data-result-lesson]"),
 };
 
 let database = null;
@@ -138,6 +151,10 @@ function renderCard() {
 
   const card = currentCards[currentIndex];
   const position = currentIndex + 1;
+  const total = currentCards.length;
+  const assessedCount = reviewMode
+    ? reviewedIds.length
+    : getStudyMetrics(database, currentLesson, currentProgress).studiedCount;
   elements.question.textContent = card.front;
   elements.definition.textContent = card.back;
   elements.example.textContent = "";
@@ -145,13 +162,16 @@ function renderCard() {
     elements.example.textContent = "Ví dụ: " + card.example;
   }
   elements.cardPosition.textContent = position;
-  elements.cardTotal.textContent = currentCards.length;
-  elements.progress.setAttribute("aria-valuemin", "1");
-  elements.progress.setAttribute("aria-valuemax", currentCards.length);
-  elements.progress.setAttribute("aria-valuenow", position);
-  elements.progressFill.style.width = position / currentCards.length * 100 + "%";
+  elements.cardTotal.textContent = total;
+  elements.assessedLabel.textContent = reviewMode ? "Đã ôn" : "Đã đánh giá";
+  elements.assessedCount.textContent = assessedCount;
+  elements.assessedTotal.textContent = total;
+  elements.progress.setAttribute("aria-valuemax", total);
+  elements.progress.setAttribute("aria-valuenow", assessedCount);
+  elements.progressFill.style.width = (assessedCount / total) * 100 + "%";
   elements.previous.disabled = currentIndex === 0 || isTransitioning;
-  elements.next.disabled = currentIndex === currentCards.length - 1 || isTransitioning;
+  elements.next.disabled =
+    currentIndex === currentCards.length - 1 || isTransitioning;
   setFlipped(false);
   updateRatingButtons(card.id);
 }
@@ -200,6 +220,7 @@ function setStudyMode(useReviewMode, updateHistory) {
       currentIndex = 0;
     }
   }
+  lastModalTrigger = null;
   closeResult();
   renderCard();
   if (updateHistory) {
@@ -227,8 +248,11 @@ function selectLesson(lessonId, updateHistory, useReviewMode) {
   }
 
   const previousProgress = getLessonProgress(userState, lesson.id);
-  const progressChanged = !previousProgress || previousProgress.status === "not_started" ||
-    userState.activeCourseId !== course.id || userState.activeLessonId !== lesson.id;
+  const progressChanged =
+    !previousProgress ||
+    previousProgress.status === "not_started" ||
+    userState.activeCourseId !== course.id ||
+    userState.activeLessonId !== lesson.id;
   currentProgress = getOrCreateProgress(lesson.id);
   const previousCardIndex = currentProgress.currentFlashcardIndex;
   if (currentProgress.status === "not_started") {
@@ -239,12 +263,16 @@ function selectLesson(lessonId, updateHistory, useReviewMode) {
   elements.courseTitle.textContent = course.title;
   elements.lessonOrder.textContent = "Bài " + lesson.order;
   elements.lessonTitle.textContent = lesson.title;
-  elements.continueQuiz.href = "./quiz.html?lesson=" + encodeURIComponent(lesson.id);
+  elements.continueQuiz.href =
+    "./quiz.html?lesson=" + encodeURIComponent(lesson.id);
   document.title = lesson.title + " | OpenQuiz";
   elements.error.hidden = true;
   elements.workspace.hidden = false;
   setStudyMode(useReviewMode, false);
-  if (progressChanged || previousCardIndex !== currentProgress.currentFlashcardIndex) {
+  if (
+    progressChanged ||
+    previousCardIndex !== currentProgress.currentFlashcardIndex
+  ) {
     saveProgress();
   }
   if (sidebarController) {
@@ -256,7 +284,12 @@ function selectLesson(lessonId, updateHistory, useReviewMode) {
 }
 
 function goToCard(index) {
-  if (isTransitioning || index === currentIndex || index < 0 || index >= currentCards.length) {
+  if (
+    isTransitioning ||
+    index === currentIndex ||
+    index < 0 ||
+    index >= currentCards.length
+  ) {
     return;
   }
   currentIndex = index;
@@ -267,8 +300,10 @@ function goToCard(index) {
 }
 
 function isCardRated(cardId) {
-  return currentProgress.knownFlashcardIds.includes(cardId) ||
-    currentProgress.reviewFlashcardIds.includes(cardId);
+  return (
+    currentProgress.knownFlashcardIds.includes(cardId) ||
+    currentProgress.reviewFlashcardIds.includes(cardId)
+  );
 }
 
 function addActivity(type, createdAt) {
@@ -307,31 +342,54 @@ function updateLessonCompletion() {
 
 function showResult(trigger) {
   const metrics = getStudyMetrics(database, currentLesson, currentProgress);
-  elements.resultEyebrow.textContent = "Đã học hết bộ thẻ";
-  elements.resultTitle.textContent = "Bạn đã đi hết bộ thẻ";
-  if (reviewMode) {
-    elements.resultEyebrow.textContent = "Hoàn tất lượt ôn";
-    elements.resultTitle.textContent = "Bạn đã ôn hết thẻ trong lượt này";
+  const canReview = metrics.reviewCount > 0;
+  const canStartQuiz =
+    metrics.allStudied && Boolean(getQuizForLesson(database, currentLesson));
+  const unstudiedCount = metrics.total - metrics.studiedCount;
+  let title = reviewMode ? "Hoàn tất lượt ôn" : "Đã học hết bộ thẻ";
+  let message = "Còn " + metrics.reviewCount + " thẻ cần ôn.";
+
+  if (unstudiedCount > 0) {
+    message = "Còn " + unstudiedCount + " thẻ chưa đánh giá.";
   }
-  elements.resultMessage.textContent = "Đã học " + metrics.studiedCount + "/" + metrics.total +
-    " thẻ. Còn " + metrics.reviewCount + " thẻ cần ôn";
-  if (metrics.studiedCount < metrics.total) {
-    elements.resultMessage.textContent += " và " + (metrics.total - metrics.studiedCount) + " thẻ chưa học";
-  }
-  elements.resultMessage.textContent += ".";
   if (metrics.allKnown) {
-    elements.resultEyebrow.textContent = "Đã nhớ hết bộ thẻ";
-    elements.resultTitle.textContent = "Bạn đã ghi nhớ toàn bộ thẻ";
-    elements.resultMessage.textContent = "Tuyệt vời! Bạn đã ghi nhớ toàn bộ thẻ trong bài học này.";
+    title = "Đã nhớ hết bộ thẻ";
+    message = canStartQuiz
+      ? "Làm bài kiểm tra để củng cố kiến thức vừa học."
+      : "";
   }
-  elements.continueQuiz.hidden = !metrics.allStudied;
-  elements.resultReview.disabled = metrics.reviewCount === 0;
+
+  elements.resultDialog.dataset.mastered = String(metrics.allKnown);
+  elements.resultIcon.classList.toggle("oq-icon--check", metrics.allKnown);
+  elements.resultIcon.classList.toggle("oq-icon--style", !metrics.allKnown);
+  elements.resultLesson.textContent =
+    "Bài " + currentLesson.order + " · " + currentLesson.title;
+  elements.resultTitle.textContent = title;
+  elements.resultMessage.textContent = message;
+  elements.resultMessage.hidden = message === "";
+
   elements.resultKnown.textContent = metrics.knownCount;
   elements.resultTotal.textContent = metrics.total;
   elements.resultPercentage.textContent = metrics.knownPercentage + "%";
+  elements.resultProgress.max = metrics.total;
+  elements.resultProgress.value = metrics.knownCount;
+
+  elements.continueStudy.hidden = metrics.allStudied;
+  elements.resultReview.hidden = !canReview;
+  elements.resultReview.textContent = "Ôn " + metrics.reviewCount + " thẻ";
+  elements.resultReview.classList.toggle("oq-btn--primary", metrics.allStudied);
+  elements.resultReview.classList.toggle(
+    "oq-btn--outline",
+    !metrics.allStudied,
+  );
+  elements.continueQuiz.hidden = !canStartQuiz;
+  elements.continueQuiz.classList.toggle("oq-btn--primary", !canReview);
+  elements.continueQuiz.classList.toggle("oq-btn--outline", canReview);
+
   lastModalTrigger = trigger;
   elements.resultDialog.showModal();
-  elements.resultClose.focus();
+  elements.resultDialog.scrollTop = 0;
+  elements.resultTitle.focus({ preventScroll: true });
 }
 
 function removeCardRating(ids, cardId) {
@@ -423,7 +481,25 @@ function bindStudyEvents() {
     });
   }
   elements.resultClose.addEventListener("click", closeResult);
-  elements.restart.addEventListener("click", restartLesson);
+  elements.restart.addEventListener("click", function () {
+    if (
+      window.confirm(
+        "Tiến độ thẻ của bài này sẽ được đặt lại. Bạn có muốn học lại từ đầu?",
+      )
+    ) {
+      restartLesson();
+    }
+  });
+  elements.continueStudy.addEventListener("click", function () {
+    const firstUnstudied = allCards.findIndex(function (card) {
+      return !isCardRated(card.id);
+    });
+    if (firstUnstudied !== -1) {
+      currentProgress.currentFlashcardIndex = firstUnstudied;
+    }
+    setStudyMode(false, true);
+    saveProgress();
+  });
   elements.resultReview.addEventListener("click", function () {
     setStudyMode(true, true);
   });
@@ -434,7 +510,8 @@ function bindStudyEvents() {
   });
   elements.resultDialog.addEventListener("close", function () {
     if (lastModalTrigger) {
-      lastModalTrigger.focus();
+      lastModalTrigger.focus({ preventScroll: true });
+      lastModalTrigger = null;
     }
   });
   window.addEventListener("popstate", function () {

@@ -409,10 +409,6 @@
   .oq-study__workspace {
     padding-top: var(--oq-space-8);
   }
-
-  .oq-study-card {
-    min-height: clamp(21rem, 51vh, 27rem);
-  }
 }
 
 /* Study: tablet and mobile drawer */
@@ -452,7 +448,8 @@
     display: block;
   }
 
-  .oq-app-shell[data-sidebar-collapsed="true"] .oq-sidebar__lessons:not([hidden]) {
+  .oq-app-shell[data-sidebar-collapsed="true"]
+    .oq-sidebar__lessons:not([hidden]) {
     display: grid;
   }
 
@@ -485,26 +482,21 @@
   }
 
   .oq-study__heading {
-    align-items: end;
-    gap: var(--oq-space-4);
+    display: grid;
+    gap: var(--oq-space-3);
     margin-bottom: var(--oq-space-5);
   }
 
-  .oq-study__heading h1 {
-    font-size: clamp(1.9rem, 7.5vw, 2.75rem);
-  }
-
-  .oq-study__counter {
-    gap: var(--oq-space-1);
-    font-size: var(--oq-body-sm);
-  }
-
-  .oq-study__counter [data-card-position] {
-    font-size: var(--oq-heading-md);
+  .oq-study__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: var(--oq-space-3);
   }
 
   .oq-study-card {
-    min-height: clamp(21rem, 50vh, 26rem);
+    min-height: clamp(16.25rem, 34svh, 17.5rem);
     margin-top: var(--oq-space-5);
     border-radius: var(--oq-radius-lg);
   }
@@ -514,10 +506,6 @@
     padding: var(--oq-space-10) var(--oq-space-6);
   }
 
-  .oq-flashcard--controlled .oq-flashcard__term {
-    font-size: clamp(1.8rem, 8.5vw, 3rem);
-  }
-
   .oq-study-card__label {
     top: var(--oq-space-4);
     left: var(--oq-space-4);
@@ -525,26 +513,21 @@
 
   .oq-study-controls {
     grid-template-areas:
-      "previous next"
-      "assessment assessment";
+      "assessment assessment"
+      "previous next";
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--oq-space-5) var(--oq-space-3);
     margin-top: var(--oq-space-5);
   }
 
-  .oq-study-controls__previous {
-    grid-area: previous;
-    justify-self: stretch;
-  }
-
+  .oq-study-controls__previous,
   .oq-study-controls__next {
-    grid-area: next;
-    justify-self: stretch;
+    max-width: none;
   }
 
   .oq-study-assessment {
-    grid-area: assessment;
-    order: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .oq-result-modal__panel {
@@ -567,18 +550,6 @@
     gap: var(--oq-space-2);
   }
 
-  .oq-study__heading {
-    align-items: start;
-  }
-
-  .oq-study__heading h1 {
-    font-size: clamp(1.7rem, 8.4vw, 2.25rem);
-  }
-
-  .oq-study-card {
-    min-height: 20rem;
-  }
-
   .oq-flashcard--controlled .oq-flashcard__face {
     padding-inline: var(--oq-space-5);
   }
@@ -592,10 +563,8 @@
     bottom: var(--oq-space-3);
   }
 
-  .oq-study-controls__previous,
-  .oq-study-controls__next {
-    min-width: 0;
-    padding-inline: var(--oq-space-4);
+  .oq-study-assessment__button {
+    padding-inline: var(--oq-space-3);
   }
 
   .oq-result-modal__stats {
@@ -626,7 +595,7 @@
   }
 
   .oq-study-card {
-    min-height: clamp(14rem, 48svh, 19rem);
+    min-height: clamp(14rem, 40svh, 17.5rem);
     margin-top: var(--oq-space-4);
   }
 

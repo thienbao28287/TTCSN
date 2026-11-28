@@ -1,4 +1,5 @@
 import { getCurrentUser } from "./auth.js";
+import { getCourseLessons, getLessonCards, loadDatabase } from "./data.js";
 
 function updateAccountLinks() {
   const user = getCurrentUser();
@@ -22,7 +23,29 @@ function updateAccountLinks() {
   nav.replaceChildren(link);
 }
 
+async function updateCourseCounts() {
+  try {
+    const database = await loadDatabase();
+    const course = database.courses[0];
+    if (!course) {
+      return;
+    }
+    const lessons = getCourseLessons(database, course);
+    const cardCount = lessons.reduce(
+      (count, lesson) => count + getLessonCards(database, lesson).length,
+      0,
+    );
+    document.querySelector("[data-intro-lesson-count]").textContent =
+      lessons.length + " bài học";
+    document.querySelector("[data-intro-card-count]").textContent =
+      cardCount + " flashcard";
+  } catch {
+    // Giữ nhãn giới thiệu mặc định khi không tải được dữ liệu khóa học.
+  }
+}
+
 updateAccountLinks();
+updateCourseCounts();
 window.addEventListener("pageshow", updateAccountLinks);
 
 window.addEventListener("storage", updateAccountLinks);

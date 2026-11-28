@@ -46,7 +46,8 @@ export async function initSidebar(options) {
       window.location.replace("./login.html");
     } catch (error) {
       const notice = mount.querySelector("[data-logout-error]");
-      notice.textContent = "Không thể đăng xuất. Hãy cho phép bộ nhớ cục bộ và thử lại.";
+      notice.textContent =
+        "Không thể đăng xuất. Hãy cho phép bộ nhớ cục bộ và thử lại.";
       notice.hidden = false;
     }
   });
@@ -64,8 +65,17 @@ export async function initSidebar(options) {
   const statisticsLink = mount.querySelector("[data-sidebar-statistics]");
   const backdrop = shell.querySelector("[data-sidebar-backdrop]");
   const mobileOpenButton = shell.querySelector("[data-mobile-sidebar-open]");
-  if (!sidebar || !toggle || !lessonListToggle || !lessonList || !studyGroup ||
-      !quizLink || !statisticsLink || !backdrop || !mobileOpenButton) {
+  if (
+    !sidebar ||
+    !toggle ||
+    !lessonListToggle ||
+    !lessonList ||
+    !studyGroup ||
+    !quizLink ||
+    !statisticsLink ||
+    !backdrop ||
+    !mobileOpenButton
+  ) {
     throw new Error("Thanh điều hướng thiếu thành phần cần thiết.");
   }
 
@@ -96,7 +106,8 @@ export async function initSidebar(options) {
     const buttons = lessonList.querySelectorAll("[data-lesson-id]");
     for (let i = 0; i < buttons.length; i++) {
       const button = buttons[i];
-      const active = activePage === "study" && button.dataset.lessonId === currentLessonId;
+      const active =
+        activePage === "study" && button.dataset.lessonId === currentLessonId;
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", String(active));
       if (active) {
@@ -127,11 +138,12 @@ export async function initSidebar(options) {
       button.type = "button";
       button.className = "oq-sidebar__lesson";
       button.dataset.lessonId = lesson.id;
-      button.title = "Bài " + lesson.order + " · " + lesson.title;
+      const lessonNumber = "Bài " + lesson.order + " · ";
+      button.title = lessonNumber + lesson.title;
       marker.className = "oq-sidebar__lesson-marker";
       marker.setAttribute("aria-hidden", "true");
       label.className = "oq-sidebar__lesson-label";
-      label.textContent = button.title;
+      label.textContent = lessonNumber + (lesson.shortTitle || lesson.title);
       button.append(marker, label);
       button.addEventListener("click", handleLessonClick);
       item.append(button);
