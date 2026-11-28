@@ -113,11 +113,15 @@ test("quiz resumes after reload and exit, keeps other drafts, submits once and r
 test("study and review preserve known cards and distinguish coverage from mastery", async (t) => {
   const page = await setup(t);
   await goto(page, "/page/study.html?lesson=lesson-method", "[data-study-workspace]");
+  assert.equal(await page.locator("[data-card-total]").innerText(), "10");
   await clickRating(page, "review");
   await clickRating(page, "known");
   await clickRating(page, "review");
+  for (let i = 0; i < 7; i++) {
+    await clickRating(page, "known");
+  }
   await page.locator("[data-result-dialog]").waitFor({ state: "visible" });
-  assert.equal(await page.locator("[data-result-percentage]").innerText(), "33%");
+  assert.equal(await page.locator("[data-result-percentage]").innerText(), "80%");
   await page.setViewportSize({ width: 390, height: 900 });
   assert.equal(await page.locator("[data-result-dialog]").evaluate((dialog) => dialog.scrollWidth <= dialog.clientWidth), true);
   await page.screenshot({ path: path.join(os.tmpdir(), "openquiz-review-result-390.png"), fullPage: true });
@@ -127,7 +131,7 @@ test("study and review preserve known cards and distinguish coverage from master
   assert.equal(saved.lessonProgress[1].masteredAt, null);
   await goto(page, "/page/statistics.html", "[data-statistics-workspace]");
   const lesson = page.locator(".oq-lesson-progress__item").nth(1);
-  assert.deepEqual(await lesson.locator(".oq-progress-row strong").allInnerTexts(), ["100%", "33%", "67%", "Chưa làm"]);
+  assert.deepEqual(await lesson.locator(".oq-progress-row strong").allInnerTexts(), ["100%", "80%", "20%", "Chưa làm"]);
   assert.equal(await page.locator("[data-course-percentage]").innerText(), "50%");
   await lesson.getByRole("link", { name: "Ôn 2 thẻ chưa nhớ" }).click();
   await page.locator('[data-card-rating="known"]').waitFor({ state: "visible" });
@@ -140,7 +144,7 @@ test("study and review preserve known cards and distinguish coverage from master
   assert.match(await page.locator("[data-card-question]").innerText(), /Giá trị trả về/);
   await clickRating(page, "review");
   await page.locator("[data-result-dialog]").waitFor({ state: "visible" });
-  assert.equal(await page.locator("[data-result-percentage]").innerText(), "67%");
+  assert.equal(await page.locator("[data-result-percentage]").innerText(), "90%");
   await page.locator("[data-result-review]").click();
   assert.equal(await page.locator("[data-card-total]").innerText(), "1");
   await clickRating(page, "known");
@@ -148,11 +152,11 @@ test("study and review preserve known cards and distinguish coverage from master
   assert.equal(await page.locator("[data-result-percentage]").innerText(), "100%");
   assert.equal(await page.locator("[data-result-review]").isDisabled(), true);
   saved = await state(page);
-  assert.equal(saved.lessonProgress[1].knownFlashcardIds.length, 3);
+  assert.equal(saved.lessonProgress[1].knownFlashcardIds.length, 10);
   assert.equal(saved.lessonProgress[1].reviewFlashcardIds.length, 0);
   assert.ok(saved.lessonProgress[1].masteredAt);
   await page.locator("[data-study-restart]").click();
-  assert.equal(await page.locator("[data-card-total]").innerText(), "3");
+  assert.equal(await page.locator("[data-card-total]").innerText(), "10");
   assert.equal((await state(page)).lessonProgress[1].knownFlashcardIds.length, 0);
   assert.deepEqual((await state(page)).lessonProgress[0].knownFlashcardIds, database.initialUserState.lessonProgress[0].knownFlashcardIds);
 });
@@ -350,6 +354,16 @@ test("quizzes require every flashcard rating, block direct URLs and relock after
   await clickRating(page, "review");
   await clickRating(page, "known");
   await clickRating(page, "review");
+  for (let i = 0; i < 6; i++) {
+    await clickRating(page, "known");
+  }
+  assert.equal(await page.locator("[data-card-position]").innerText(), "10");
+  assert.equal(await page.locator("[data-result-dialog]").isVisible(), false);
+  await goto(page, "/page/quiz.html?lesson=lesson-method", "[data-quiz-library]");
+  assert.equal(await locked.getAttribute("data-quiz-locked"), "true");
+  assert.equal(await page.locator("[data-quiz-workspace]").isVisible(), false);
+  await goto(page, "/page/study.html?lesson=lesson-method", "[data-card-question]");
+  await clickRating(page, "known");
   await page.locator("[data-result-dialog]").waitFor({ state: "visible" });
   assert.equal(await page.locator("[data-continue-quiz]").isVisible(), true);
   await page.locator("[data-continue-quiz]").click();

@@ -25,7 +25,18 @@
       "description": "Tìm hiểu khái niệm lớp, đối tượng và thuộc tính.",
       "durationMinutes": 12,
       "difficulty": "Cơ bản",
-      "flashcardIds": ["card-class-01", "card-class-02"],
+      "flashcardIds": [
+        "card-class-01",
+        "card-class-02",
+        "card-class-03",
+        "card-class-04",
+        "card-class-05",
+        "card-class-06",
+        "card-class-07",
+        "card-class-08",
+        "card-class-09",
+        "card-class-10"
+      ],
       "quizId": "quiz-class"
     },
     {
@@ -36,7 +47,18 @@
       "description": "Tìm hiểu cách đối tượng thực hiện hành vi thông qua phương thức.",
       "durationMinutes": 15,
       "difficulty": "Cơ bản",
-      "flashcardIds": ["card-method-01", "card-method-02", "card-method-03"],
+      "flashcardIds": [
+        "card-method-01",
+        "card-method-02",
+        "card-method-03",
+        "card-method-04",
+        "card-method-05",
+        "card-method-06",
+        "card-method-07",
+        "card-method-08",
+        "card-method-09",
+        "card-method-10"
+      ],
       "quizId": "quiz-method"
     }
   ],
@@ -56,6 +78,62 @@
       "example": "studentA là một đối tượng được tạo từ lớp Student."
     },
     {
+      "id": "card-class-03",
+      "lessonId": "lesson-class",
+      "front": "Thuộc tính của đối tượng là gì?",
+      "back": "Thuộc tính lưu dữ liệu mô tả trạng thái của từng đối tượng. Các đối tượng cùng lớp có thể có giá trị thuộc tính khác nhau.",
+      "example": "Trong lớp Student, name và age có thể là thuộc tính của mỗi sinh viên."
+    },
+    {
+      "id": "card-class-04",
+      "lessonId": "lesson-class",
+      "front": "Hàm khởi tạo dùng để làm gì?",
+      "back": "Hàm khởi tạo thiết lập trạng thái ban đầu của đối tượng. Trong Java, hàm khởi tạo có tên trùng với tên lớp.",
+      "example": "Student(String name) { this.name = name; } gán tên ban đầu cho sinh viên."
+    },
+    {
+      "id": "card-class-05",
+      "lessonId": "lesson-class",
+      "front": "Từ khóa new làm gì trong Java?",
+      "back": "new tạo một đối tượng mới và gọi hàm khởi tạo tương ứng để thiết lập giá trị ban đầu.",
+      "example": "Student an = new Student(\"An\"); tạo một đối tượng Student rồi lưu tham chiếu vào biến an."
+    },
+    {
+      "id": "card-class-06",
+      "lessonId": "lesson-class",
+      "front": "Từ khóa this chỉ đối tượng nào?",
+      "back": "Trong phương thức của đối tượng hoặc hàm khởi tạo, this chỉ đối tượng hiện tại. Nó giúp phân biệt thuộc tính với tham số trùng tên.",
+      "example": "Trong this.name = name, this.name là thuộc tính và name ở vế phải là tham số."
+    },
+    {
+      "id": "card-class-07",
+      "lessonId": "lesson-class",
+      "front": "Hai đối tượng cùng lớp có dùng chung thuộc tính không?",
+      "back": "Mỗi đối tượng có dữ liệu riêng cho các thuộc tính của đối tượng. Thay đổi thuộc tính đó ở một đối tượng sẽ không đổi giá trị của đối tượng khác.",
+      "example": "Nếu an và binh là hai đối tượng Student khác nhau, đổi tên của an sẽ không đổi tên của binh."
+    },
+    {
+      "id": "card-class-08",
+      "lessonId": "lesson-class",
+      "front": "Gán biến đối tượng cho biến khác có tạo bản sao không?",
+      "back": "Trong Java, phép gán sao chép tham chiếu. Sau khi gán, hai biến có thể trỏ đến cùng một đối tượng.",
+      "example": "Student other = an; khiến other và an cùng trỏ tới đối tượng sinh viên đã tạo."
+    },
+    {
+      "id": "card-class-09",
+      "lessonId": "lesson-class",
+      "front": "Biến tham chiếu có giá trị null nghĩa là gì?",
+      "back": "null nghĩa là biến chưa trỏ tới đối tượng nào. Dùng biến đó để gọi phương thức của đối tượng sẽ gây NullPointerException trong Java.",
+      "example": "Nếu Student an = null; thì gọi an.study() sẽ gây lỗi khi chạy."
+    },
+    {
+      "id": "card-class-10",
+      "lessonId": "lesson-class",
+      "front": "Vì sao nên khai báo thuộc tính là private?",
+      "back": "private giới hạn truy cập trực tiếp vào thuộc tính. Lớp có thể kiểm soát cách đọc hoặc thay đổi giá trị qua các phương thức.",
+      "example": "Khai báo private int age; rồi dùng setAge(...) để kiểm tra tuổi trước khi cập nhật."
+    },
+    {
       "id": "card-method-01",
       "lessonId": "lesson-method",
       "front": "Phương thức là gì?",
@@ -66,8 +144,8 @@
       "id": "card-method-02",
       "lessonId": "lesson-method",
       "front": "Tham số của phương thức là gì?",
-      "back": "Tham số là dữ liệu đầu vào được truyền cho phương thức khi phương thức được gọi.",
-      "example": "setName(name) nhận name làm tham số."
+      "back": "Tham số là biến được khai báo trong phương thức để nhận dữ liệu khi gọi phương thức.",
+      "example": "Trong void setName(String name), name là tham số. Khi gọi setName(\"An\"), giá trị được truyền vào là \"An\"."
     },
     {
       "id": "card-method-03",
@@ -75,6 +153,55 @@
       "front": "Giá trị trả về là gì?",
       "back": "Giá trị trả về là kết quả mà phương thức gửi lại cho nơi đã gọi nó.",
       "example": "getName() có thể trả về tên của đối tượng."
+    },
+    {
+      "id": "card-method-04",
+      "lessonId": "lesson-method",
+      "front": "Gọi phương thức của một đối tượng như thế nào?",
+      "back": "Trong Java, dùng tên biến tham chiếu, dấu chấm và tên phương thức. Truyền dữ liệu trong cặp ngoặc nếu phương thức yêu cầu.",
+      "example": "an.study() gọi phương thức study() trên đối tượng mà biến an đang tham chiếu."
+    },
+    {
+      "id": "card-method-05",
+      "lessonId": "lesson-method",
+      "front": "Kiểu trả về void có ý nghĩa gì?",
+      "back": "void cho biết phương thức thực hiện một thao tác mà không trả giá trị về nơi gọi.",
+      "example": "void printName() có thể in tên sinh viên. Nơi gọi không lấy được một giá trị từ an.printName()."
+    },
+    {
+      "id": "card-method-06",
+      "lessonId": "lesson-method",
+      "front": "Getter dùng để làm gì?",
+      "back": "Getter là phương thức dùng để đọc giá trị hoặc lấy thông tin của đối tượng.",
+      "example": "String getName() { return this.name; } trả về tên của sinh viên."
+    },
+    {
+      "id": "card-method-07",
+      "lessonId": "lesson-method",
+      "front": "Setter dùng để làm gì?",
+      "back": "Setter là phương thức dùng để cập nhật thuộc tính. Nó có thể kiểm tra dữ liệu đầu vào trước khi thay đổi trạng thái.",
+      "example": "setAge(int age) có thể từ chối giá trị âm trước khi gán vào this.age."
+    },
+    {
+      "id": "card-method-08",
+      "lessonId": "lesson-method",
+      "front": "Phương thức có thể thay đổi trạng thái đối tượng thế nào?",
+      "back": "Phương thức có thể cập nhật thuộc tính của đối tượng đang thực hiện lời gọi.",
+      "example": "Với đối tượng giỏ hàng, addItem() có thể tăng thuộc tính itemCount thêm 1."
+    },
+    {
+      "id": "card-method-09",
+      "lessonId": "lesson-method",
+      "front": "Phương thức static khác phương thức của đối tượng thế nào?",
+      "back": "Phương thức static thuộc lớp và có thể gọi qua tên lớp. Phương thức của đối tượng được gọi trên một đối tượng cụ thể.",
+      "example": "Math.max(2, 5) gọi phương thức static. an.getName() đọc tên của một đối tượng Student."
+    },
+    {
+      "id": "card-method-10",
+      "lessonId": "lesson-method",
+      "front": "Nạp chồng phương thức là gì?",
+      "back": "Trong Java, nạp chồng cho phép nhiều phương thức cùng tên có danh sách kiểu tham số khác nhau. Chỉ đổi kiểu trả về không tạo ra một phương thức nạp chồng.",
+      "example": "Lớp Printer có thể khai báo cả print(String text) và print(int number)."
     }
   ],
   "quizzes": [
@@ -222,8 +349,19 @@
       {
         "lessonId": "lesson-class",
         "status": "completed",
-        "currentFlashcardIndex": 1,
-        "knownFlashcardIds": ["card-class-01", "card-class-02"],
+        "currentFlashcardIndex": 9,
+        "knownFlashcardIds": [
+          "card-class-01",
+          "card-class-02",
+          "card-class-03",
+          "card-class-04",
+          "card-class-05",
+          "card-class-06",
+          "card-class-07",
+          "card-class-08",
+          "card-class-09",
+          "card-class-10"
+        ],
         "reviewFlashcardIds": [],
         "completedAt": "2026-10-11T08:30:00+07:00"
       },

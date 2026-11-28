@@ -11,21 +11,32 @@ const modulePromise = import(`data:text/javascript;base64,${Buffer.from(source).
 const copy = (value) => JSON.parse(JSON.stringify(value));
 
 test("migrate old completion flags without confusing studied with known", async () => {
-  const { normalizeUserState, getStudyMetrics } = await modulePromise;
-  const seed = copy(database.initialUserState);
+  const { normalizeUserState, getStudyMetrics, canTakeQuiz } = await modulePromise;
+  const legacyDatabase = copy(database);
+  const originalLesson = legacyDatabase.lessons[0];
+  originalLesson.flashcardIds = originalLesson.flashcardIds.slice(0, 2);
+  const seed = copy(legacyDatabase.initialUserState);
   seed.lessonProgress[0].knownFlashcardIds = ["card-class-01", "card-class-01", "removed"];
   seed.lessonProgress[0].reviewFlashcardIds = ["card-class-02", "card-class-01", "removed"];
-  const state = normalizeUserState(seed, database);
+  const state = normalizeUserState(seed, legacyDatabase);
   const progress = state.lessonProgress[0];
   assert.deepEqual(progress.knownFlashcardIds, ["card-class-01"]);
   assert.deepEqual(progress.reviewFlashcardIds, ["card-class-02"]);
   assert.equal(progress.status, "completed");
   assert.equal(progress.masteredAt, null);
-  assert.equal(getStudyMetrics(database, database.lessons[0], progress).knownPercentage, 50);
-  progress.reviewFlashcardIds = [];
+  assert.equal(getStudyMetrics(legacyDatabase, originalLesson, progress).knownPercentage, 50);
+  assert.equal(canTakeQuiz(legacyDatabase, state, originalLesson), true);
+
+  const lesson = database.lessons[0];
   const migrated = normalizeUserState(state, database);
-  assert.equal(migrated.lessonProgress[0].status, "in_progress");
-  assert.equal(migrated.lessonProgress[0].completedAt, null);
+  const migratedProgress = migrated.lessonProgress[0];
+  assert.equal(migratedProgress.status, "in_progress");
+  assert.equal(migratedProgress.completedAt, null);
+  assert.deepEqual(migratedProgress.knownFlashcardIds, ["card-class-01"]);
+  assert.deepEqual(migratedProgress.reviewFlashcardIds, ["card-class-02"]);
+  assert.equal(getStudyMetrics(database, lesson, migratedProgress).studiedPercentage, 20);
+  assert.equal(canTakeQuiz(database, migrated, lesson), false);
+  assert.deepEqual(migrated.quizAttempts, state.quizAttempts);
 });
 
 test("drafts retain independent answers, question position, and start time", async () => {
